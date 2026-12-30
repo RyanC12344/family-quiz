@@ -37,7 +37,7 @@ input{border:2px solid var(--ink);border-radius:12px;background:#fff;min-height:
   <div>
     <h1>Family quiz night</h1>
     <p>75 questions in five rounds. One screen runs the quiz and everyone answers on their own phone.</p>
-    <div class="row"><button class="go" id="toPlay">Play on this phone</button><button id="toHost">Run the quiz here</button></div>
+    <div class="row"><button class="go" id="toPlay">Play on this phone</button><button id="toHost">Run the quiz here</button><button class="soft" id="toOwn">Write your own questions</button></div>
   </div>
   <svg viewBox="-14 0 548 480" role="img" aria-label="A big red quiz buzzer with A, B, C and D paddles behind it">
     <g font-family="Lilita One,Impact,sans-serif" font-size="66" text-anchor="middle" fill="#fff">
@@ -76,6 +76,7 @@ input{border:2px solid var(--ink);border-radius:12px;background:#fff;min-height:
   <div class="cols">
     <div>
       <div id="rounds"></div>
+      <button class="soft" id="edit" style="margin-top:10px">Add or edit your own questions</button>
       <div class="row" style="margin-top:16px"><b>Time to answer</b><div class="seg" id="speed"></div></div>
       <div class="row" style="margin-top:12px"><b>Next question</b><div class="seg" id="pace"></div></div>
       <div class="row" style="margin-top:12px"><b>This screen is</b><div class="seg" id="kind"></div></div>
@@ -89,6 +90,28 @@ input{border:2px solid var(--ink);border-radius:12px;background:#fff;min-height:
       <p id="net" role="status" style="margin:12px 0 0;font-weight:700"></p><div id="players"></div>
       <div id="bars" style="margin-top:16px"></div><div id="stats" style="margin-top:16px"></div>
       <div class="row" style="margin-top:18px"><button class="go" id="crown">Crown the winner</button><button class="soft" id="wipe" style="background:#efe9f2">Reset scores</button></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#own h2{font-size:clamp(30px,5vw,48px)}#own h3{font-size:24px}#own label{display:block;font-weight:700;margin:12px 0 4px}#own label small{font-weight:500}#own textarea{font:inherit;width:100%;border:2px solid var(--ink);border-radius:12px;padding:10px 14px;background:#fff;color:inherit;font-size:16px}
+#oErr{background:var(--ink);color:#fff;border-radius:12px;padding:10px 14px;margin:12px 0 0}#oList{display:grid;gap:10px;margin-top:12px}.oq{border-top:2px solid #efe9f2;padding-top:10px;overflow-wrap:anywhere}.oq b{display:block}.oq .row{margin-top:6px}.oq button,#own .lite{background:#efe9f2;color:var(--ink);min-height:44px;padding:8px 16px}#own .right{color:var(--c);font-weight:700}
+</style>
+<section id="own" hidden>
+  <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2>Your own questions</h2><button class="soft" id="ownBack">Back</button></div>
+  <div class="cols">
+    <form class="panel" id="oForm"><h3 id="oTitle">Add a question</h3>
+      <label for="oQ">Question</label><textarea id="oQ" rows="2" maxlength="140"></textarea>
+      <label for="oR">Right answer</label><input id="oR" maxlength="60" autocomplete="off">
+      <label for="oW1">Wrong answers <small>(three is best, but one is enough)</small></label><input id="oW1" maxlength="60" autocomplete="off" aria-label="Wrong answer 1"><input id="oW2" maxlength="60" autocomplete="off" aria-label="Wrong answer 2" style="margin-top:8px"><input id="oW3" maxlength="60" autocomplete="off" aria-label="Wrong answer 3" style="margin-top:8px">
+      <label for="oF">Something to say after <small>(only if you want)</small></label><textarea id="oF" rows="2" maxlength="200"></textarea>
+      <p id="oErr" role="alert" hidden></p>
+      <div class="row" style="margin-top:14px"><button class="go" id="oSave">Add question</button><button type="button" class="lite" id="oCancel" hidden>Cancel</button></div>
+    </form>
+    <div class="panel"><h3 id="oCount">No questions yet</h3><p style="margin:6px 0 0">They're played as round 6 and saved on this device. The order of the answers gets mixed up for you.</p><div id="oList"></div>
+      <h3 style="margin-top:22px">Share questions</h3><p style="margin:6px 0 10px">If someone else writes some on their phone, they tap Copy all and send you the text. Paste it here.</p>
+      <button type="button" class="lite" id="oCopy">Copy all</button><label for="oPaste">Paste questions</label><textarea id="oPaste" rows="4" placeholder="Question | right | wrong | wrong | wrong | something to say"></textarea><button type="button" class="lite" id="oAdd" style="margin-top:8px">Add these</button><p id="oMsg" role="status" style="margin:10px 0 0;font-weight:700"></p>
     </div>
   </div>
 </section>
@@ -191,14 +214,14 @@ const DATA=[
 ["How many Oscars did The Return of the King win?", ["7", "9", "11", "13"], 2, "It won every single award it was up for."]
 ]],
 ["TV soaps",[
-["Which soap had the famous 'body under the patio' storyline?", ["Emmerdale", "EastEnders", "Brookside", "Coronation Street"], 2, "The body belonged to Trevor Jordache."],
+["Which soap had the famous 'body under the patio' storyline?", ["Emmerdale", "EastEnders", "Brookside", "Hollyoaks"], 2, "The body belonged to Trevor Jordache."],
 ["Who shot Phil Mitchell in EastEnders in 2001?", ["Mel", "Lisa", "Steve", "Ian"], 1, "The storyline was known as Who Shot Phil?"],
-["Which birds hung on Hilda Ogden's wall in Coronation Street?", ["Swans", "Peacocks", "Flying ducks", "Owls"], 2, "Hilda was played by Jean Alexander for more than 20 years."],
+["What was Ethel's dog called in EastEnders?", ["Roly", "Wellard", "Willy", "Terence"], 2, "Roly was Den and Angie's poodle, and Wellard belonged to Robbie."],
 ["What crashed onto Emmerdale in December 1993?", ["A train", "A helicopter", "A petrol tanker", "A plane"], 3, "Around 18 million people tuned in."],
 ["Where was the soap Crossroads set?", ["A motel", "A hospital", "A department store", "A holiday camp"], 0, "It was near Birmingham, and first ran from 1964 to 1988."],
 ["Who turned out to have killed Archie Mitchell in EastEnders?", ["Ronnie", "Stacey", "Janine", "Peggy"], 1, "It came out in the live 25th anniversary episode in 2010."],
-["What was Corrie killer Richard Hillman's job?", ["Undertaker", "Financial adviser", "Builder", "Dentist"], 1, "He drove the Platts into the canal in 2003."],
-["What was Ken Barlow's first wife called?", ["Valerie", "Janet", "Deirdre", "Rita"], 0, "She was electrocuted by a hairdryer in 1971."]
+["Who turned out to have killed Lucy Beale in EastEnders?", ["Jane", "Bobby", "Ben", "Abi"], 1, "It came out in the live 30th anniversary week in 2015."],
+["Who did Tanya bury alive in EastEnders?", ["Max", "Jack", "Phil", "Ian"], 0, "She changed her mind and dug him back up."]
 ]],
 ["Yorkshire",[
 ["When is Yorkshire Day?", ["23 April", "1 June", "5 November", "1 August"], 3, "Yorkshire soldiers are said to have worn white roses in battle that day in 1759."],
@@ -248,22 +271,23 @@ const DATA=[
 ["What do people in Denmark throw at friends' doors on New Year's Eve?", ["Old plates", "Potatoes", "Shoes", "Fish"], 0, "The bigger your pile of broken china, the more popular you are."]
 ]]
 ];
-const GROUND={Animals:'#ffb938','90s kids':'#ff9ccb','Video games':'#7fe0c4','Fantasy films':'#cdb4ff','TV soaps':'#ffd24a',Yorkshire:'#a5d8ff','Plants and planets':'#b9e57a','Human anatomy':'#ffa493','General knowledge':'#ffc72c','Anything goes':'#8fe3ec'};
+const GROUND={Animals:'#ffb938','90s kids':'#ff9ccb','Video games':'#7fe0c4','Fantasy films':'#cdb4ff','TV soaps':'#ffd24a',Yorkshire:'#a5d8ff','Plants and planets':'#b9e57a','Human anatomy':'#ffa493','General knowledge':'#ffc72c','Anything goes':'#8fe3ec','Your own questions':'#ffe27a'};
+const OWN=5,MAX=30,setOwn=l=>{DATA[10]=['Your own questions',Array.isArray(l)?l:[]]},cats=r=>r===OWN?[10]:[r*2,r*2+1],count=r=>cats(r).reduce((a,c)=>a+DATA[c][1].length,0);setOwn([]);
 const SECS=[15,20,30],READ=5,REVEAL=7,INTRO=5,BOARD=9,LEAD=60,WIN=10800,SLOTS=1080;
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),fmt=n=>n.toLocaleString('en-GB');
-const blank=()=>({view:'home',names:[],played:[],sp:1,code:'',host:false,adj:0,me:'',ans:{},rounds:{},id:Math.random().toString(36).slice(2,12),g:'',codes:[],now:'',x:0,link:'',done:'',hold:{w:0,d:0,n:0,o:0},b:0,auto:0,notes:null});
+const blank=()=>({view:'home',names:[],played:[],sp:1,code:'',host:false,adj:0,me:'',ans:{},rounds:{},id:Math.random().toString(36).slice(2,12),g:'',codes:[],now:'',x:0,link:'',done:'',hold:{w:0,d:0,n:0,o:0},b:0,auto:0,notes:null,own:[],got:[],gotFor:''});
 let S=blank(),L=null,cur=null,ac=null,mute=false,lastTick=0;
 const save=()=>{try{localStorage.setItem('family-quiz-1',JSON.stringify(S))}catch(e){}};
 const now=()=>Date.now()+S.adj*1000;
 
 /* The code holds the round, the speed and the start time, so phones need no connection to each other.
-   Multiplying by 59 means any single wrong digit is caught. */
-const encode=(r,sp,startSec)=>String(((startSec/10)%SLOTS+SLOTS*(r+5*sp))*59+11).padStart(6,'0');
-const decode=code=>{const n=+code-11;if(!/^\d{6}$/.test(code)||n<0||n%59)return null;const v=n/59;if(v>=SLOTS*15)return null;
+   Multiplying by 47 means any single wrong digit is caught. */
+const encode=(r,sp,startSec)=>String(((startSec/10)%SLOTS+SLOTS*(r+6*sp))*47+11).padStart(6,'0');
+const decode=code=>{const n=+code-11;if(!/^\d{6}$/.test(code)||n<0||n%47)return null;const v=n/47;if(v>=SLOTS*18)return null;
   const slot=v%SLOTS,k=Math.floor(v/SLOTS),t=now()/1000,base=Math.floor(t/WIN)*WIN+slot*10;
-  const start=[base-WIN,base,base+WIN].sort((a,b)=>Math.abs(a-t)-Math.abs(b-t))[0];return{r:k%5,sp:Math.floor(k/5),start:start*1000,code}};
+  const start=[base-WIN,base,base+WIN].sort((a,b)=>Math.abs(a-t)-Math.abs(b-t))[0];return{r:k%6,sp:Math.floor(k/6),start:start*1000,code}};
 const plan=(r,sp)=>{const out=[];let t=0,i=0;const add=(o,d)=>{out.push({...o,from:t,to:t+=d})};
-  for(const c of[r*2,r*2+1]){add({k:'cat',c},INTRO);for(const q of DATA[c][1]){add({k:'r',c,q,i},READ);add({k:'q',c,q,i},SECS[sp]);add({k:'a',c,q,i},REVEAL);if(++i===10)add({k:'b',c},BOARD)}}return out};
+  const N=count(r);for(const c of cats(r)){add({k:'cat',c},INTRO);for(const q of DATA[c][1]){add({k:'r',c,q,i},READ);add({k:'q',c,q,i},SECS[sp]);add({k:'a',c,q,i},REVEAL);if(++i%10===0&&i<N-2)add({k:'b',c,i},BOARD)}}return out};
 /* hold: w = wait for the quizmaster after each answer, d = seconds the round has been held up so far, n = stops passed.
    The big screen sends it with every beat, so phones stop and carry on together. */
 const raw=()=>(now()-L.start)/1000-L.hold.d;
@@ -274,22 +298,25 @@ const mine=()=>S.ans[L.code]||(S.ans={[L.code]:{}},S.ans[L.code]);
 const pts=s=>{const m=mine()[s.i];return m&&m[0]===s.q[2]?50+Math.round(50*Math.max(0,1-m[1]/SECS[L.sp])):0};
 const tally=()=>{S.rounds[L.r]=L.plan.filter(s=>s.k==='q'&&s.to<=T()).reduce((a,s)=>a+pts(s),0);save()};
 const ground=c=>document.body.style.setProperty('--g',c||'#ffc72c');
-const catNames=r=>DATA[r*2][0]+' and '+(r===4?'Anything goes':DATA[r*2+1][0]);
+const catNames=r=>cats(r).map(c=>DATA[c][0]).join(' and ');
 
 /* Live link. Phones and the big screen swap names and scores through two free public message services, so if one is
    down the other carries on. If neither works the quiz still runs, and scores can be typed in by hand. */
 const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
 const BASE='family-quiz/'+(location.host+location.pathname).replace(/index\.html$/,'').replace(/[^a-z0-9]+/gi,'-').toLowerCase()+'/';
-const V=5;let nets=[],heard=0,best=null,board={};
+const V=6;let nets=[],heard=0,best=null,board={};
 const HOUR=36e5,linked=()=>Date.now()-heard<9000,fresh=p=>p.seen&&Date.now()-p.seen<12000;
-const topics=()=>S.host?S.codes.map(c=>BASE+c.c+'/p'):S.link?[BASE+S.link+'/h',BASE+S.link+'/p']:[];
+const topics=()=>S.host?S.codes.map(c=>BASE+c.c+'/p'):S.link?[BASE+S.link+'/h',BASE+S.link+'/p',BASE+S.link+'/q']:[];
 const subs=()=>{const t=topics();if(t.length)for(const c of nets)if(c.connected)c.subscribe(t)};
 const send=(t,o)=>{for(const c of nets)if(c.connected)c.publish(BASE+t,JSON.stringify(o))};
 function net(){if(nets.length||!window.mqtt)return;nets=BROKERS.map(u=>{const c=mqtt.connect(u,{clientId:'fq'+Math.random().toString(36).slice(2,14),reconnectPeriod:3000,connectTimeout:9000,keepalive:30});
   c.on('connect',()=>{subs();beat();if(S.host)refresh()});c.on('error',()=>{});c.on('message',(t,p)=>{let m;try{m=JSON.parse(p.toString())}catch(e){return}if(m&&typeof m==='object'&&t.startsWith(BASE))hear(...t.slice(BASE.length).split('/'),m)});return c})}
-function beat(){if(S.host){for(const c of S.codes)send(c.c+'/h',{t:Date.now(),c:S.now,x:S.x,g:S.g,v:V,b:S.b,...S.hold})}else if(S.link&&S.me)say()}
+const pack=()=>{if(L&&L.host&&L.r===OWN)send(S.now+'/q',{q:DATA[10][1]})};
+function beat(){if(S.host){pack();for(const c of S.codes)send(c.c+'/h',{t:Date.now(),c:S.now,x:S.x,g:S.g,v:V,b:S.b,...S.hold})}else if(S.link&&S.me)say()}
 function say(){if(S.host||!S.link)return;const a=L?Object.keys(mine()).map(Number):[];send(S.link+'/p',{id:S.id,n:S.me,r:S.rounds,g:S.g,c:L?L.code:'',a:a.length?Math.max(...a):-1,...(L?{k:L.r,h:mine()}:{})})}
-const clean=r=>{const o={};if(r&&typeof r==='object')for(let i=0;i<5;i++)if(Number.isFinite(r[i]))o[i]=Math.max(0,Math.min(1500,Math.round(r[i])));return o};
+const cut=(x,n)=>String(x??'').replace(/\s+/g,' ').trim().slice(0,n);
+const tidy=l=>(Array.isArray(l)?l:[]).filter(q=>Array.isArray(q)&&Array.isArray(q[1])&&q[1].length>1&&q[1].length<5&&q[2]>=0&&q[2]<q[1].length).slice(0,MAX).map(q=>[cut(q[0],140),q[1].map(a=>cut(a,60)),q[2]|0,cut(q[3],200)]);
+const clean=r=>{const o={};if(r&&typeof r==='object')for(let i=0;i<6;i++)if(Number.isFinite(r[i]))o[i]=Math.max(0,Math.min(3000,Math.round(r[i])));return o};
 const sum=r=>Object.values(r).reduce((a,b)=>a+b,0);
 function hear(code,kind,m){
   if(kind==='p'){const n=String(m.n||'').trim().slice(0,16),id=String(m.id||'').slice(0,16);if(!n||!id)return;const same=m.g===S.g,r=same?clean(m.r):{};
@@ -297,16 +324,18 @@ function hear(code,kind,m){
     let p=S.names.find(p=>p.id===id)||S.names.find(p=>p.n.toLowerCase()===n.toLowerCase()&&!fresh(p));if(!p){if(S.names.length>=40)return;p={n,s:0};S.names.push(p)}
     if(p.id!==id)p.base={...p.base,...p.r};
     p.id=id;p.n=n;p.seen=Date.now();p.a=m.a;p.c=m.c;if(same){const had=p.r&&Object.keys(p.r).length;p.r={...p.base,...r};if(had||Object.keys(p.r).length)p.s=sum(p.r);
-      if(m.k>=0&&m.k<5&&m.h&&typeof m.h==='object'){const h={};for(let i=0;i<15;i++){const a=m.h[i];if(Array.isArray(a)&&a[0]>=0&&a[0]<4&&Number.isFinite(a[1]))h[i]=[a[0]|0,Math.max(0,Math.min(60,a[1]))]}p.h={...p.h,[m.k|0]:h}}}
+      if(m.k>=0&&m.k<6&&m.h&&typeof m.h==='object'){const h={};for(let i=0;i<MAX;i++){const a=m.h[i];if(Array.isArray(a)&&a[0]>=0&&a[0]<4&&Number.isFinite(a[1]))h[i]=[a[0]|0,Math.max(0,Math.min(60,a[1]))]}p.h={...p.h,[m.k|0]:h}}}
     save();return refresh()}
+  if(kind==='q'){if(S.host||code!==S.link||S.gotFor===code&&S.got.length)return;const l=tidy(m.q);if(l.length){S.got=l;S.gotFor=code;setOwn(l);save();$('err').hidden=true}return}
   if(kind!=='h'||S.host||code!==S.link)return;
   heard=Date.now();if(Number.isFinite(m.t)){const o=m.t-Date.now()+40;if(best===null||o>best){best=o;S.adj=o/1000}}
   if($('nudge'))$('nudge').hidden=true;
-  if(Number.isInteger(m.v)&&m.v>V&&S.rv!==m.v){S.rv=m.v;save();location.replace(location.pathname+'?v='+m.v);return}
+  if(Number.isInteger(m.v)&&m.v>V&&S.rv!==m.v&&S.view!=='own'){S.rv=m.v;save();location.replace(location.pathname+'?v='+m.v);return}
   const g=String(m.g||'');if(g&&g!==S.g){if(S.g){S.rounds={};S.ans=L?{[L.code]:mine()}:{};board={}}S.g=g;save();say()}
   const c=String(m.c||''),num=x=>Number.isFinite(x)?x:0,hold={w:m.w?1:0,d:num(m.d),n:num(m.n),o:m.o?1:0},b=num(m.b);if(L&&L.code===c){L.hold=S.hold=hold;if(b)L.start=S.b=b}
   if(m.x){if(L&&L.code===c&&cur!=='end'){S.done=c;delete S.rounds[L.r];view('join')}return}
-  if(c&&c!==S.done&&(!L||L.code!==c)){const d=decode(c);if(!d)return;if(b)d.start=b;const t=(now()-d.start)/1000-hold.d;if(hold.o||t>-120&&(t<plan(d.r,d.sp).at(-1).to||hold.w&&hold.n<16)){S.link=c;subs();begin(d,false,hold)}}
+  if(S.view==='own')return;
+  if(c&&c!==S.done&&(!L||L.code!==c)){const d=decode(c);if(!d)return;if(d.r===OWN&&S.gotFor!==c){if(S.link!==c){S.link=c;subs();save()}return}if(b)d.start=b;const t=(now()-d.start)/1000-hold.d;if(hold.o||t>-120&&(t<plan(d.r,d.sp).at(-1).to||hold.w&&hold.n<plan(d.r,d.sp).filter(x=>x.k==='a'||x.k==='b').length)){S.link=c;subs();begin(d,false,hold)}}
 }
 const ranked=()=>S.names.filter(p=>p.s||fresh(p)).sort((a,b)=>b.s-a.s);
 const pos=(l,p)=>l.filter(q=>q.s>p.s).length+1,th=n=>n+(['th','st','nd','rd'][n%100>10&&n%100<14?0:n%10]||'th');
@@ -321,8 +350,8 @@ function refresh(){const on=S.names.filter(fresh);master();const n0=online()?'Li
 const put=(id,h)=>{const e=$(id);if(e&&e._h!==h){e._h=h;e.innerHTML=h}};
 const and=l=>l.length<2?l[0]||'':l.slice(0,-1).join(', ')+' and '+l.at(-1);
 const snap=()=>ranked().map(p=>({id:p.id,n:p.n,s:p.s}));
-const qs=r=>[r*2,r*2+1].flatMap(c=>DATA[c][1].map(q=>({q,c})));
-const shown=r=>L&&L.host&&L.r===r?L.plan.filter(s=>s.k==='q'&&s.to<=T()).length:S.played.includes(r)?15:0;
+const qs=r=>cats(r).flatMap(c=>DATA[c][1].map(q=>({q,c})));
+const shown=r=>L&&L.host&&L.r===r?L.plan.filter(s=>s.k==='q'&&s.to<=T()).length:S.played.includes(r)?count(r):0;
 /* one entry per question a player has had, in the order they were played */
 const log=(p,only)=>{const cr=L?.host?L.r:-1,rs=only!=null?[only]:[...S.played.filter(r=>r!==cr),...(cr>=0?[cr]:[])];return rs.filter(r=>p.h?.[r]).flatMap(r=>qs(r).slice(0,shown(r)).map(({q,c},i)=>{const a=p.h[r][i];return{c,t:a?a[1]:null,ok:!!a&&a[0]===q[2]}}))};
 const run=(l,ok)=>{let n=0;for(let i=l.length-1;i>=0&&l[i].ok===ok;i--)n++;return n};
@@ -344,18 +373,18 @@ function recap(end){const all=crew(),r=L.r,out=[];if(!all.length)return[];const 
   const top=Math.max(...got.map(x=>x.c));if(top)out.push(`Most right this round: ${and(got.filter(x=>x.c===top).map(x=>x.n))}, with ${top} of ${k}.`);
   const f=got.filter(x=>x.t!=null&&x.c>2).sort((a,b)=>a.t-b.t)[0];if(f)out.push(`Quickest fingers: ${f.n}, taking ${one(f.t)} seconds on average.`);
   if(all.length>1){const h=qs(r).slice(0,k).map(({q},i)=>({q,c:got.filter(x=>x.l[i]?.ok).length})).sort((a,b)=>a.c-b.c)[0];if(h&&h.c<all.length)out.push(`Hardest one so far: \u201c${esc(h.q[0])}\u201d ${h.c?`Only ${h.c} got it.`:'Nobody got it.'}`)}
-  if(end){for(const c of[r*2,r*2+1]){const m=got.map(x=>({n:x.n,c:x.l.filter(y=>y.c===c&&y.ok).length})),b=Math.max(...m.map(x=>x.c));if(b)out.push(`${DATA[c][0]} expert: ${and(m.filter(x=>x.c===b).map(x=>x.n))}, ${b} of ${DATA[c][1].length}.`)}
+  if(end){for(const c of cats(r)){const m=got.map(x=>({n:x.n,c:x.l.filter(y=>y.c===c&&y.ok).length})),b=Math.max(...m.map(x=>x.c));if(b)out.push(`${DATA[c][0]} expert: ${and(m.filter(x=>x.c===b).map(x=>x.n))}, ${b} of ${DATA[c][1].length}.`)}
     const l=snap(),b=(L.first||[]).filter(x=>x.s);if(b.length>1){const m=l.map((p,i)=>({n:esc(p.n),d:b.findIndex(x=>x.id===p.id)-i,k:b.some(x=>x.id===p.id)})).filter(x=>x.k).sort((a,b)=>b.d-a.d)[0];if(m&&m.d>0)out.push(`${m.n} climbed ${m.d} ${m.d===1?'place':'places'} this round.`)}}
   const l=snap();if(l.length>1&&l[0].s>l.at(-1).s)out.push(`${esc(l.at(-1).n)} needs ${fmt(l[0].s-l.at(-1).s)} points to catch ${esc(l[0].n)}.`);return out}
 const li=l=>l.map(x=>`<li>${x}</li>`).join('');
 const talk=()=>'<div class="panel talk"><h3>Things to say</h3><ul id="talk"></ul></div>';
 const list=s=>s.q[1].map((a,j)=>`<li class="${j===s.q[2]?'hit':''}"><u>${'ABCD'[j]}</u><span>${esc(a)}</span><em>${crew().filter(p=>p.c===L.code&&p.h?.[L.r]?.[s.i]?.[0]===j).map(p=>esc(p.n)).join(', ')}</em></li>`).join('');
 function master(){const b=$('next');if(!L||!L.host){b.hidden=true;return}const t=T(),s=t<0?null:L.plan.find(x=>t>=x.from&&t<x.to),on=crew(),out=s?.k==='q'?on.filter(p=>!(p.c===L.code&&p.a===s.i)):[];
-  const lab=L.hold.o?'Start the round':!s?'':s.k==='a'?(s.i===14?'Finish the round':s.i===9?'Show the scores':'Next question'):s.k==='b'?'Carry on':s.k==='q'&&on.length&&!out.length?'Show the answer':'';b.hidden=!lab;if(b.textContent!==lab)b.textContent=lab;
+  const lab=L.hold.o?'Start the round':!s?'':s.k==='a'?(L.plan.at(-1)===s?'Finish the round':L.plan[L.plan.indexOf(s)+1].k==='b'?'Show the scores':'Next question'):s.k==='b'?'Carry on':s.k==='q'&&on.length&&!out.length?'Show the answer':'';b.hidden=!lab;if(b.textContent!==lab)b.textContent=lab;
   if(s&&$('nl'))put('nl',list(s));
   if($('who'))$('who').textContent=on.length?`${on.length} ${on.length===1?'player':'players'} in`:'Nobody has joined yet';
   if($('still'))$('still').textContent=!on.length?'':out.length?'Waiting for '+and(out.map(p=>p.n)):'Everyone has answered';
-  if($('talk'))put('talk',s?.k==='a'?li(chat(s))+`<li class="fact"><b>Did you know?</b> ${esc(s.q[3])}</li>`:li(recap(!s))||'<li>Stats show up once people are playing.</li>')}
+  if($('talk'))put('talk',s?.k==='a'?li(chat(s))+(s.q[3]?`<li class="fact"><b>Did you know?</b> ${esc(s.q[3])}</li>`:''):li(recap(!s))||'<li>Stats show up once people are playing.</li>')}
 function step(){if(!L||!L.host)return;if(L.hold.o){L.hold.o=0;L.hold.d=(now()-L.start)/1000+3;save();beat();return tick()}const t=T(),s=L.plan.find(x=>t>=x.from&&t<x.to);if(!s||!'qab'.includes(s.k))return;L.hold.d+=raw()-s.to;if(s.k!=='q')L.hold.n=L.gates.indexOf(s)+1;save();beat();tick()}
 function drawStats(){const l=S.names.map(p=>({p,l:log(p)})).filter(x=>x.l.length);$('stats').innerHTML=l.length?'<h3>Player stats</h3>'+l.map(({p,l})=>{const t=avg(l),by=Object.values(l.reduce((m,x)=>{(m[x.c]=m[x.c]||{c:x.c,n:0,k:0}).n+=x.ok?1:0;m[x.c].k++;return m},{})).sort((a,b)=>b.n/b.k-a.n/a.k)[0];
   return`<div class="st"><b>${esc(p.n)}</b>${l.filter(x=>x.ok).length} of ${l.length} right${t!=null?`, ${one(t)} seconds on average`:''}. ${by.n?`Best at ${DATA[by.c][0]} (${by.n} of ${by.k}). `:''}Longest run: ${longest(l)}.</div>`}).join(''):''}
@@ -364,10 +393,10 @@ function place(){const e=$('place');if(!e)return;const l=Object.values(board).fi
 
 function beep(f,d=.12,at=0){if(!ac||mute||!L?.host)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}
 
-function view(v){S.view=v;for(const id of['home','host','join','live'])$(id).hidden=id!==v;if(v!=='live'){ground();L=null;S.code='';cur=null}save();scrollTo(0,0);if(v==='host')drawHost();if(v==='join')drawJoin()}
+function view(v){S.view=v;for(const id of['home','host','join','live','own'])$(id).hidden=id!==v;if(v!=='live'){ground();L=null;S.code='';cur=null}save();scrollTo(0,0);if(v==='host')drawHost();if(v==='join')drawJoin();if(v==='own')drawOwn()}
 
 function drawHost(){
-  $('rounds').innerHTML=[0,1,2,3,4].map(r=>`<button data-r="${r}" style="background:${GROUND[DATA[r*2+1][0]]};box-shadow:inset 0 0 0 3px var(--ink)"><span>Round ${r+1}<br><small>${catNames(r)}</small></span><small>${S.played.includes(r)?'Played':'15 questions'}</small></button>`).join('');
+  $('rounds').innerHTML=[0,1,2,3,4,5].map(r=>`<button data-r="${r}" style="background:${GROUND[DATA[cats(r).at(-1)][0]]};box-shadow:inset 0 0 0 3px var(--ink)"><span>Round ${r+1}<br><small>${catNames(r)}</small></span><small>${!count(r)?'Add some':S.played.includes(r)?'Played':count(r)+(count(r)===1?' question':' questions')}</small></button>`).join('');
   $('speed').innerHTML=SECS.map((s,i)=>`<button data-s="${i}" aria-pressed="${i===S.sp}">${s} seconds</button>`).join('');
   $('players').innerHTML=S.names.map((p,i)=>`<div class="pl"><b>${esc(p.n)}</b><input id="sc${i}" data-i="${i}" inputmode="numeric" maxlength="5" value="${p.s||''}" placeholder="0" aria-label="Total for ${esc(p.n)}"><button data-x="${i}" aria-label="Remove ${esc(p.n)}">×</button></div>`).join('');
   $('noPl').hidden=S.names.length>0;drawBars();drawStats();
@@ -377,7 +406,7 @@ function drawHost(){
 function drawBars(){const l=[...S.names].sort((a,b)=>b.s-a.s),m=Math.max(1,...l.map(p=>p.s));$('bars').innerHTML=l.some(p=>p.s)?l.map(p=>`<div class="bar"><span>${esc(p.n)}</span><span><i style="width:${p.s/m*100}%">${fmt(p.s)}</i></span></div>`).join(''):'';$('crown').hidden=!l.some(p=>p.s);$('wipe').hidden=!l.length&&!S.played.length}
 function drawJoin(){$('me').value=S.me;$('code').value='';$('err').hidden=true;const t=total();$('soFar').hidden=$('zero').hidden=!Object.keys(S.rounds).length;$('soFar').innerHTML=`Your total so far: <b>${fmt(t)}</b>`;$('zero').textContent='Start again from zero';$('wait').hidden=!(S.link&&linked())}
 
-function begin(d,host,hold){if(!host){S.link=d.code;S.x=0}L={...d,host,plan:plan(d.r,d.sp),hold:hold||{w:0,d:0,n:0,o:1},t0:Date.now()};S.b=L.start;L.gates=L.plan.filter(s=>s.k==='a'||s.k==='b');S.hold=L.hold;if(host)L.first=snap();S.code=d.code;S.host=host;cur=null;for(const id of['home','host','join'])$(id).hidden=true;$('live').hidden=false;$('live').className=host?(notes()?'notes':''):'phone';$('next').hidden=true;S.view='live';$('stop').textContent=host?'Stop round':'Leave round';$('snd').hidden=!host;$('full').hidden=!host||notes();save();scrollTo(0,0);try{navigator.wakeLock?.request('screen').catch(()=>{})}catch(e){}subs();beat();tick()}
+function begin(d,host,hold){if(!host){S.link=d.code;S.x=0}L={...d,host,plan:plan(d.r,d.sp),hold:hold||{w:0,d:0,n:0,o:1},t0:Date.now()};S.b=L.start;L.gates=L.plan.filter(s=>s.k==='a'||s.k==='b');S.hold=L.hold;if(host)L.first=snap();S.code=d.code;S.host=host;cur=null;for(const id of['home','host','join','own'])$(id).hidden=true;$('live').hidden=false;$('live').className=host?(notes()?'notes':''):'phone';$('next').hidden=true;S.view='live';$('stop').textContent=host?'Stop round':'Leave round';$('snd').hidden=!host;$('full').hidden=!host||notes();save();scrollTo(0,0);try{navigator.wakeLock?.request('screen').catch(()=>{})}catch(e){}subs();beat();tick()}
 
 function tick(){if(!L)return;if(!L.host&&L.hold.o&&heard<L.t0&&Date.now()-L.t0>9000)L.hold.o=0;const t=T(),bar=$('time').firstElementChild;
   const s=t<0?null:L.plan.find(x=>t>=x.from&&t<x.to),key=L.hold.o?'wait':t<0?'lobby':s?s.k+s.from:'end';
@@ -400,8 +429,8 @@ function draw(key,s){const st=$('stage');$('cnt').textContent='';setTimeout(()=>
       st.innerHTML=`<div class="mid"><h2>Round ${L.r+1} done</h2></div><div class="lb" id="lb"></div>${notes()?talk():''}<div class="mid">${ranked().length?'':'<p style="margin-bottom:16px">Everyone reads out the total on their phone.</p>'}<button class="go" data-go="host" style="font-size:20px;min-height:60px">${ranked().length?'Next round':'Enter the scores'}</button></div>`}
     else st.innerHTML=`<div class="mid"><p>${S.me?esc(S.me)+', your':'Your'} total is</p><div class="big num">${fmt(total())}</div><p class="big" id="place" style="font-size:34px;margin:6px 0 10px"></p><p>${fmt(S.rounds[L.r])} from this round. ${linked()?'Stay on this page to go straight into the next round.':'Read your total out to the quizmaster.'}</p><button class="soft" data-go="join" style="margin-top:22px">Enter a code</button></div>`;return}
   if(s.k==='cat'){st.innerHTML=`<div class="mid"><p>Next up</p><h2 style="font-size:clamp(48px,11vw,130px)">${DATA[s.c][0]}</h2></div>`;beep(440);beep(660,.2,.14);return}
-  if(s.k==='b'){beep(520);beep(660,.12,.13);beep(880,.3,.26);st.innerHTML=L.host?`<div class="mid"><h2>After 10 questions</h2></div><div class="lb" id="lb"></div>${notes()?talk():''}`:`<div class="mid"><p>After 10 questions you have</p><div class="big num">${fmt(total())}</div><p class="big" id="place" style="font-size:44px;margin-top:8px"></p></div>`;return}
-  $('where').textContent=`${L.host&&!notes()?DATA[s.c][0]+', question':'Question'} ${s.i+1} of 15`;
+  if(s.k==='b'){beep(520);beep(660,.12,.13);beep(880,.3,.26);st.innerHTML=L.host?`<div class="mid"><h2>After ${s.i} questions</h2></div><div class="lb" id="lb"></div>${notes()?talk():''}`:`<div class="mid"><p>After ${s.i} questions you have</p><div class="big num">${fmt(total())}</div><p class="big" id="place" style="font-size:44px;margin-top:8px"></p></div>`;return}
+  $('where').textContent=`${L.host&&!notes()?DATA[s.c][0]+', question':'Question'} ${s.i+1} of ${count(L.r)}`;
   if(s.k==='r'){if(L.host){L.prev=snap();beep(440,.1)}
     st.innerHTML=!L.host?`<div class="mid"><h2 style="font-size:clamp(38px,9vw,72px)">Listen to the quizmaster</h2><div class="big num" id="cd" style="margin-top:14px"></div></div>`
       :notes()?`<p class="say">Read it out. Phones show it in <b id="cd"></b></p><h2>${esc(s.q[0])}</h2><ul class="nl" id="nl"></ul>`:`<h2>${esc(s.q[0])}</h2><p class="say">Answers in <b id="cd"></b></p>`;return}
@@ -411,8 +440,24 @@ function draw(key,s){const st=$('stage');$('cnt').textContent='';setTimeout(()=>
   $('right').textContent=L.host?'':'Total '+fmt(total());
   st.innerHTML=`<h2>${esc(s.q[0])}</h2>${answers(s,true)}<p class="say">${L.host?'The answer is '+esc(s.q[1][s.q[2]]):p?`Correct! ${p} points`:m?`Not this time. It was ${esc(s.q[1][s.q[2]])}`:`No answer. It was ${esc(s.q[1][s.q[2]])}`}</p>${L.host?'<div class="chips" id="chips"></div>':''}`}
 
-$('toPlay').onclick=()=>{S.host=false;view('join')};$('toHost').onclick=()=>{S.host=true;S.adj=0;S.link='';S.g=S.g||Math.random().toString(36).slice(2,8);view('host');subs()};$('hostBack').onclick=$('joinBack').onclick=()=>view('home');
-$('rounds').onclick=e=>{const b=e.target.closest('button');if(!b)return;try{ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume()}catch(x){}
+let from='home',editing=-1;
+const mix=(right,wrong)=>{const o=[right,...wrong];if(o.every(x=>/^[\d,.]+$/.test(x)))o.sort((a,b)=>parseFloat(a.replace(/,/g,''))-parseFloat(b.replace(/,/g,'')));else for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return[o,o.indexOf(right)]};
+const make=(q,right,wrong,fact)=>{q=cut(q,140);right=cut(right,60);wrong=wrong.map(x=>cut(x,60)).filter(Boolean).slice(0,3);if(!q)return'Type the question first.';if(!right)return'Add the right answer.';if(!wrong.length)return'Add at least one wrong answer.';if(new Set([right,...wrong].map(x=>x.toLowerCase())).size<=wrong.length)return'Two of the answers are the same.';return[q,...mix(right,wrong),cut(fact,200)]};
+const keep=()=>{setOwn(S.own);S.played=S.played.filter(r=>r!==OWN);for(const p of S.names)if(p.h)delete p.h[OWN];save();drawOwn()};
+const wrongs=q=>q[1].filter((_,j)=>j!==q[2]);
+function drawOwn(){const l=S.own;$('oCount').textContent=l.length?`${l.length} ${l.length===1?'question':'questions'} so far`:'No questions yet';$('oCopy').hidden=!l.length;
+  $('oList').innerHTML=l.map((q,i)=>`<div class="oq"><b>${i+1}. ${esc(q[0])}</b><span class="right">${esc(q[1][q[2]])}</span> · ${wrongs(q).map(esc).join(' · ')}<div class="row"><button type="button" data-e="${i}">Edit</button><button type="button" data-d="${i}">Delete</button></div></div>`).join('')}
+function fill(q){const w=q?wrongs(q):[];$('oQ').value=q?q[0]:'';$('oR').value=q?q[1][q[2]]:'';[1,2,3].forEach(i=>$('oW'+i).value=w[i-1]||'');$('oF').value=q?q[3]:'';$('oErr').hidden=true;$('oTitle').textContent=q?'Edit question':'Add a question';$('oSave').textContent=q?'Save changes':'Add question';$('oCancel').hidden=!q}
+$('toOwn').onclick=()=>{from='home';view('own')};$('edit').onclick=()=>{from='host';view('own')};$('ownBack').onclick=()=>view(from);
+$('oCancel').onclick=()=>{editing=-1;fill()};
+$('oForm').onsubmit=e=>{e.preventDefault();const q=make($('oQ').value,$('oR').value,[1,2,3].map(i=>$('oW'+i).value),$('oF').value),bad=typeof q==='string'?q:editing<0&&S.own.length>=MAX?`That's the most you can have (${MAX}).`:'';if(bad){$('oErr').textContent=bad;$('oErr').hidden=false;return}
+  if(editing>=0)S.own[editing]=q;else S.own.push(q);editing=-1;fill();keep();$('oQ').focus()};
+$('oList').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.e){editing=+b.dataset.e;fill(S.own[editing]);$('oForm').scrollIntoView();$('oQ').focus()}else if(b.dataset.sure){S.own.splice(+b.dataset.d,1);editing=-1;fill();keep()}else{b.dataset.sure=1;b.textContent='Tap again to delete'}};
+$('oCopy').onclick=async()=>{const t=S.own.map(q=>{const w=wrongs(q);return[q[0],q[1][q[2]],w[0],w[1]||'',w[2]||'',q[3]].map(x=>String(x).replace(/\|/g,'/')).join(' | ')}).join('\n');try{await navigator.clipboard.writeText(t);$('oMsg').textContent='Copied. Now paste it into a message.'}catch(e){$('oPaste').value=t;$('oPaste').select();$('oMsg').textContent='Copy the text from the box above.'}};
+$('oAdd').onclick=()=>{let ok=0,no=0;const have=new Set(S.own.map(q=>q[0].toLowerCase()));for(const line of $('oPaste').value.split(/\r?\n/)){if(!line.trim())continue;const p=line.split('|').map(x=>x.trim()),q=make(p[0],p[1]||'',p.slice(2,5),p.slice(5).join(' '));if(typeof q==='string'||S.own.length>=MAX||have.has(q[0].toLowerCase()))no++;else{S.own.push(q);have.add(q[0].toLowerCase());ok++}}
+  if(ok){$('oPaste').value='';keep()}$('oMsg').textContent=ok||no?`Added ${ok}.`+(no?` Skipped ${no}: already there, not complete, or over the limit of ${MAX}.`:''):'Paste some questions in the box first.'};
+$('toPlay').onclick=()=>{S.host=false;setOwn(S.got);view('join')};$('toHost').onclick=()=>{S.host=true;setOwn(S.own);S.adj=0;S.link='';S.g=S.g||Math.random().toString(36).slice(2,8);view('host');subs()};$('hostBack').onclick=$('joinBack').onclick=()=>view('home');
+$('rounds').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(!count(+b.dataset.r)){from='host';return view('own')}try{ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume()}catch(x){}
   const r=+b.dataset.r,live=online(),used=c=>S.codes.some(x=>x.c===c);let t=Math.ceil((now()/1000+(live?0:LEAD-5))/10)*10;while(used(encode(r,S.sp,t)))t+=10;const code=encode(r,S.sp,t);
   S.codes=[...S.codes.filter(c=>Date.now()-c.at<5*HOUR&&c.c!==code).slice(-14),{c:code,at:Date.now()}];S.now=code;S.x=0;begin({r,sp:S.sp,start:t*1000,code},true,{w:S.auto?0:1,d:0,n:0,o:live?1:0})};
 $('speed').onclick=e=>{const b=e.target.closest('button');if(b){S.sp=+b.dataset.s;save();drawHost()}};
@@ -425,12 +470,12 @@ $('players').onclick=e=>{const i=e.target.dataset.x;if(i!=null){S.names.splice(i
 const twice=(b,label,fn)=>{b.onclick=()=>{if(b.dataset.sure){delete b.dataset.sure;b.textContent=label;fn()}else{b.dataset.sure=1;b.textContent='Tap again to confirm';setTimeout(()=>{delete b.dataset.sure;b.textContent=label},3000)}}};
 twice($('wipe'),'Reset scores',()=>{S.names=S.names.filter(p=>!p.id||fresh(p));S.names.forEach(p=>{p.s=0;p.r={};p.h={};p.base={}});S.played=[];S.g=Math.random().toString(36).slice(2,8);save();beat();drawHost()});
 twice($('zero'),'Start again from zero',()=>{S.rounds={};S.ans={};save();say();drawJoin()});
-$('crown').onclick=()=>{const m=Math.max(...S.names.map(p=>p.s)),w=S.names.filter(p=>p.s===m).map(p=>esc(p.n));for(const id of['home','host','join'])$(id).hidden=true;$('live').hidden=false;L=null;$('next').hidden=true;$('live').className='';$('time').hidden=true;$('where').textContent=$('right').textContent=$('cnt').textContent='';S.view='crown';$('stop').textContent='Back to scores';$('snd').hidden=true;$('full').hidden=false;
+$('crown').onclick=()=>{const m=Math.max(...S.names.map(p=>p.s)),w=S.names.filter(p=>p.s===m).map(p=>esc(p.n));for(const id of['home','host','join','own'])$(id).hidden=true;$('live').hidden=false;L=null;$('next').hidden=true;$('live').className='';$('time').hidden=true;$('where').textContent=$('right').textContent=$('cnt').textContent='';S.view='crown';$('stop').textContent='Back to scores';$('snd').hidden=true;$('full').hidden=false;
   $('stage').innerHTML=`<div class="mid"><h2 style="font-size:clamp(56px,14vw,170px)">${w.length>1?w.slice(0,-1).join(', ')+' and '+w.at(-1)+' tie!':w[0]+' wins!'}</h2><p style="margin-top:14px">${fmt(m)} points</p></div>`+Array.from({length:36},(_,i)=>`<span class="conf" style="left:${i*2.8}%;background:var(--${'abcd'[i%4]});animation-delay:-${(i*.73%3.4).toFixed(2)}s"></span>`).join('')};
 $('joinGo').onclick=()=>{S.me=$('me').value.trim();S.host=false;S.done='';const d=decode($('code').value.replace(/\D/g,'')),bad=m=>{$('err').textContent=m;$('err').hidden=false};if(!S.me)return bad('Add your name first, so your score shows on the big screen.');
-  if(!d)return bad('That code isn\'t right. Check the six numbers and try again.');const t=(now()-d.start)/1000,end=plan(d.r,d.sp).at(-1).to;
-  if(t>end||t<-90){S.link=d.code;best=null;subs();bad('Connecting to the big screen…');setTimeout(()=>{if(L||S.view!=='join'||S.link!==d.code)return;const late=(now()-d.start)/1000-end;
-    bad(late>0&&late<1800?'That round has finished. Ask for the new code.':'This phone\'s clock doesn\'t match the big screen. Set both to automatic date and time, then try again.')},6000);return}
+  if(!d)return bad('That code isn\'t right. Check the six numbers and try again.');const need=d.r===OWN&&S.gotFor!==d.code,t=(now()-d.start)/1000,end=need?0:plan(d.r,d.sp).at(-1).to;
+  if(need||t>end||t<-90){S.link=d.code;best=null;subs();bad('Connecting to the big screen…');setTimeout(()=>{if(L||S.view!=='join'||S.link!==d.code)return;const late=(now()-d.start)/1000-end;
+    bad(d.r===OWN&&S.gotFor!==d.code?'Couldn\'t get the questions from the quizmaster. Check you\'re both online and try again.':late>0&&late<1800?'That round has finished. Ask for the new code.':'This phone\'s clock doesn\'t match the big screen. Set both to automatic date and time, then try again.')},6000);return}
   $('code').blur();best=null;begin(d,false)};
 $('code').onkeydown=e=>{if(e.key==='Enter')$('joinGo').click()};
 $('stop').onclick=()=>{if(L&&!L.host){if(cur!=='end')S.link='';return view('join')}if(L&&cur!=='end'){S.x=1;for(const p of S.names)if(p.r){delete p.r[L.r];if(p.base)delete p.base[L.r];if(p.h)delete p.h[L.r];p.s=sum(p.r)}beat()}$('next').hidden=true;view('host')};
@@ -440,7 +485,7 @@ $('stage').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.data
   if(!L||L.host||b.dataset.j==null)return;const t=T(),s=L.plan.find(x=>t>=x.from&&t<x.to);if(s?.k!=='q'||cur!=='q'+s.from)return;
   mine()[s.i]=[+b.dataset.j,t-s.from];save();say();for(const x of b.parentNode.children)x.className=x===b?'pick':'';$('say').textContent='Locked in. You can still change it.'};
 
-const start=d=>{let o=d&&d.view?d:null;if(!o)try{o=JSON.parse(localStorage.getItem('family-quiz-1'))}catch(e){}if(o)S={...blank(),...o};
+const start=d=>{let o=d&&d.view?d:null;if(!o)try{o=JSON.parse(localStorage.getItem('family-quiz-1'))}catch(e){}if(o)S={...blank(),...o};S.own=tidy(S.own);S.got=tidy(S.got);setOwn(S.host?S.own:S.got);from=S.host?'host':'home';
   const c=S.view==='live'&&S.code?decode(S.code):null;if(c&&S.b)c.start=S.b;if(c&&(now()-c.start)/1000<(S.hold.w||S.hold.o?21600:S.hold.d+plan(c.r,c.sp).at(-1).to+600))begin(c,S.host,S.hold);else view(['live','crown'].includes(S.view)?(S.host?'host':'join'):S.view);setInterval(tick,100);setInterval(()=>{beat();if(S.host)refresh();else if(S.view==='join')$('wait').hidden=!(S.link&&linked())},2000);const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/mqtt@5.10.4/dist/mqtt.min.js';sc.onload=net;document.head.append(sc)};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
