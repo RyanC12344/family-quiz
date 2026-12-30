@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Family quiz night</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700&family=Lilita+One&display=swap">
+<style>
+:root{color-scheme:light;--g:#ffc72c;--ink:#22122b;--card:#fffdf8;--red:#cf2137;--a:#cf2137;--b:#1857c4;--c:#0f7350;--d:#7a2a8c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--g);color:var(--ink);font:500 17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;transition:background-color .5s}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:repeating-conic-gradient(from 4deg at 50% 62%,#ffffff40 0 9deg,#0000 9deg 18deg)}
+h1,h2,h3,.big{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+[hidden]{display:none!important}
+section{min-height:100%;padding:clamp(16px,3vw,40px) max(5vw,16px);max-width:1240px;margin:auto}
+button,input{font:inherit;color:inherit}
+button{border:0;border-radius:14px;min-height:48px;padding:10px 20px;font-weight:700;cursor:pointer;background:var(--ink);color:#fff}
+button.go{background:var(--red)}button.soft{background:#ffffffb8;color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:4px solid var(--b);outline-offset:3px}
+input{border:2px solid var(--ink);border-radius:12px;background:#fff;min-height:48px;padding:8px 14px;width:100%}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#home{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(12px,3vw,48px);align-items:center}
+#home h1{font-size:clamp(44px,8vw,84px)}#home p{font-size:18px;max-width:36ch;margin:14px 0 22px}
+#home svg{width:100%;max-height:78vh}#home button{font-size:19px;min-height:60px;flex:1 1 240px}
+@media(max-width:640px){#home{grid-template-columns:1fr;align-content:center;gap:8px}#home svg{max-height:42vh;order:-1}#home p{margin:8px 0 16px}}
+</style>
+<section id="home">
+  <div>
+    <h1>Family quiz night</h1>
+    <p>75 questions in five rounds. One screen runs the quiz and everyone answers on their own phone.</p>
+    <div class="row"><button class="go" id="toPlay">Play on this phone</button><button id="toHost">Run the quiz here</button></div>
+  </div>
+  <svg viewBox="-14 0 548 480" role="img" aria-label="A big red quiz buzzer with A, B, C and D paddles behind it">
+    <g font-family="Lilita One,Impact,sans-serif" font-size="66" text-anchor="middle" fill="#fff">
+      <g transform="rotate(-42 260 400)"><path d="M251 130h18v240h-18z" fill="#8a5a2b"/><circle cx="260" cy="96" r="62" fill="#cf2137"/><path d="M208 130a62 62 0 0 0 114-34 62 62 0 0 1-114 34z" fill="#0002"/><text x="260" y="119">A</text></g>
+      <g transform="rotate(42 260 400)"><path d="M251 130h18v240h-18z" fill="#8a5a2b"/><circle cx="260" cy="96" r="62" fill="#7a2a8c"/><path d="M208 130a62 62 0 0 0 114-34 62 62 0 0 1-114 34z" fill="#0002"/><text x="260" y="119">D</text></g>
+      <g transform="rotate(-14 260 400)"><path d="M251 130h18v240h-18z" fill="#a56f38"/><circle cx="260" cy="86" r="66" fill="#1857c4"/><path d="M204 122a66 66 0 0 0 122-36 66 66 0 0 1-122 36z" fill="#0002"/><text x="260" y="109">B</text></g>
+      <g transform="rotate(14 260 400)"><path d="M251 130h18v240h-18z" fill="#a56f38"/><circle cx="260" cy="86" r="66" fill="#0f7350"/><path d="M204 122a66 66 0 0 0 122-36 66 66 0 0 1-122 36z" fill="#0002"/><text x="260" y="109">C</text></g>
+    </g>
+    <ellipse cx="282" cy="448" rx="206" ry="22" fill="#22122b30"/>
+    <path d="M84 384h352l22 50q2 14-14 14H76q-16 0-14-14z" fill="#22122b"/><path d="M84 384h352l6 14H78z" fill="#4a3355"/>
+    <path d="M112 384c0-10 6-22 16-22h264c10 0 16 12 16 22z" fill="#d9d4de"/><path d="M300 362h92c10 0 16 12 16 22H300z" fill="#a9a1b3"/>
+    <path d="M134 364C134 268 190 222 260 222s126 46 126 142z" fill="#e3263f"/>
+    <path d="M386 364c0-96-56-142-126-142 60 14 84 66 84 142z" fill="#ad1730"/>
+    <path d="M166 326c4-46 30-74 66-82-22 20-38 46-42 82z" fill="#ff8b93"/>
+  </svg>
+</section>
+
+<style>
+#host h2{font-size:clamp(32px,5vw,48px)}#host h3{font-size:26px}
+.cols{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(16px,3vw,36px);margin-top:20px;align-items:start}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border-radius:22px;padding:clamp(16px,2.4vw,28px)}
+#rounds{display:grid;gap:10px}
+#rounds button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;color:var(--ink);font-size:19px;min-height:66px;border-radius:18px}
+#rounds small{font-size:14px;font-weight:500}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{background:#fff;color:var(--ink);min-height:44px;padding:8px 16px}.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.pl{display:grid;grid-template-columns:minmax(0,1fr) 104px 44px;gap:8px;align-items:center;margin-top:8px}
+.pl b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pl button{padding:0;min-height:44px;background:#efe9f2;color:var(--ink);font-size:20px}
+.bar{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;align-items:center;margin-top:6px}
+.bar span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.bar i{display:block;font-style:normal;font-weight:700;background:var(--b);color:#fff;border-radius:8px;padding:5px 10px;text-align:right;min-width:62px;transition:width .5s}.bar:first-child i{background:var(--red)}
+#host ol{margin:10px 0 0;padding-left:22px}
+</style>
+<section id="host" hidden>
+  <div class="row" style="justify-content:space-between"><h2>Pick a round</h2><button class="soft" id="hostBack">Back</button></div>
+  <div class="cols">
+    <div>
+      <div id="rounds"></div>
+      <div class="row" style="margin-top:16px"><b>Time to answer</b><div class="seg" id="speed"></div></div>
+      <div class="panel" style="margin-top:16px"><h3>How it works</h3><ol><li>Send everyone the link to this page.</li><li>They tap Play on this phone.</li><li>Pick a round here and read out the code. You get a minute before it starts.</li><li>Names and scores fill in by themselves, and phones join later rounds without a new code.</li></ol></div>
+    </div>
+    <div class="panel">
+      <h3>Scores</h3>
+      <form class="row" id="addForm" style="margin-top:12px;flex-wrap:nowrap"><input id="newName" placeholder="Add a player" aria-label="Player name" maxlength="16" autocomplete="off"><button>Add</button></form>
+      <p id="noPl" style="margin:12px 0 0">Names appear here when people join. You can also add someone or change a score by hand.</p>
+      <div id="players"></div>
+      <div id="bars" style="margin-top:16px"></div>
+      <div class="row" style="margin-top:18px"><button class="go" id="crown">Crown the winner</button><button class="soft" id="wipe" style="background:#efe9f2">Reset scores</button></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#join{display:grid;place-content:center;gap:14px;grid-template-columns:minmax(0,440px)}
+#join h2{font-size:clamp(36px,9vw,52px)}#join label{font-weight:700;display:block;margin-bottom:4px}
+#code{font:400 40px/1 "Lilita One",Impact,sans-serif;text-align:center;letter-spacing:.08em;min-height:72px}
+#err{background:var(--ink);color:#fff;border-radius:12px;padding:10px 14px;margin:0}
+</style>
+<section id="join" hidden>
+  <h2>Type in the code</h2>
+  <div><label for="me">Your name</label><input id="me" maxlength="16" autocomplete="off"></div>
+  <div><label for="code">Code from the big screen</label><input id="code" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="000 000"></div>
+  <p id="err" role="alert" hidden></p>
+  <button class="go" id="joinGo" style="min-height:60px;font-size:20px">Join the round</button>
+  <p id="soFar" style="margin:0" hidden></p><p id="wait" style="margin:0;font-weight:700" hidden>Your phone is linked. The next round starts by itself.</p>
+  <div class="row"><button class="soft" id="joinBack">Back</button><button class="soft" id="zero" hidden>Start again from zero</button></div>
+</section>
+
+<style>
+#live{display:flex;flex-direction:column;gap:clamp(10px,2vh,22px)}
+#time{height:18px;border-radius:9px;background:#ffffff8c;overflow:hidden}#time i{display:block;height:100%;width:100%;background:var(--ink)}#time.low i{background:var(--red)}
+#top{justify-content:space-between;flex-wrap:nowrap;font-weight:700;white-space:nowrap}
+#stage{flex:1;display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,3vh,34px)}
+#stage h2{font-size:clamp(29px,5.4vw,66px)}
+.mid{text-align:center}.mid p{margin:0;font-size:clamp(17px,2.2vw,24px)}
+.pin{font-size:clamp(68px,17vw,190px);letter-spacing:.03em}.num{font-size:clamp(64px,14vw,150px)}
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.6vw,18px)}
+.ans button{display:flex;align-items:center;gap:14px;text-align:left;color:#fff;border-radius:20px;min-height:clamp(64px,13vh,130px);font-size:clamp(19px,2.8vw,34px);line-height:1.15;padding:10px 18px;opacity:1;cursor:default}
+.ans button u{flex:none;text-decoration:none;display:grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:#fff;font:400 1em/1 "Lilita One",Impact,sans-serif}
+.ans button:nth-child(1){background:var(--a)}.ans button:nth-child(2){background:var(--b)}.ans button:nth-child(3){background:var(--c)}.ans button:nth-child(4){background:var(--d)}
+.ans button:nth-child(1) u{color:var(--a)}.ans button:nth-child(2) u{color:var(--b)}.ans button:nth-child(3) u{color:var(--c)}.ans button:nth-child(4) u{color:var(--d)}
+.phone .ans button{cursor:pointer}.ans .pick{box-shadow:0 0 0 5px #fff,0 0 0 11px var(--ink)}
+.ans .no{opacity:.28}.ans .yes{box-shadow:0 0 0 5px #fff,0 0 0 11px var(--ink);animation:pop .4s}
+@keyframes pop{50%{transform:scale(1.04)}}
+.say{background:var(--card);border-radius:18px;padding:12px 18px;font-size:19px;font-weight:700;margin:0;text-align:center;min-height:54px}
+@media(max-width:640px){.say{font-size:17px;padding:13px 12px}.ans{grid-template-columns:1fr}.ans button{min-height:62px}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:46px}.chips span{background:var(--card);border-radius:12px;padding:7px 14px;font-weight:700;font-size:clamp(16px,1.7vw,22px)}.chips i{font-style:normal;color:var(--b);margin-left:8px}
+.lb{display:grid;gap:10px;width:min(100%,860px);margin:0 auto}.lb div{display:grid;grid-template-columns:2.2ch minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--card);border-radius:16px;padding:clamp(8px,1.4vh,16px) 22px;font-size:clamp(20px,3vw,36px);font-weight:700}.lb div:first-child{background:var(--red);color:#fff}.lb b{font:400 1.1em/1 "Lilita One",Impact,sans-serif}.lb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#cnt{margin-left:auto;font-weight:700}
+.conf{position:fixed;top:-20px;width:12px;height:20px;animation:fall 3.4s linear infinite}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+</style>
+<section id="live" hidden>
+  <div class="row" id="top"><span id="where"></span><span id="right"></span></div>
+  <div id="time"><i></i></div>
+  <div id="stage"></div>
+  <div class="row" id="foot"><button class="soft" id="stop">Stop round</button><button class="soft" id="snd" aria-pressed="true">Sound on</button><button class="soft" id="full">Full screen</button><span id="cnt"></span></div>
+</section>
+
+<script>
+{
+// [category, [question, [answers], index of the right answer]]
+const DATA=[
+["Animals",[
+["How many hearts does an octopus have?", ["1", "2", "8", "3"], 3],
+["What is a group of flamingos called?", ["A pandemonium", "A parliament", "A tower", "A flamboyance"], 3],
+["What shape is a wombat's poo?", ["Cubes", "Spirals", "Perfect spheres", "Long tubes"], 0],
+["Which is the only mammal that can truly fly?", ["Flying squirrel", "Bat", "Sugar glider", "Colugo"], 1],
+["What colour is a polar bear's skin under its fur?", ["Pink", "White", "Black", "Grey"], 2],
+["What is a baby hare called?", ["Kit", "Cub", "Joey", "Leveret"], 3],
+["Which bird can fly backwards?", ["Hummingbird", "Kingfisher", "Swift", "Robin"], 0],
+["Which animal has fingerprints almost identical to a human's?", ["Koala", "Raccoon", "Sloth", "Hedgehog"], 0]
+]],
+["90s kids",[
+["Which of these was NOT a starter in Pokémon Red and Blue?", ["Bulbasaur", "Pikachu", "Squirtle", "Charmander"], 1],
+["Which game came on the Nokia 3310?", ["Snake II", "Tetris", "Pong", "Pac-Man"], 0],
+["Which egg-shaped digital pet was the must-have toy of 1997?", ["Furby", "Beanie Baby", "Pogs", "Tamagotchi"], 3],
+["Which of these films came out first?", ["Shrek", "Toy Story", "Finding Nemo", "Monsters, Inc."], 1],
+["What colour was Tinky Winky in Teletubbies?", ["Green", "Yellow", "Purple", "Red"], 2],
+["Which Spice Girl was Mel C?", ["Scary", "Baby", "Posh", "Sporty"], 3],
+["Which MSN Messenger feature shook your friend's chat window?", ["Poke", "Nudge", "Buzz", "Tickle"], 1]
+]],
+["Video games",[
+["What colour is Clyde, one of the ghosts in Pac-Man?", ["Red", "Pink", "Orange", "Blue"], 2],
+["Which 1972 arcade game was a simple version of table tennis?", ["Space Invaders", "Pong", "Asteroids", "Breakout"], 1],
+["In Minecraft, which creature blows up when it gets close to you?", ["Zombie", "Enderman", "Creeper", "Skeleton"], 2],
+["What kind of animal is Sonic's friend Tails?", ["Squirrel", "Fox", "Cat", "Raccoon"], 1],
+["Which real city is GTA: Vice City based on?", ["Los Angeles", "Miami", "New York", "Las Vegas"], 1],
+["What is the hero of The Legend of Zelda called?", ["Link", "Zelda", "Ganon", "Epona"], 0],
+["Which Nintendo console with motion-sensing remotes came out in 2006?", ["Wii", "GameCube", "Switch", "DS"], 0]
+]],
+["Fantasy films",[
+["Who played Gandalf in The Lord of the Rings films?", ["Christopher Lee", "Michael Gambon", "Ian McKellen", "Richard Harris"], 2],
+["What position does Harry Potter play in Quidditch?", ["Chaser", "Seeker", "Keeper", "Beater"], 1],
+["What does the White Witch tempt Edmund with in Narnia?", ["Fudge", "Chocolate", "Turkish delight", "Toffee apples"], 2],
+["Who played the Goblin King in Labyrinth (1986)?", ["Sting", "Mick Jagger", "Adam Ant", "David Bowie"], 3],
+["What is the luckdragon called in The NeverEnding Story?", ["Smaug", "Draco", "Toothless", "Falkor"], 3],
+["What does the Tin Man want from the Wizard of Oz?", ["A heart", "A brain", "Courage", "A way home"], 0],
+["In The Lord of the Rings, how many rings were given to the dwarves?", ["One", "Seven", "Three", "Nine"], 1],
+["In The Princess Bride, what does Westley say when he means 'I love you'?", ["As you wish", "If you insist", "Yes, my lady", "For ever and always"], 0]
+]],
+["TV soaps",[
+["What is the pub in Coronation Street called?", ["The Queen Vic", "The Woolpack", "The Rovers Return", "The Dog in the Pond"], 2],
+["What is the fictional London borough in EastEnders?", ["Weatherfield", "Holby", "Erinsborough", "Walford"], 3],
+["Which soap had the famous 'body under the patio' storyline?", ["Emmerdale", "Brookside", "EastEnders", "Coronation Street"], 1],
+["Who shot Phil Mitchell in EastEnders in 2001?", ["Mel", "Steve", "Ian", "Lisa"], 3],
+["What was Emmerdale called when it began in 1972?", ["Beckindale", "The Woolpack", "Emmerdale Farm", "The Dales"], 2],
+["Which birds hung on Hilda Ogden's wall in Coronation Street?", ["Swans", "Peacocks", "Flying ducks", "Owls"], 2],
+["Which Australian soap is set on Ramsay Street?", ["Neighbours", "Home and Away", "The Sullivans", "Sons and Daughters"], 0],
+["Who did Dirty Den hand divorce papers to on Christmas Day 1986?", ["Pauline", "Pat", "Angie", "Dot"], 2]
+]],
+["Yorkshire",[
+["Which is the tallest of the Yorkshire Three Peaks?", ["Whernside", "Ingleborough", "Pen-y-ghent", "Great Whernside"], 0],
+["Where did the first Bettys tea room open in 1919?", ["Harrogate", "York", "Ilkley", "Northallerton"], 0],
+["Which Yorkshire station was Hogsmeade in the first Harry Potter film?", ["Pickering", "Haworth", "Goathland", "Settle"], 2],
+["When is Yorkshire Day?", ["1 August", "23 April", "1 June", "5 November"], 0],
+["Which seaside town's abbey features in the story of Dracula?", ["Scarborough", "Filey", "Bridlington", "Whitby"], 3],
+["In which village did the Brontë sisters live?", ["Grassington", "Haworth", "Hebden Bridge", "Pateley Bridge"], 1],
+["Which Yorkshire town is famous for its liquorice?", ["Barnsley", "Skipton", "Selby", "Pontefract"], 3]
+]],
+["Plants and planets",[
+["Which planet has the shortest day?", ["Mercury", "Jupiter", "Mars", "Neptune"], 1],
+["Which planet spins tipped over on its side?", ["Saturn", "Venus", "Uranus", "Mars"], 2],
+["Which is the hottest planet in our solar system?", ["Mercury", "Venus", "Mars", "Jupiter"], 1],
+["On which planet is Olympus Mons, the tallest volcano we know of?", ["Venus", "Mars", "Earth", "Mercury"], 1],
+["Which plant is nicknamed the corpse flower because of its smell?", ["Titan arum", "Foxglove", "Venus flytrap", "Deadly nightshade"], 0],
+["Which plant can grow around 90cm in a single day?", ["Ivy", "Stinging nettle", "Bamboo", "Sunflower"], 2],
+["To a botanist, which of these is a true berry?", ["Strawberry", "Raspberry", "Banana", "Blackberry"], 2],
+["Which spice comes from a crocus flower?", ["Saffron", "Turmeric", "Paprika", "Cinnamon"], 0]
+]],
+["Human anatomy",[
+["What is the largest organ of the human body?", ["Skin", "Liver", "Lungs", "Brain"], 0],
+["How many bones does an adult usually have?", ["186", "226", "306", "206"], 3],
+["Where is the smallest bone in your body?", ["Nose", "Ear", "Little toe", "Little finger"], 1],
+["What is your hallux?", ["Thumb", "Belly button", "Kneecap", "Big toe"], 3],
+["What are you really hitting when you bang your funny bone?", ["A bone", "A muscle", "A nerve", "A tendon"], 2],
+["What is the largest single muscle in the body?", ["Biceps (arm)", "Pectoralis major (chest)", "Gastrocnemius (calf)", "Gluteus maximus (bum)"], 3],
+["Dogs and chimps have a bone in this body part, but humans don't. What is it?", ["Tongue", "Nose", "Earlobe", "Penis"], 3]
+]],
+["General knowledge",[
+["Who scored a hat-trick in the 1966 World Cup final?", ["Bobby Charlton", "Martin Peters", "Geoff Hurst", "Bobby Moore"], 2],
+["Before decimalisation in 1971, how many old pence were in a shilling?", ["10", "12", "20", "240"], 1],
+["ABBA won Eurovision with Waterloo in 1974. Where was it held?", ["Harrogate", "Brighton", "Stockholm", "London"], 1],
+["In which seaside town is Fawlty Towers set?", ["Torquay", "Bournemouth", "Scarborough", "Blackpool"], 0],
+["What is the longest river in the UK?", ["Thames", "Trent", "Ouse", "Severn"], 3],
+["Strictly speaking, what is Big Ben?", ["The bell", "The tower", "The clock face", "The architect"], 0],
+["What is the capital of Australia?", ["Sydney", "Melbourne", "Perth", "Canberra"], 3],
+["Which letter appears in no US state name?", ["Z", "X", "Q", "J"], 2]
+]],
+["Anything goes",[
+["Who won The X Factor in 2010, the year One Direction came third?", ["Matt Cardle", "Rebecca Ferguson", "Cher Lloyd", "Joe McElderry"], 0],
+["What is Scotland's national animal?", ["Unicorn", "Stag", "Highland cow", "Golden eagle"], 0],
+["What is the dot above a letter i called?", ["A jot", "A tittle", "A dibble", "A speck"], 1],
+["How long did the 1896 war between Britain and Zanzibar last?", ["Six hours", "Two days", "Under an hour", "One week"], 2],
+["Counting overseas territories, which country has the most time zones?", ["Russia", "USA", "France", "China"], 2],
+["How many grapes do people in Spain eat at midnight on New Year's Eve?", ["7", "10", "24", "12"], 3],
+["Which of these countries is first to reach the New Year?", ["New Zealand", "Kiribati", "Fiji", "Australia"], 1]
+]]
+];
+const GROUND={Animals:'#ffb938','90s kids':'#ff9ccb','Video games':'#7fe0c4','Fantasy films':'#cdb4ff','TV soaps':'#ffd24a',Yorkshire:'#a5d8ff','Plants and planets':'#b9e57a','Human anatomy':'#ffa493','General knowledge':'#ffc72c','Anything goes':'#8fe3ec'};
+const SECS=[15,20,30],REVEAL=7,INTRO=5,BOARD=9,LEAD=60,LEAD2=25,WIN=10800,SLOTS=1080;
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),fmt=n=>n.toLocaleString('en-GB');
+const blank=()=>({view:'home',names:[],played:[],sp:1,code:'',host:false,adj:0,me:'',ans:{},rounds:{},id:Math.random().toString(36).slice(2,12),g:'',codes:[],now:'',x:0,link:'',done:''});
+let S=blank(),L=null,cur=null,ac=null,mute=false,lastTick=0;
+const save=()=>{try{localStorage.setItem('family-quiz-1',JSON.stringify(S))}catch(e){}};
+const now=()=>Date.now()+S.adj*1000;
+
+/* The code holds the round, the speed and the start time, so phones need no connection to each other.
+   Multiplying by 59 means any single wrong digit is caught. */
+const encode=(r,sp,startSec)=>String(((startSec/10)%SLOTS+SLOTS*(r+5*sp))*59+7).padStart(6,'0');
+const decode=code=>{const n=+code-7;if(!/^\d{6}$/.test(code)||n<0||n%59)return null;const v=n/59;if(v>=SLOTS*15)return null;
+  const slot=v%SLOTS,k=Math.floor(v/SLOTS),t=now()/1000,base=Math.floor(t/WIN)*WIN+slot*10;
+  const start=[base-WIN,base,base+WIN].sort((a,b)=>Math.abs(a-t)-Math.abs(b-t))[0];return{r:k%5,sp:Math.floor(k/5),start:start*1000,code}};
+const plan=(r,sp)=>{const out=[];let t=0,i=0;const add=(o,d)=>{out.push({...o,from:t,to:t+=d})};
+  for(const c of[r*2,r*2+1]){add({k:'cat',c},INTRO);for(const q of DATA[c][1]){add({k:'q',c,q,i},SECS[sp]);add({k:'a',c,q,i},REVEAL);if(++i===10)add({k:'b',c},BOARD)}}return out};
+const total=()=>Object.values(S.rounds).reduce((a,b)=>a+b,0);
+const mine=()=>S.ans[L.code]||(S.ans={[L.code]:{}},S.ans[L.code]);
+const pts=s=>{const m=mine()[s.i];return m&&m[0]===s.q[2]?50+Math.round(50*Math.max(0,1-m[1]/SECS[L.sp])):0};
+const tally=()=>{S.rounds[L.r]=L.plan.filter(s=>s.k==='q'&&s.to<=(now()-L.start)/1000).reduce((a,s)=>a+pts(s),0);save()};
+const ground=c=>document.body.style.setProperty('--g',c||'#ffc72c');
+const catNames=r=>DATA[r*2][0]+' and '+(r===4?'Anything goes':DATA[r*2+1][0]);
+
+/* Live link. Phones and the big screen swap names and scores through two free public message services, so if one is
+   down the other carries on. If neither works the quiz still runs, and scores can be typed in by hand. */
+const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+const BASE='family-quiz/'+(location.host+location.pathname).replace(/index\.html$/,'').replace(/[^a-z0-9]+/gi,'-').toLowerCase()+'/';
+let nets=[],heard=0,best=null,board={};
+const HOUR=36e5,linked=()=>Date.now()-heard<9000,fresh=p=>p.seen&&Date.now()-p.seen<12000;
+const topics=()=>S.host?S.codes.map(c=>BASE+c.c+'/p'):S.link?[BASE+S.link+'/h',BASE+S.link+'/p']:[];
+const subs=()=>{const t=topics();if(t.length)for(const c of nets)if(c.connected)c.subscribe(t)};
+const send=(t,o)=>{for(const c of nets)if(c.connected)c.publish(BASE+t,JSON.stringify(o))};
+function net(){if(nets.length||!window.mqtt)return;nets=BROKERS.map(u=>{const c=mqtt.connect(u,{clientId:'fq'+Math.random().toString(36).slice(2,14),reconnectPeriod:3000,connectTimeout:9000,keepalive:30});
+  c.on('connect',()=>{subs();beat()});c.on('error',()=>{});c.on('message',(t,p)=>{let m;try{m=JSON.parse(p.toString())}catch(e){return}if(m&&typeof m==='object'&&t.startsWith(BASE))hear(...t.slice(BASE.length).split('/'),m)});return c})}
+function beat(){if(S.host){for(const c of S.codes)send(c.c+'/h',{t:Date.now(),c:S.now,x:S.x,g:S.g})}else if(S.link&&S.me)say()}
+function say(){if(S.host||!S.link)return;const a=L?Object.keys(mine()).map(Number):[];send(S.link+'/p',{id:S.id,n:S.me,r:S.rounds,g:S.g,c:L?L.code:'',a:a.length?Math.max(...a):-1})}
+const clean=r=>{const o={};if(r&&typeof r==='object')for(let i=0;i<5;i++)if(Number.isFinite(r[i]))o[i]=Math.max(0,Math.min(1500,Math.round(r[i])));return o};
+const sum=r=>Object.values(r).reduce((a,b)=>a+b,0);
+function hear(code,kind,m){
+  if(kind==='p'){const n=String(m.n||'').trim().slice(0,16),id=String(m.id||'').slice(0,16);if(!n||!id)return;const same=m.g===S.g,r=same?clean(m.r):{};
+    if(!S.host){if(id===S.id||!same)return;board[id]={n,s:sum(r),seen:Date.now()};if(n.toLowerCase()===S.me.toLowerCase()&&S.id>id){S.me=S.me.slice(0,14)+' 2';save();say()}return place()}
+    let p=S.names.find(p=>p.id===id)||S.names.find(p=>p.n.toLowerCase()===n.toLowerCase()&&!fresh(p));if(!p){if(S.names.length>=40)return;p={n,s:0};S.names.push(p)}
+    p.id=id;p.n=n;p.seen=Date.now();p.a=m.a;p.c=m.c;if(Object.keys(r).length){p.r={...p.r,...r};p.s=sum(p.r)}save();return refresh()}
+  if(kind!=='h'||S.host||code!==S.link)return;
+  heard=Date.now();if(Number.isFinite(m.t)){const o=m.t-Date.now()+40;if(best===null||o>best){best=o;S.adj=o/1000}}
+  if($('nudge'))$('nudge').hidden=true;
+  const g=String(m.g||'');if(g&&g!==S.g){if(S.g){S.rounds={};S.ans=L?{[L.code]:mine()}:{};board={}}S.g=g;save();say()}
+  const c=String(m.c||'');
+  if(m.x){if(L&&L.code===c&&cur!=='end'){S.done=c;delete S.rounds[L.r];view('join')}return}
+  if(c&&c!==S.done&&(!L||L.code!==c)){const d=decode(c);if(!d)return;const t=(now()-d.start)/1000;if(t>-120&&t<plan(d.r,d.sp).at(-1).to){S.link=c;subs();begin(d,false)}}
+}
+const ranked=()=>S.names.filter(p=>p.s||fresh(p)).sort((a,b)=>b.s-a.s);
+const pos=(l,p)=>l.filter(q=>q.s>p.s).length+1,th=n=>n+(['th','st','nd','rd'][n%100>10&&n%100<14?0:n%10]||'th');
+const lb=()=>{const l=ranked();return l.slice(0,8).map(p=>`<div><b>${pos(l,p)}</b><span>${esc(p.n)}</span><span>${fmt(p.s)}</span></div>`).join('')};
+function refresh(){const on=S.names.filter(fresh);
+  if($('lb'))$('lb').innerHTML=lb();
+  if($('chips'))$('chips').innerHTML=cur==='lobby'?on.map(p=>`<span>${esc(p.n)}</span>`).join(''):ranked().slice(0,8).map(p=>`<span>${esc(p.n)}<i>${fmt(p.s)}</i></span>`).join('');
+  if(L&&L.host){const q=/^q/.test(cur)&&L.plan.find(x=>'q'+x.from===cur),n=on.length;$('cnt').textContent=!n?'':q?`${on.filter(p=>p.c===L.code&&p.a===q.i).length} of ${n} answered`:`${n} ${n===1?'phone':'phones'} linked`}
+  if(S.view==='host'){const boxes=$('players').querySelectorAll('input');if(boxes.length!==S.names.length||[...$('players').querySelectorAll('b')].some((b,i)=>b.textContent!==S.names[i].n)){if(!boxes.length||![...boxes].includes(document.activeElement))drawHost()}
+    else{boxes.forEach((b,i)=>{if(b!==document.activeElement)b.value=S.names[i].s||''});drawBars()}}}
+function place(){const e=$('place');if(!e)return;const l=Object.values(board).filter(p=>Date.now()-p.seen<20000);const me=total(),n=l.length+1;e.textContent=n>1?`You're ${th(l.filter(p=>p.s>me).length+1)} of ${n}`:''}
+
+function beep(f,d=.12,at=0){if(!ac||mute||!L?.host)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}
+
+function view(v){S.view=v;for(const id of['home','host','join','live'])$(id).hidden=id!==v;if(v!=='live'){ground();L=null;S.code='';cur=null}save();scrollTo(0,0);if(v==='host')drawHost();if(v==='join')drawJoin()}
+
+function drawHost(){
+  $('rounds').innerHTML=[0,1,2,3,4].map(r=>`<button data-r="${r}" style="background:${GROUND[DATA[r*2+1][0]]};box-shadow:inset 0 0 0 3px var(--ink)"><span>Round ${r+1}<br><small>${catNames(r)}</small></span><small>${S.played.includes(r)?'Played':'15 questions'}</small></button>`).join('');
+  $('speed').innerHTML=SECS.map((s,i)=>`<button data-s="${i}" aria-pressed="${i===S.sp}">${s} seconds</button>`).join('');
+  $('players').innerHTML=S.names.map((p,i)=>`<div class="pl"><b>${esc(p.n)}</b><input id="sc${i}" data-i="${i}" inputmode="numeric" maxlength="5" value="${p.s||''}" placeholder="0" aria-label="Total for ${esc(p.n)}"><button data-x="${i}" aria-label="Remove ${esc(p.n)}">×</button></div>`).join('');
+  $('noPl').hidden=S.names.length>0;drawBars()}
+function drawBars(){const l=[...S.names].sort((a,b)=>b.s-a.s),m=Math.max(1,...l.map(p=>p.s));$('bars').innerHTML=l.some(p=>p.s)?l.map(p=>`<div class="bar"><span>${esc(p.n)}</span><span><i style="width:${p.s/m*100}%">${fmt(p.s)}</i></span></div>`).join(''):'';$('crown').hidden=!l.some(p=>p.s);$('wipe').hidden=!l.length&&!S.played.length}
+function drawJoin(){$('me').value=S.me;$('code').value='';$('err').hidden=true;const t=total();$('soFar').hidden=$('zero').hidden=!Object.keys(S.rounds).length;$('soFar').innerHTML=`Your total so far: <b>${fmt(t)}</b>`;$('zero').textContent='Start again from zero';$('wait').hidden=!(S.link&&linked())}
+
+function begin(d,host){if(!host){S.link=d.code;S.x=0}L={...d,host,plan:plan(d.r,d.sp)};S.code=d.code;S.host=host;cur=null;for(const id of['home','host','join'])$(id).hidden=true;$('live').hidden=false;$('live').className=host?'':'phone';S.view='live';$('stop').textContent=host?'Stop round':'Leave round';$('snd').hidden=$('full').hidden=!host;save();scrollTo(0,0);try{navigator.wakeLock?.request('screen').catch(()=>{})}catch(e){}subs();beat();tick()}
+
+function tick(){if(!L)return;const t=(now()-L.start)/1000,bar=$('time').firstElementChild;
+  const s=t<0?null:L.plan.find(x=>t>=x.from&&t<x.to),key=t<0?'lobby':s?s.k+s.from:'end';
+  if(key!==cur){cur=key;draw(key,s)}
+  if(key==='lobby'){const n=Math.ceil(-t);if($('cd'))$('cd').textContent=n;if(n<=3&&n!==lastTick){lastTick=n;beep(520)}}
+  if(s?.k==='q'){const left=s.to-t,n=Math.ceil(left);bar.style.width=left/(s.to-s.from)*100+'%';$('time').className=n<=5?'low':'';$('right').textContent=n+(n===1?' second':' seconds');if(n<=5&&n!==lastTick){lastTick=n;beep(700,.07)}}
+}
+function answers(s,shown){const m=L.host?null:mine()[s.i]?.[0];return`<div class="ans">${s.q[1].map((a,j)=>`<button data-j="${j}" ${L.host||shown?'tabindex="-1"':''} class="${shown?(j===s.q[2]?'yes':'no'):m===j?'pick':''}"><u>${'ABCD'[j]}</u><span>${esc(a)}</span></button>`).join('')}</div>`}
+function draw(key,s){const st=$('stage');$('cnt').textContent='';setTimeout(()=>{S.host?refresh():place()});lastTick=0;$('time').hidden=s?.k!=='q';$('right').textContent='';$('where').textContent='Round '+(L.r+1);
+  if(!L.host&&key!=='lobby'){tally();say()}
+  if(s)ground(GROUND[DATA[s.c][0]]);
+  if(key==='lobby'){ground();const names=catNames(L.r);
+    st.innerHTML=L.host?`<div class="mid"><p>Open the quiz link, tap <b>Play on this phone</b> and type</p><div class="big pin">${L.code.slice(0,3)} ${L.code.slice(3)}</div><p>${names}</p><p>Starts in <b class="big" id="cd" style="font-size:2em"></b></p></div><div class="chips" id="chips"></div>`
+     :`<div class="mid"><p>You're in${S.me?', '+esc(S.me):''}. ${names} starts in</p><div class="big num" id="cd"></div><div id="nudge" ${linked()?'hidden':''}><p>Does the big screen show a different number? Nudge yours.</p><div class="row" style="justify-content:center;margin-top:12px"><button data-n="-1">1 less</button><button data-n="1">1 more</button></div></div></div>`;return}
+  if(key==='end'){ground();if(L.host){if(!S.played.includes(L.r))S.played.push(L.r);save();beep(520);beep(660,.12,.13);beep(880,.4,.26);
+      st.innerHTML=`<div class="mid"><h2>Round ${L.r+1} done</h2></div><div class="lb" id="lb"></div><div class="mid">${ranked().length?'':'<p style="margin-bottom:16px">Everyone reads out the total on their phone.</p>'}<button class="go" data-go="host" style="font-size:20px;min-height:60px">${ranked().length?'Next round':'Enter the scores'}</button></div>`}
+    else st.innerHTML=`<div class="mid"><p>${S.me?esc(S.me)+', your':'Your'} total is</p><div class="big num">${fmt(total())}</div><p class="big" id="place" style="font-size:34px;margin:6px 0 10px"></p><p>${fmt(S.rounds[L.r])} from this round. ${linked()?'Stay on this page. The next round starts by itself.':'Read your total out to the quizmaster.'}</p><button class="soft" data-go="join" style="margin-top:22px">Enter a code</button></div>`;return}
+  if(s.k==='cat'){st.innerHTML=`<div class="mid"><p>Next up</p><h2 style="font-size:clamp(48px,11vw,130px)">${DATA[s.c][0]}</h2></div>`;beep(440);beep(660,.2,.14);return}
+  if(s.k==='b'){beep(520);beep(660,.12,.13);beep(880,.3,.26);st.innerHTML=L.host?`<div class="mid"><h2>After 10 questions</h2></div><div class="lb" id="lb"></div>`:`<div class="mid"><p>After 10 questions you have</p><div class="big num">${fmt(total())}</div><p class="big" id="place" style="font-size:44px;margin-top:8px"></p></div>`;return}
+  $('where').textContent=`${L.host?DATA[s.c][0]+', question':'Question'} ${s.i+1} of 15`;
+  if(s.k==='q'){st.innerHTML=`<h2>${esc(s.q[0])}</h2>${answers(s)}${L.host?'':`<p class="say" id="say">${mine()[s.i]?'Locked in. You can still change it.':'Tap your answer'}</p>`}`;return}
+  const m=L.host?null:mine()[s.i],p=L.host?0:pts(s);beep(660);beep(990,.35,.12);
+  $('right').textContent=L.host?'':'Total '+fmt(total());
+  st.innerHTML=`<h2>${esc(s.q[0])}</h2>${answers(s,true)}<p class="say">${L.host?'The answer is '+esc(s.q[1][s.q[2]]):p?`Correct! ${p} points`:m?`Not this time. It was ${esc(s.q[1][s.q[2]])}`:`No answer. It was ${esc(s.q[1][s.q[2]])}`}</p>${L.host?'<div class="chips" id="chips"></div>':''}`}
+
+$('toPlay').onclick=()=>{S.host=false;view('join')};$('toHost').onclick=()=>{S.host=true;S.adj=0;S.link='';S.g=S.g||Math.random().toString(36).slice(2,8);view('host');subs()};$('hostBack').onclick=$('joinBack').onclick=()=>view('home');
+$('rounds').onclick=e=>{const b=e.target.closest('button');if(!b)return;try{ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume()}catch(x){}
+  const r=+b.dataset.r,quick=S.codes.length&&S.names.some(fresh),used=c=>S.codes.some(x=>x.c===c);let t=Math.ceil((now()/1000+(quick?LEAD2:LEAD)-5)/10)*10;while(used(encode(r,S.sp,t)))t+=10;const code=encode(r,S.sp,t);
+  S.codes=[...S.codes.filter(c=>Date.now()-c.at<5*HOUR&&c.c!==code).slice(-14),{c:code,at:Date.now()}];S.now=code;S.x=0;begin({r,sp:S.sp,start:t*1000,code},true)};
+$('speed').onclick=e=>{const b=e.target.closest('button');if(b){S.sp=+b.dataset.s;save();drawHost()}};
+$('addForm').onsubmit=e=>{e.preventDefault();const n=$('newName').value.trim();if(n){S.names.push({n,s:0});$('newName').value='';save();drawHost();$('newName').focus()}};
+$('players').oninput=e=>{const i=e.target.dataset.i;if(i!=null){S.names[i].s=Math.min(99999,+e.target.value.replace(/\D/g,'')||0);save();drawBars()}};
+$('players').onclick=e=>{const i=e.target.dataset.x;if(i!=null){S.names.splice(i,1);save();drawHost()}};
+const twice=(b,label,fn)=>{b.onclick=()=>{if(b.dataset.sure){delete b.dataset.sure;b.textContent=label;fn()}else{b.dataset.sure=1;b.textContent='Tap again to confirm';setTimeout(()=>{delete b.dataset.sure;b.textContent=label},3000)}}};
+twice($('wipe'),'Reset scores',()=>{S.names=S.names.filter(p=>!p.id||fresh(p));S.names.forEach(p=>{p.s=0;p.r={}});S.played=[];S.g=Math.random().toString(36).slice(2,8);save();beat();drawHost()});
+twice($('zero'),'Start again from zero',()=>{S.rounds={};S.ans={};save();say();drawJoin()});
+$('crown').onclick=()=>{const m=Math.max(...S.names.map(p=>p.s)),w=S.names.filter(p=>p.s===m).map(p=>esc(p.n));for(const id of['home','host','join'])$(id).hidden=true;$('live').hidden=false;L=null;$('time').hidden=true;$('where').textContent=$('right').textContent=$('cnt').textContent='';S.view='crown';$('stop').textContent='Back to scores';$('snd').hidden=true;$('full').hidden=false;
+  $('stage').innerHTML=`<div class="mid"><h2 style="font-size:clamp(56px,14vw,170px)">${w.length>1?w.slice(0,-1).join(', ')+' and '+w.at(-1)+' tie!':w[0]+' wins!'}</h2><p style="margin-top:14px">${fmt(m)} points</p></div>`+Array.from({length:36},(_,i)=>`<span class="conf" style="left:${i*2.8}%;background:var(--${'abcd'[i%4]});animation-delay:-${(i*.73%3.4).toFixed(2)}s"></span>`).join('')};
+$('joinGo').onclick=()=>{S.me=$('me').value.trim();S.host=false;S.done='';const d=decode($('code').value.replace(/\D/g,'')),bad=m=>{$('err').textContent=m;$('err').hidden=false};if(!S.me)return bad('Add your name first, so your score shows on the big screen.');
+  if(!d)return bad('That code isn\'t right. Check the six numbers and try again.');const t=(now()-d.start)/1000,end=plan(d.r,d.sp).at(-1).to;
+  if(t>end||t<-90){S.link=d.code;best=null;subs();bad('Connecting to the big screen…');setTimeout(()=>{if(L||S.view!=='join'||S.link!==d.code)return;const late=(now()-d.start)/1000-end;
+    bad(late>0&&late<1800?'That round has finished. Ask for the new code.':'This phone\'s clock doesn\'t match the big screen. Set both to automatic date and time, then try again.')},6000);return}
+  $('code').blur();best=null;begin(d,false)};
+$('code').onkeydown=e=>{if(e.key==='Enter')$('joinGo').click()};
+$('stop').onclick=()=>{if(L&&!L.host){if(cur!=='end')S.link='';return view('join')}if(L&&cur!=='end'){S.x=1;beat()}view('host')};
+$('snd').onclick=()=>{mute=!mute;$('snd').textContent=mute?'Sound off':'Sound on';$('snd').setAttribute('aria-pressed',!mute)};
+$('full').onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();p?.catch?.(()=>{$('full').hidden=true})};
+$('stage').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.go)return view(b.dataset.go);if(b.dataset.n){S.adj-=+b.dataset.n;save();return tick()}
+  if(!L||L.host||b.dataset.j==null)return;const t=(now()-L.start)/1000,s=L.plan.find(x=>t>=x.from&&t<x.to);if(s?.k!=='q'||cur!=='q'+s.from)return;
+  mine()[s.i]=[+b.dataset.j,t-s.from];save();say();for(const x of b.parentNode.children)x.className=x===b?'pick':'';$('say').textContent='Locked in. You can still change it.'};
+
+const start=d=>{let o=d&&d.view?d:null;if(!o)try{o=JSON.parse(localStorage.getItem('family-quiz-1'))}catch(e){}if(o)S={...blank(),...o};
+  const c=S.view==='live'&&S.code?decode(S.code):null;if(c&&(now()-c.start)/1000<plan(c.r,c.sp).at(-1).to+600)begin(c,S.host);else view(['live','crown'].includes(S.view)?(S.host?'host':'join'):S.view);setInterval(tick,100);setInterval(()=>{beat();if(S.host)refresh();else if(S.view==='join')$('wait').hidden=!(S.link&&linked())},2000);const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/mqtt@5.10.4/dist/mqtt.min.js';sc.onload=net;document.head.append(sc)};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
