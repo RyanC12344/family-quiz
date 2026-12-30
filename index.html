@@ -6,6 +6,7 @@
 <title>Family quiz night</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700&family=Lilita+One&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 24a11 14 0 0 1 22 0z' fill='%23cf2137'/%3E%3Cpath d='M2 24h28v5H2z' fill='%2322122b'/%3E%3C/svg%3E">
 <style>
 :root{color-scheme:light;--g:#ffc72c;--ink:#22122b;--card:#fffdf8;--red:#cf2137;--a:#cf2137;--b:#1857c4;--c:#0f7350;--d:#7a2a8c}
 *{box-sizing:border-box;min-width:0}
@@ -82,7 +83,7 @@ input{border:2px solid var(--ink);border-radius:12px;background:#fff;min-height:
       <h3>Scores</h3>
       <form class="row" id="addForm" style="margin-top:12px;flex-wrap:nowrap"><input id="newName" placeholder="Add a player" aria-label="Player name" maxlength="16" autocomplete="off"><button>Add</button></form>
       <p id="noPl" style="margin:12px 0 0">Names appear here when people join. You can also add someone or change a score by hand.</p>
-      <div id="players"></div>
+      <p id="net" role="status" style="margin:12px 0 0;font-weight:700"></p><div id="players"></div>
       <div id="bars" style="margin-top:16px"></div>
       <div class="row" style="margin-top:18px"><button class="go" id="crown">Crown the winner</button><button class="soft" id="wipe" style="background:#efe9f2">Reset scores</button></div>
     </div>
@@ -268,7 +269,7 @@ const topics=()=>S.host?S.codes.map(c=>BASE+c.c+'/p'):S.link?[BASE+S.link+'/h',B
 const subs=()=>{const t=topics();if(t.length)for(const c of nets)if(c.connected)c.subscribe(t)};
 const send=(t,o)=>{for(const c of nets)if(c.connected)c.publish(BASE+t,JSON.stringify(o))};
 function net(){if(nets.length||!window.mqtt)return;nets=BROKERS.map(u=>{const c=mqtt.connect(u,{clientId:'fq'+Math.random().toString(36).slice(2,14),reconnectPeriod:3000,connectTimeout:9000,keepalive:30});
-  c.on('connect',()=>{subs();beat()});c.on('error',()=>{});c.on('message',(t,p)=>{let m;try{m=JSON.parse(p.toString())}catch(e){return}if(m&&typeof m==='object'&&t.startsWith(BASE))hear(...t.slice(BASE.length).split('/'),m)});return c})}
+  c.on('connect',()=>{subs();beat();if(S.host)refresh()});c.on('error',()=>{});c.on('message',(t,p)=>{let m;try{m=JSON.parse(p.toString())}catch(e){return}if(m&&typeof m==='object'&&t.startsWith(BASE))hear(...t.slice(BASE.length).split('/'),m)});return c})}
 function beat(){if(S.host){for(const c of S.codes)send(c.c+'/h',{t:Date.now(),c:S.now,x:S.x,g:S.g})}else if(S.link&&S.me)say()}
 function say(){if(S.host||!S.link)return;const a=L?Object.keys(mine()).map(Number):[];send(S.link+'/p',{id:S.id,n:S.me,r:S.rounds,g:S.g,c:L?L.code:'',a:a.length?Math.max(...a):-1})}
 const clean=r=>{const o={};if(r&&typeof r==='object')for(let i=0;i<5;i++)if(Number.isFinite(r[i]))o[i]=Math.max(0,Math.min(1500,Math.round(r[i])));return o};
@@ -289,10 +290,11 @@ function hear(code,kind,m){
 const ranked=()=>S.names.filter(p=>p.s||fresh(p)).sort((a,b)=>b.s-a.s);
 const pos=(l,p)=>l.filter(q=>q.s>p.s).length+1,th=n=>n+(['th','st','nd','rd'][n%100>10&&n%100<14?0:n%10]||'th');
 const lb=()=>{const l=ranked();return l.slice(0,8).map(p=>`<div><b>${pos(l,p)}</b><span>${esc(p.n)}</span><span>${fmt(p.s)}</span></div>`).join('')};
-function refresh(){const on=S.names.filter(fresh);
+const online=()=>nets.some(c=>c.connected);
+function refresh(){const on=S.names.filter(fresh);const n0=online()?'Live scores are on':'Live scores aren\'t connected yet';$('net').textContent=n0+(online()?'.':'. You can still play and type scores in.');
   if($('lb'))$('lb').innerHTML=lb();
   if($('chips'))$('chips').innerHTML=cur==='lobby'?on.map(p=>`<span>${esc(p.n)}</span>`).join(''):ranked().slice(0,8).map(p=>`<span>${esc(p.n)}<i>${fmt(p.s)}</i></span>`).join('');
-  if(L&&L.host){const q=/^q/.test(cur)&&L.plan.find(x=>'q'+x.from===cur),n=on.length;$('cnt').textContent=!n?'':q?`${on.filter(p=>p.c===L.code&&p.a===q.i).length} of ${n} answered`:`${n} ${n===1?'phone':'phones'} linked`}
+  if(L&&L.host){const q=/^q/.test(cur)&&L.plan.find(x=>'q'+x.from===cur),n=on.length;$('cnt').textContent=!n?n0:q?`${on.filter(p=>p.c===L.code&&p.a===q.i).length} of ${n} answered`:`${n} ${n===1?'phone':'phones'} linked`}
   if(S.view==='host'){const boxes=$('players').querySelectorAll('input');if(boxes.length!==S.names.length||[...$('players').querySelectorAll('b')].some((b,i)=>b.textContent!==S.names[i].n)){if(!boxes.length||![...boxes].includes(document.activeElement))drawHost()}
     else{boxes.forEach((b,i)=>{if(b!==document.activeElement)b.value=S.names[i].s||''});drawBars()}}}
 function place(){const e=$('place');if(!e)return;const l=Object.values(board).filter(p=>Date.now()-p.seen<20000);const me=total(),n=l.length+1;e.textContent=n>1?`You're ${th(l.filter(p=>p.s>me).length+1)} of ${n}`:''}
@@ -305,7 +307,7 @@ function drawHost(){
   $('rounds').innerHTML=[0,1,2,3,4].map(r=>`<button data-r="${r}" style="background:${GROUND[DATA[r*2+1][0]]};box-shadow:inset 0 0 0 3px var(--ink)"><span>Round ${r+1}<br><small>${catNames(r)}</small></span><small>${S.played.includes(r)?'Played':'15 questions'}</small></button>`).join('');
   $('speed').innerHTML=SECS.map((s,i)=>`<button data-s="${i}" aria-pressed="${i===S.sp}">${s} seconds</button>`).join('');
   $('players').innerHTML=S.names.map((p,i)=>`<div class="pl"><b>${esc(p.n)}</b><input id="sc${i}" data-i="${i}" inputmode="numeric" maxlength="5" value="${p.s||''}" placeholder="0" aria-label="Total for ${esc(p.n)}"><button data-x="${i}" aria-label="Remove ${esc(p.n)}">×</button></div>`).join('');
-  $('noPl').hidden=S.names.length>0;drawBars()}
+  $('noPl').hidden=S.names.length>0;drawBars();$('net').textContent=online()?'Live scores are on.':'Connecting live scores…'}
 function drawBars(){const l=[...S.names].sort((a,b)=>b.s-a.s),m=Math.max(1,...l.map(p=>p.s));$('bars').innerHTML=l.some(p=>p.s)?l.map(p=>`<div class="bar"><span>${esc(p.n)}</span><span><i style="width:${p.s/m*100}%">${fmt(p.s)}</i></span></div>`).join(''):'';$('crown').hidden=!l.some(p=>p.s);$('wipe').hidden=!l.length&&!S.played.length}
 function drawJoin(){$('me').value=S.me;$('code').value='';$('err').hidden=true;const t=total();$('soFar').hidden=$('zero').hidden=!Object.keys(S.rounds).length;$('soFar').innerHTML=`Your total so far: <b>${fmt(t)}</b>`;$('zero').textContent='Start again from zero';$('wait').hidden=!(S.link&&linked())}
 
