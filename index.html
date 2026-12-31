@@ -36,7 +36,7 @@ input{border:2px solid var(--ink);border-radius:12px;background:#fff;min-height:
 <section id="home">
   <div>
     <h1>Family quiz night</h1>
-    <p>75 questions in five rounds. One screen runs the quiz and everyone answers on their own phone.</p>
+    <p>More than 250 questions. One screen runs the quiz and everyone answers on their own phone.</p>
     <div class="row"><button class="go" id="toPlay">Play on this phone</button><button id="toHost">Run the quiz here</button><button class="soft" id="toOwn">Write your own questions</button></div>
   </div>
   <svg viewBox="-14 0 548 480" role="img" aria-label="A big red quiz buzzer with A, B, C and D paddles behind it">
@@ -75,13 +75,18 @@ input{border:2px solid var(--ink);border-radius:12px;background:#fff;min-height:
   <div class="row" style="justify-content:space-between"><h2>Pick a round</h2><button class="soft" id="hostBack">Back</button></div>
   <div class="cols">
     <div>
-      <div id="rounds"></div>
+      <div class="row"><b>Rounds</b><div class="seg" id="mode"></div></div>
+      <p id="modeSay" style="margin:10px 0 12px"></p>
+      <div class="seg" id="sets" style="margin-bottom:12px"></div>
+      <div id="rounds"></div><div id="cats" hidden></div>
+      <button class="go" id="make" hidden style="margin-top:12px;min-height:60px;font-size:20px;width:100%"></button>
+      <div class="row" style="margin-top:10px"><span id="usedSay"></span><button class="soft" id="back" hidden>Put them all back</button></div>
       <button class="soft" id="edit" style="margin-top:10px">Add or edit your own questions</button>
       <div class="row" style="margin-top:16px"><b>Time to answer</b><div class="seg" id="speed"></div></div>
       <div class="row" style="margin-top:12px"><b>Next question</b><div class="seg" id="pace"></div></div>
       <div class="row" style="margin-top:12px"><b>This screen is</b><div class="seg" id="kind"></div></div>
       <p id="kindSay" style="margin:8px 0 0"></p>
-      <div class="panel" style="margin-top:16px"><h3>How it works</h3><ol><li>Send everyone the link to this page.</li><li>They tap Play on this phone.</li><li>Pick a round here and read out the code. When everyone's in, tap Start the round.</li><li>You see each question 5 seconds before the phones do, so you can read it out.</li><li>Names and scores fill in by themselves, and phones join later rounds without a new code.</li></ol></div>
+      <div class="panel" style="margin-top:16px"><h3>How it works</h3><ol><li>Send everyone the link to this page.</li><li>They tap Play on this phone.</li><li>Pick a round here and read out the code. When everyone's in, tap the red button to start.</li><li>You see each question 5 seconds before the phones do, so you can read it out.</li><li>Names and scores fill in by themselves, and phones join later rounds without a new code.</li></ol></div>
     </div>
     <div class="panel">
       <h3>Scores</h3>
@@ -95,6 +100,8 @@ input{border:2px solid var(--ink);border-radius:12px;background:#fff;min-height:
 </section>
 
 <style>
+#cats,.votes{display:grid;grid-template-columns:1fr 1fr;gap:8px}#cats button,.votes button{color:var(--ink);text-align:left;border-radius:16px;min-height:60px;padding:8px 14px;line-height:1.2;box-shadow:inset 0 0 0 3px #22122b33}#cats small{display:block;font-weight:500;font-size:14px}#cats button[aria-pressed=true],.votes button[aria-pressed=true]{background:var(--ink)!important;color:#fff}#cats button:disabled,#make:disabled{opacity:.45;cursor:default}
+.votes button{min-height:54px;font-size:17px}#votes{display:grid;gap:6px;width:min(100%,620px);margin:0 auto}#votes div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;font-weight:700}#votes i{font-style:normal;background:#22122b99;color:#fff;border-radius:8px;padding:4px 10px;text-align:right;min-width:34px;transition:width .4s}#votes .top i{background:var(--red)}
 #own h2{font-size:clamp(30px,5vw,48px)}#own h3{font-size:24px}#own label{display:block;font-weight:700;margin:12px 0 4px}#own label small{font-weight:500}#own textarea{font:inherit;width:100%;border:2px solid var(--ink);border-radius:12px;padding:10px 14px;background:#fff;color:inherit;font-size:16px}
 #oErr{background:var(--ink);color:#fff;border-radius:12px;padding:10px 14px;margin:12px 0 0}#oList{display:grid;gap:10px;margin-top:12px}.oq{border-top:2px solid #efe9f2;padding-top:10px;overflow-wrap:anywhere}.oq b{display:block}.oq .row{margin-top:6px}.oq button,#own .lite{background:#efe9f2;color:var(--ink);min-height:44px;padding:8px 16px}#own .right{color:var(--c);font-weight:700}
 </style>
@@ -109,7 +116,7 @@ input{border:2px solid var(--ink);border-radius:12px;background:#fff;min-height:
       <p id="oErr" role="alert" hidden></p>
       <div class="row" style="margin-top:14px"><button class="go" id="oSave">Add question</button><button type="button" class="lite" id="oCancel" hidden>Cancel</button></div>
     </form>
-    <div class="panel"><h3 id="oCount">No questions yet</h3><p style="margin:6px 0 0">They're played as round 6 and saved on this device. The order of the answers gets mixed up for you.</p><div id="oList"></div>
+    <div class="panel"><h3 id="oCount">No questions yet</h3><p style="margin:6px 0 0">They get a round of their own, and they're saved on this device. The order of the answers gets mixed up for you.</p><div id="oList"></div>
       <h3 style="margin-top:22px">Share questions</h3><p style="margin:6px 0 10px">If someone else writes some on their phone, they tap Copy all and send you the text. Paste it here.</p>
       <button type="button" class="lite" id="oCopy">Copy all</button><label for="oPaste">Paste questions</label><textarea id="oPaste" rows="4" placeholder="Question | right | wrong | wrong | wrong | something to say"></textarea><button type="button" class="lite" id="oAdd" style="margin-top:8px">Add these</button><p id="oMsg" role="status" style="margin:10px 0 0;font-weight:700"></p>
     </div>
@@ -173,9 +180,10 @@ input{border:2px solid var(--ink);border-radius:12px;background:#fff;min-height:
 
 <script>
 {
-// [category, [question, [answers], index of the right answer]]
-const DATA=[
-["Animals",[
+// [category, colour, [set 1, set 2, set 3]], each question [question, [answers], index of the right answer, something to say after]
+const BANK=[
+["Animals","#ffb938",[
+[
 ["What shape is a wombat's poo?", ["Cubes", "Spirals", "Perfect spheres", "Long tubes"], 0, "A wombat can leave up to 100 cubes a night, and uses them to mark its patch."],
 ["How many hearts does an octopus have?", ["1", "2", "3", "8"], 2, "Two of them pump blood to the gills and the third sends it round the body."],
 ["What is a baby puffin called?", ["Eyas", "Puffling", "Squab", "Cygnet"], 1, "An eyas is a baby hawk and a squab is a baby pigeon."],
@@ -184,8 +192,30 @@ const DATA=[
 ["Roughly how long is an elephant pregnant for?", ["12 months", "16 months", "22 months", "30 months"], 2, "It's the longest pregnancy of any land animal."],
 ["What is a male swan called?", ["Drake", "Cob", "Gander", "Tom"], 1, "The female is a pen and the babies are cygnets."],
 ["Which animal has fingerprints almost identical to a human's?", ["Raccoon", "Sloth", "Koala", "Hedgehog"], 2, "Even under a microscope they're hard to tell from ours."]
+],
+[
+["Which bird lays the biggest egg for its body size?", ["Ostrich", "Emu", "Kiwi", "Albatross"], 2, "The egg can be around a fifth of the mother's weight."],
+["What is a group of flamingos called?", ["A pandemonium", "A parliament", "A tower", "A flamboyance"], 3, "They're pink because of what they eat. The chicks hatch grey."],
+["Which is the only mammal that can truly fly?", ["Flying squirrel", "Bat", "Sugar glider", "Colugo"], 1, "The other three can only glide. Bats really flap."],
+["Which animal has the thickest fur of all?", ["Sea otter", "Polar bear", "Chinchilla", "Beaver"], 0, "It can have up to a million hairs in a patch the size of a postage stamp."],
+["What is a group of ravens called?", ["A murder", "A parliament", "An unkindness", "A charm"], 2, "A murder is crows, a parliament is owls and a charm is goldfinches."],
+["What colour does a hippo's 'sweat' turn?", ["Red", "Blue", "Green", "Black"], 0, "It works like a natural sunscreen."],
+["Which bird can fly backwards?", ["Hummingbird", "Kingfisher", "Swift", "Robin"], 0, "Some hummingbirds beat their wings about 80 times a second."],
+["What is a baby hare called?", ["Kit", "Cub", "Joey", "Leveret"], 3, "Unlike baby rabbits, leverets are born furry with their eyes open."]
+],
+[
+["What is a female fox called?", ["Vixen", "Jill", "Sow", "Doe"], 0, "A male is called a dog fox."],
+["What is a badger's home called?", ["Holt", "Sett", "Drey", "Form"], 1, "A drey is a squirrel's and a holt is an otter's."],
+["Which bird is the fastest when it dives?", ["Swift", "Golden eagle", "Kestrel", "Peregrine falcon"], 3, "It can go faster than 200 miles an hour."],
+["How many legs does a lobster have?", ["6", "8", "10", "12"], 2, "That's counting the two big claws."],
+["With which of these animals do the males give birth?", ["Jellyfish", "Dolphin", "Octopus", "Seahorse"], 3, "They can have over a thousand babies in one go."],
+["Which insect does a 'waggle dance'?", ["Honeybee", "Grasshopper", "Ant", "Butterfly"], 0, "It's how they tell each other where the flowers are."],
+["What is the biggest animal that has ever lived?", ["Tyrannosaurus rex", "Woolly mammoth", "Megalodon", "Blue whale"], 3, "Its tongue can weigh as much as an elephant."],
+["Where do wild lemurs come from?", ["Madagascar", "Indonesia", "Australia", "Brazil"], 0, "It's the only place in the world they come from naturally."]
+]
 ]],
-["90s kids",[
+["90s kids","#ff9ccb",[
+[
 ["Which of these films came out first?", ["Shrek", "Finding Nemo", "Toy Story", "Monsters, Inc."], 2, "It was the first full-length film made entirely with computer animation."],
 ["Which MSN Messenger feature shook your friend's chat window?", ["Nudge", "Poke", "Buzz", "Tickle"], 0, "MSN Messenger was switched off for most of the world in 2013."],
 ["What was Ross's pet monkey called in Friends?", ["Marvin", "Monty", "Marcel", "Morris"], 2, "The chick and the duck belonged to Joey and Chandler."],
@@ -193,8 +223,28 @@ const DATA=[
 ["Which of these was NOT a starter in Pokémon Red and Blue?", ["Bulbasaur", "Squirtle", "Charmander", "Pikachu"], 3, "Pikachu didn't become a starter until Pokémon Yellow."],
 ["What was the first thing ever sold on eBay?", ["A Beanie Baby", "A signed baseball", "A used car", "A broken laser pointer"], 3, "The buyer said he collected broken laser pointers."],
 ["Which of these was NOT a zone in The Crystal Maze in the 90s?", ["Aztec", "Egyptian", "Ocean", "Medieval"], 1, "Richard O'Brien hosted it before Ed Tudor-Pole took over."]
+],
+[
+["What was the Spice Girls' second UK number one?", ["2 Become 1", "Say You'll Be There", "Mama", "Stop"], 1, "2 Become 1 came next, and was Christmas number one in 1996."],
+["Which game came on the Nokia 3310?", ["Snake II", "Tetris", "Pong", "Pac-Man"], 0, "The 3310 came out in 2000 and sold over 100 million."],
+["What colour was Tinky Winky in Teletubbies?", ["Green", "Yellow", "Purple", "Red"], 2, "Dipsy was green, Laa-Laa was yellow and Po was red."],
+["Which egg-shaped digital pet was the must-have toy of 1997?", ["Furby", "Beanie Baby", "Pogs", "Tamagotchi"], 3, "The name mixes the Japanese word for egg with the English word watch."],
+["In which year did the first PlayStation launch in the UK?", ["1993", "1995", "1997", "1999"], 1, "It had come out in Japan the year before."],
+["Which Spice Girl was Mel C?", ["Scary", "Baby", "Posh", "Sporty"], 3, "Mel B was Scary, Emma was Baby and Victoria was Posh."],
+["What was the original Green Power Ranger's name?", ["Jason", "Billy", "Tommy", "Zack"], 2, "He later turned into the White Ranger."]
+],
+[
+["What were the little cardboard discs everyone played with at school?", ["Furbies", "Alien eggs", "Pogs", "Micro Machines"], 2, "The big heavy one was called a slammer."],
+["What was the bossy cousin called in Rugrats?", ["Cynthia", "Lil", "Angelica", "Susie"], 2, "Cynthia was her doll."],
+["Who left Take That in 1995?", ["Mark Owen", "Robbie Williams", "Gary Barlow", "Howard Donald"], 1, "When the band split the year after, helplines were set up for upset fans."],
+["Which TV show gave us Mr Blobby?", ["Gladiators", "The Big Breakfast", "Blind Date", "Noel's House Party"], 3, "He had the Christmas number one in 1993."],
+["What was the Microsoft Office paperclip known as?", ["Zippy", "Snippy", "Clippy", "Scribbles"], 2, "His official name was Clippit."],
+["Which city was Will from in The Fresh Prince of Bel-Air?", ["Philadelphia", "Detroit", "New York", "Chicago"], 0, "Carlton's dance is still going strong too."],
+["What was the first cloned sheep called?", ["Daisy", "Molly", "Dolly", "Polly"], 2, "She was named after Dolly Parton."]
+]
 ]],
-["Video games",[
+["Video games","#7fe0c4",[
+[
 ["Which 1972 arcade game was a simple version of table tennis?", ["Space Invaders", "Pong", "Asteroids", "Breakout"], 1, "Pong was one of Atari's very first games."],
 ["What kind of animal is Sonic's friend Tails?", ["Squirrel", "Cat", "Fox", "Raccoon"], 2, "His real name is Miles Prower. Say it quickly: miles per hour."],
 ["Who is the main character in Grand Theft Auto: San Andreas?", ["CJ", "Tommy", "Niko", "Trevor"], 0, "It's short for Carl Johnson."],
@@ -202,8 +252,28 @@ const DATA=[
 ["In which country was Tetris invented?", ["Japan", "The USA", "West Germany", "The Soviet Union"], 3, "Alexey Pajitnov came up with it in Moscow in the mid-80s."],
 ["In the original Donkey Kong, what was Mario's job?", ["Carpenter", "Plumber", "Painter", "Electrician"], 0, "He was called Jumpman back then."],
 ["Tomb Raider was created by a studio in which English city?", ["Leeds", "Manchester", "Bristol", "Derby"], 3, "Derby even has a road called Lara Croft Way."]
+],
+[
+["Which Nintendo console with motion-sensing remotes came out in 2006?", ["Wii", "GameCube", "Switch", "DS"], 0, "The Wii sold more than 100 million consoles."],
+["In Minecraft, which creature blows up when it gets close to you?", ["Zombie", "Enderman", "Creeper", "Skeleton"], 2, "The creeper started out as a pig that was built wrong."],
+["What is the hero of The Legend of Zelda called?", ["Link", "Zelda", "Ganon", "Epona"], 0, "Zelda is the princess. Loads of people mix them up."],
+["Which real city is GTA: Vice City based on?", ["Los Angeles", "Miami", "New York", "Las Vegas"], 1, "The game is set in 1986."],
+["In Pokémon, what does Magikarp evolve into?", ["Dragonite", "Blastoise", "Lapras", "Gyarados"], 3, "You have to drag it all the way to level 20 first."],
+["What colour is Clyde, one of the ghosts in Pac-Man?", ["Red", "Pink", "Orange", "Blue"], 2, "The others are Blinky, Pinky and Inky. Poor Clyde."],
+["What is the money called in Animal Crossing?", ["Rupees", "Bells", "Gil", "Gems"], 1, "You spend most of the game paying off Tom Nook."]
+],
+[
+["What colour is Luigi's cap?", ["Blue", "Yellow", "Red", "Green"], 3, "He's Mario's younger, taller brother."],
+["Which game starts with everyone jumping off a flying bus?", ["Roblox", "Call of Duty", "Fortnite", "Overwatch"], 2, "Up to 100 players jump out of it."],
+["What floats over your character's head in The Sims?", ["A blue arrow", "A red heart", "A yellow star", "A green diamond"], 3, "It's called a plumbob."],
+["What was the Sega Mega Drive called in America?", ["Dreamcast", "Master System", "Saturn", "Genesis"], 3, "The first Sonic game came out on it in 1991."],
+["Which football game was renamed EA Sports FC?", ["Football Manager", "FIFA", "Sensible Soccer", "Pro Evolution Soccer"], 1, "The first FIFA game came out in 1993."],
+["Which country did Space Invaders come from?", ["The USA", "Japan", "South Korea", "The UK"], 1, "It came out in 1978."],
+["Who is the hero of the Halo games?", ["Master Chief", "Commander Shepard", "Solid Snake", "Marcus Fenix"], 0, "His real name is John."]
+]
 ]],
-["Fantasy films",[
+["Fantasy films","#cdb4ff",[
+[
 ["What position does Harry Potter play in Quidditch?", ["Chaser", "Keeper", "Beater", "Seeker"], 3, "Catching the Golden Snitch is worth 150 points."],
 ["Who played the Goblin King in Labyrinth (1986)?", ["Sting", "Mick Jagger", "David Bowie", "Adam Ant"], 2, "Bowie wrote and sang songs for the film as well."],
 ["What is the faun called that Lucy meets in Narnia?", ["Mr Tumnus", "Mr Beaver", "Reepicheep", "Puddleglum"], 0, "James McAvoy played him in the 2005 film."],
@@ -212,8 +282,30 @@ const DATA=[
 ["In The Lord of the Rings, how many rings were given to the dwarves?", ["Seven", "One", "Three", "Nine"], 0, "Three went to the elves and nine to men."],
 ["What is the luckdragon called in The NeverEnding Story?", ["Smaug", "Falkor", "Draco", "Toothless"], 1, "In the original German book he's called Fuchur."],
 ["How many Oscars did The Return of the King win?", ["7", "9", "11", "13"], 2, "It won every single award it was up for."]
+],
+[
+["In The Princess Bride, what does Westley say when he means 'I love you'?", ["As you wish", "If you insist", "Yes, my lady", "For ever and always"], 0, "The grandad reading the story is Peter Falk, better known as Columbo."],
+["What does the Tin Man want from the Wizard of Oz?", ["A heart", "A brain", "Courage", "A way home"], 0, "The Scarecrow wants a brain and the Lion wants courage."],
+["Who directed Pan's Labyrinth?", ["Tim Burton", "Guillermo del Toro", "Peter Jackson", "Terry Gilliam"], 1, "He later won the Best Director Oscar for The Shape of Water."],
+["Who played Gandalf in The Lord of the Rings films?", ["Christopher Lee", "Michael Gambon", "Ian McKellen", "Richard Harris"], 2, "Christopher Lee, who played Saruman, had once met Tolkien himself."],
+["In The Princess Bride, how many fingers are on Count Rugen's right hand?", ["Four", "Five", "Seven", "Six"], 3, "Inigo Montoya has spent 20 years hunting him down."],
+["Which horse sinks into the swamp in The NeverEnding Story?", ["Artax", "Shadowfax", "Bucephalus", "Aslan"], 0, "It scarred a whole generation of children."],
+["Who played the Wicked Witch of the West in The Wizard of Oz?", ["Billie Burke", "Judy Garland", "Bette Davis", "Margaret Hamilton"], 3, "She'd been a nursery teacher before she was an actress."],
+["What does the White Witch tempt Edmund with in Narnia?", ["Fudge", "Chocolate", "Turkish delight", "Toffee apples"], 2, "Edmund was ready to sell out his whole family for a box of it."]
+],
+[
+["What is Harry Potter's owl called?", ["Crookshanks", "Scabbers", "Errol", "Hedwig"], 3, "Errol was the Weasleys' clumsy one."],
+["Who plays Captain Jack Sparrow?", ["Orlando Bloom", "Geoffrey Rush", "Johnny Depp", "Bill Nighy"], 2, "He based him partly on Keith Richards, who later played his dad."],
+["Who played Hagrid in the Harry Potter films?", ["Jim Broadbent", "Brendan Gleeson", "Robbie Coltrane", "Timothy Spall"], 2, "He was also Cracker on the telly."],
+["What must you never do to a mogwai after midnight in Gremlins?", ["Feed it", "Wake it up", "Wash it", "Stroke it"], 0, "You can't get them wet either."],
+["What was Gollum's name before the ring got to him?", ["Gorbag", "Deagol", "Smeagol", "Grima"], 2, "Andy Serkis got the voice from his cat coughing up a hairball."],
+["Who played the grown-up Peter Pan in Hook?", ["Tom Hanks", "Robin Williams", "Steve Martin", "Dustin Hoffman"], 1, "Dustin Hoffman was Captain Hook."],
+["Who played Maleficent in the 2014 film?", ["Charlize Theron", "Angelina Jolie", "Helena Bonham Carter", "Julia Roberts"], 1, "Her own daughter played Aurora as a little girl."],
+["What is the magic board game in the 1995 Robin Williams film?", ["Labyrinth", "Ouija", "Zathura", "Jumanji"], 3, "The same actor played the dad and the hunter."]
+]
 ]],
-["TV soaps",[
+["TV soaps","#ffd24a",[
+[
 ["Which soap had the famous 'body under the patio' storyline?", ["Emmerdale", "EastEnders", "Brookside", "Hollyoaks"], 2, "The body belonged to Trevor Jordache."],
 ["Who shot Phil Mitchell in EastEnders in 2001?", ["Mel", "Lisa", "Steve", "Ian"], 1, "The storyline was known as Who Shot Phil?"],
 ["What was Ethel's dog called in EastEnders?", ["Roly", "Wellard", "Willy", "Terence"], 2, "Roly was Den and Angie's poodle, and Wellard belonged to Robbie."],
@@ -222,8 +314,30 @@ const DATA=[
 ["Who turned out to have killed Archie Mitchell in EastEnders?", ["Ronnie", "Stacey", "Janine", "Peggy"], 1, "It came out in the live 25th anniversary episode in 2010."],
 ["Who turned out to have killed Lucy Beale in EastEnders?", ["Jane", "Bobby", "Ben", "Abi"], 1, "It came out in the live 30th anniversary week in 2015."],
 ["Who did Tanya bury alive in EastEnders?", ["Max", "Jack", "Phil", "Ian"], 0, "She changed her mind and dug him back up."]
+],
+[
+["Who created both Brookside and Hollyoaks?", ["Tony Warren", "Julia Smith", "Phil Redmond", "Kevin Laffan"], 2, "He did Grange Hill as well."],
+["What was Emmerdale called when it began in 1972?", ["Beckindale", "The Woolpack", "Emmerdale Farm", "The Dales"], 2, "It dropped the word Farm in 1989."],
+["What is the local newspaper in Emmerdale?", ["The Walford Gazette", "The Summer Bay News", "The Dales Echo", "The Hotten Courier"], 3, "Hotten is the made-up market town near the village."],
+["Which Australian soap is set on Ramsay Street?", ["Neighbours", "Home and Away", "The Sullivans", "Sons and Daughters"], 0, "Kylie Minogue and Jason Donovan got married in it, as Charlene and Scott."],
+["What is the fictional London borough in EastEnders?", ["Summer Bay", "Holby", "Erinsborough", "Walford"], 3, "Its postcode, E20, was made up, then became a real one for the Olympic Park."],
+["Who did Dirty Den hand divorce papers to on Christmas Day 1986?", ["Pauline", "Pat", "Angie", "Dot"], 2, "About 30 million people watched it."],
+["Who was found dying in his flat in the very first EastEnders?", ["Arthur Fowler", "Tom Clements", "Reg Cox", "Lofty Holloway"], 2, "It first went out in February 1985."],
+["Who is Zoe Slater's real mum in EastEnders?", ["Little Mo", "Mo", "Lynne", "Kat"], 3, "It came out in the middle of the Square in 2001."]
+],
+[
+["What is the pub in EastEnders called?", ["The Queen Victoria", "The Nag's Head", "The Dog in the Pond", "The Woolpack"], 0, "It's been set on fire more than once."],
+["Which soap is set in Summer Bay?", ["Home and Away", "Neighbours", "Hollyoaks", "Sunset Beach"], 0, "The beach scenes are filmed at Palm Beach in Sydney."],
+["What was Pat Butcher famous for wearing in EastEnders?", ["Red glasses", "A fur coat", "Big earrings", "A headscarf"], 2, "Pam St Clement played her for more than 25 years."],
+["Where did Dot Cotton work in EastEnders?", ["The Queen Vic", "The Minute Mart", "The cafe", "The launderette"], 3, "June Brown once did a whole episode completely on her own."],
+["Which of the Mitchells did Ross Kemp play?", ["Billy", "Archie", "Grant", "Phil"], 2, "Steve McFadden plays Phil."],
+["Who took over as Peggy Mitchell in 1994?", ["Pam St Clement", "June Brown", "Barbara Windsor", "Wendy Richard"], 2, "She was a Carry On star long before that."],
+["Which city is Hollyoaks set in?", ["Leeds", "Liverpool", "Chester", "Manchester"], 2, "It started in 1995."],
+["Which family had the farm when Emmerdale began?", ["The Sugdens", "The Windsors", "The Dingles", "The Tates"], 0, "The Dingles didn't turn up until 1994."]
+]
 ]],
-["Yorkshire",[
+["Yorkshire","#a5d8ff",[
+[
 ["When is Yorkshire Day?", ["23 April", "1 June", "5 November", "1 August"], 3, "Yorkshire soldiers are said to have worn white roses in battle that day in 1759."],
 ["Which Yorkshire town is famous for its liquorice?", ["Barnsley", "Skipton", "Selby", "Pontefract"], 3, "Pontefract cakes aren't cakes. They're little discs of liquorice."],
 ["What did the Vikings call York?", ["Eboracum", "Danelaw", "Jorvik", "Ebor"], 2, "Eboracum was its Roman name."],
@@ -231,8 +345,28 @@ const DATA=[
 ["Which Yorkshire station was Hogsmeade in the first Harry Potter film?", ["Pickering", "Haworth", "Goathland", "Settle"], 2, "It was also Aidensfield station in Heartbeat."],
 ["Which writer went missing and turned up in Harrogate in 1926?", ["Agatha Christie", "Daphne du Maurier", "Enid Blyton", "Barbara Cartland"], 0, "She was found after 11 days, at what's now the Old Swan Hotel."],
 ["What does 'riding' mean, as in the West Riding of Yorkshire?", ["A quarter", "A horse track", "A third", "A border"], 2, "That's why there were three: North, East and West."]
+],
+[
+["Which seaside town's abbey features in the story of Dracula?", ["Scarborough", "Filey", "Bridlington", "Whitby"], 3, "Bram Stoker stayed in Whitby in 1890."],
+["Which Yorkshire city was David Hockney born in?", ["Leeds", "Bradford", "Hull", "Sheffield"], 1, "One of his paintings sold for about 90 million dollars in 2018."],
+["In which village did the Brontë sisters live?", ["Grassington", "Haworth", "Hebden Bridge", "Pateley Bridge"], 1, "Their home is now the Brontë Parsonage Museum."],
+["How many arches does the Ribblehead Viaduct have?", ["18", "24", "32", "40"], 1, "It carries the Settle to Carlisle railway."],
+["When did Mother Shipton's Cave first open to visitors?", ["1530", "1630", "1730", "1830"], 1, "Its well slowly turns teddy bears to stone."],
+["Where did the first Bettys tea room open in 1919?", ["Harrogate", "York", "Ilkley", "Northallerton"], 0, "Bettys was started by a Swiss confectioner, Frederick Belmont."],
+["Which is the tallest of the Yorkshire Three Peaks?", ["Whernside", "Ingleborough", "Pen-y-ghent", "Great Whernside"], 0, "It's 736 metres. Great Whernside is a different hill, and it's lower."]
+],
+[
+["Which flower is the symbol of Yorkshire?", ["A thistle", "A white rose", "A bluebell", "A red rose"], 1, "The red rose belongs to Lancashire."],
+["Which cheese did Wallace and Gromit help to save?", ["Ribblesdale", "Coverdale", "Wensleydale", "Swaledale"], 2, "It's made in Hawes."],
+["Which Gunpowder Plotter was born in York?", ["Thomas Wintour", "Guy Fawkes", "Thomas Percy", "Robert Catesby"], 1, "His old school there doesn't burn a Guy on Bonfire Night."],
+["Which Yorkshire city was UK City of Culture in 2017?", ["York", "Leeds", "Sheffield", "Hull"], 3, "Bradford had its turn in 2025."],
+["What are the oddly shaped rocks near Pateley Bridge called?", ["The Cow and Calf", "Almscliffe Crag", "Brimham Rocks", "Malham Cove"], 2, "One of them, the Idol, weighs about 200 tonnes and balances on a tiny base."],
+["What was vet James Herriot's real name?", ["Peter Wright", "Alf Wight", "Donald Sinclair", "Siegfried Farnon"], 1, "His practice was in Thirsk."],
+["Which sculptor from Wakefield has a gallery there named after her?", ["Barbara Hepworth", "Tracey Emin", "Elisabeth Frink", "Maggi Hambling"], 0, "Henry Moore came from just down the road in Castleford."]
+]
 ]],
-["Plants and planets",[
+["Plants and planets","#b9e57a",[
+[
 ["Which is the hottest planet in our solar system?", ["Mercury", "Venus", "Mars", "Jupiter"], 1, "It's about 465 degrees there, hot enough to melt lead."],
 ["How long does sunlight take to reach Earth?", ["About 8 seconds", "About 80 minutes", "About 8 hours", "About 8 minutes"], 3, "So if the Sun went out, we wouldn't know for 8 minutes."],
 ["Which planet has the most known moons?", ["Jupiter", "Uranus", "Saturn", "Neptune"], 2, "It has well over 200 of them."],
@@ -241,8 +375,30 @@ const DATA=[
 ["To a botanist, which of these is a true berry?", ["Strawberry", "Raspberry", "Blackberry", "Banana"], 3, "Strawberries aren't true berries at all."],
 ["Which of these is in the same family as deadly nightshade?", ["Carrot", "Cucumber", "Onion", "Tomato"], 3, "So are potatoes, peppers and aubergines."],
 ["What kind of plant does vanilla come from?", ["A palm", "An orchid", "A lily", "A cactus"], 1, "Nearly all of it is pollinated by hand."]
+],
+[
+["Which garden plant gave us the heart medicine digitalis?", ["Poppy", "Foxglove", "Daffodil", "Bluebell"], 1, "Every part of the plant is poisonous."],
+["Which planet has the shortest day?", ["Mercury", "Jupiter", "Mars", "Neptune"], 1, "A day on Jupiter lasts just under 10 hours."],
+["On which planet is Olympus Mons, the tallest volcano we know of?", ["Venus", "Mars", "Earth", "Mercury"], 1, "It's about two and a half times the height of Everest."],
+["Which plant can grow around 90cm in a single day?", ["Ivy", "Stinging nettle", "Bamboo", "Sunflower"], 2, "Bamboo is actually a type of grass."],
+["What is the tallest type of tree in the world?", ["Giant sequoia", "Douglas fir", "Eucalyptus", "Coast redwood"], 3, "The tallest one is about 116 metres. Big Ben's tower is 96."],
+["What is the biggest moon in our solar system?", ["Titan", "Ganymede", "Europa", "Triton"], 1, "It goes round Jupiter, and it's wider than the planet Mercury."],
+["Which planet takes longer to spin once than to go round the Sun?", ["Venus", "Mercury", "Mars", "Neptune"], 0, "It spins backwards as well."],
+["Which plant is nicknamed the corpse flower because of its smell?", ["Titan arum", "Foxglove", "Venus flytrap", "Deadly nightshade"], 0, "It can take years to flower, and then it only lasts a day or two."]
+],
+[
+["Which planet is known as the Red Planet?", ["Jupiter", "Venus", "Mercury", "Mars"], 3, "It's red because of rust."],
+["Which planet is closest to the Sun?", ["Mercury", "Mars", "Earth", "Venus"], 0, "A year there only lasts 88 days."],
+["What is Pluto classed as these days?", ["A moon", "A dwarf planet", "An asteroid", "A comet"], 1, "It lost its place as a planet in 2006."],
+["What is the Great Red Spot on Jupiter?", ["A desert", "A volcano", "A crater", "A storm"], 3, "It's wider than the Earth."],
+["Which tree do conkers grow on?", ["Sweet chestnut", "Horse chestnut", "Oak", "Sycamore"], 1, "Sweet chestnuts are the ones you can eat."],
+["What do you call a tree that loses its leaves every year?", ["Herbaceous", "Evergreen", "Coniferous", "Deciduous"], 3, "Evergreens drop theirs too, just not all at once."],
+["Which flower once sold for the price of a house in Holland?", ["Orchid", "Tulip", "Lily", "Rose"], 1, "It was in the 1630s, and it's known as tulip mania."],
+["Which plant is tequila made from?", ["Agave", "Aloe vera", "Sugar cane", "Prickly pear"], 0, "It looks like a cactus, but it's a relative of asparagus."]
+]
 ]],
-["Human anatomy",[
+["Human anatomy","#ffa493",[
+[
 ["Where is the smallest bone in your body?", ["Nose", "Little toe", "Little finger", "Ear"], 3, "It's called the stirrup and it's about 3 millimetres long."],
 ["How many bones does an adult usually have?", ["186", "206", "226", "306"], 1, "Babies are born with around 300. Some join together as they grow."],
 ["Which organ makes insulin?", ["Pancreas", "Liver", "Kidney", "Spleen"], 0, "It's tucked in behind your stomach."],
@@ -250,8 +406,28 @@ const DATA=[
 ["What is the medical name for your shoulder blade?", ["Clavicle", "Scapula", "Sternum", "Fibula"], 1, "The clavicle is your collarbone, and the name means little key."],
 ["What is your hallux?", ["Thumb", "Big toe", "Belly button", "Kneecap"], 1, "The proper name for your thumb is the pollex."],
 ["Dogs and chimps have a bone in this body part, but humans don't. What is it?", ["Tongue", "Nose", "Penis", "Earlobe"], 2, "The bone is called a baculum. A walrus's can be over 50 centimetres long."]
+],
+[
+["Where on your body is your philtrum?", ["Under your nose", "Behind your knee", "Between your toes", "Inside your elbow"], 0, "It's the little groove above your top lip."],
+["What is the largest single muscle in the body?", ["Biceps (arm)", "Pectoralis major (chest)", "Gastrocnemius (calf)", "Gluteus maximus (bum)"], 3, "It's the one that gets you up the stairs and out of your chair."],
+["Which bone isn't joined to any other bone?", ["Kneecap", "Hyoid", "Collarbone", "Tailbone"], 1, "It's in your throat and helps hold up your tongue."],
+["How many pairs of ribs do most people have?", ["10", "11", "12", "14"], 2, "The bottom two pairs are called floating ribs."],
+["What is the largest organ of the human body?", ["Skin", "Liver", "Lungs", "Brain"], 0, "An adult has up to about two square metres of it."],
+["What are you really hitting when you bang your funny bone?", ["A bone", "A muscle", "A nerve", "A tendon"], 2, "It's the ulnar nerve, which runs round the back of your elbow."],
+["Roughly how many times a day does the average person fart?", ["About 100", "About 50", "About 14", "About 2"], 2, "Most of the gas doesn't smell of anything."]
+],
+[
+["How many teeth are in a full adult set?", ["28", "30", "32", "36"], 2, "That includes the four wisdom teeth."],
+["What is the coloured part of your eye called?", ["Pupil", "Retina", "Cornea", "Iris"], 3, "The pupil is really just a hole."],
+["Which is the longest bone in your body?", ["Shin bone", "Thigh bone", "Upper arm bone", "Collarbone"], 1, "It's about a quarter of your height."],
+["What is the medical name for your kneecap?", ["Patella", "Sternum", "Tibia", "Coccyx"], 0, "It starts out as gristle when you're a baby."],
+["Whereabouts is your appendix, usually?", ["Low on your left", "Behind your ribs", "Low on your right", "In your back"], 2, "Nobody's completely sure what it's for."],
+["What is the white half-moon on your fingernail called?", ["Areola", "Cuticle", "Fovea", "Lunula"], 3, "It's Latin for little moon."],
+["What is the proper medical name for your bum crack?", ["Lumbar trench", "Gluteal canyon", "Sacral valley", "Intergluteal cleft"], 3, "Doctors also call it the natal cleft."]
+]
 ]],
-["General knowledge",[
+["General knowledge","#ffc72c",[
+[
 ["Strictly speaking, what is Big Ben?", ["The tower", "The clock face", "The architect", "The bell"], 3, "The tower was renamed the Elizabeth Tower in 2012."],
 ["How many sides does a 50p coin have?", ["5", "7", "8", "9"], 1, "It came in to replace the ten-shilling note."],
 ["What is the longest river in the UK?", ["Thames", "Trent", "Severn", "Ouse"], 2, "It's about 220 miles long, just ahead of the Thames."],
@@ -260,8 +436,30 @@ const DATA=[
 ["Which element has the chemical symbol K?", ["Krypton", "Calcium", "Phosphorus", "Potassium"], 3, "It comes from kalium, its Latin name."],
 ["Who was Prime Minister when England won the World Cup in 1966?", ["Edward Heath", "Harold Wilson", "Harold Macmillan", "Alec Douglas-Home"], 1, "He was a Yorkshireman, born in Huddersfield."],
 ["What is the capital of Brazil?", ["Rio de Janeiro", "Brasilia", "Sao Paulo", "Salvador"], 1, "It was built from scratch and opened in 1960."]
+],
+[
+["In which seaside town is Fawlty Towers set?", ["Torquay", "Bournemouth", "Scarborough", "Blackpool"], 0, "Only 12 episodes were ever made."],
+["Who painted The Night Watch?", ["Rembrandt", "Vermeer", "Van Gogh", "Rubens"], 0, "It hangs in the Rijksmuseum in Amsterdam."],
+["Who scored a hat-trick in the 1966 World Cup final?", ["Bobby Charlton", "Martin Peters", "Geoff Hurst", "Bobby Moore"], 2, "No other man did it in a World Cup final until Mbappé in 2022."],
+["Which was the last Beatles studio album to be released?", ["Abbey Road", "The White Album", "Let It Be", "Sgt. Pepper"], 2, "Abbey Road was mostly recorded after it but came out first."],
+["How many Apollo missions landed people on the Moon?", ["3", "4", "6", "8"], 2, "Twelve people walked on it altogether."],
+["What is the capital of Australia?", ["Sydney", "Melbourne", "Perth", "Canberra"], 3, "It was purpose-built because Sydney and Melbourne both wanted the job."],
+["Which letter appears in no US state name?", ["Z", "X", "Q", "J"], 2, "J only turns up once, in New Jersey."],
+["ABBA won Eurovision with Waterloo in 1974. Where was it held?", ["Harrogate", "Brighton", "Stockholm", "London"], 1, "Harrogate hosted Eurovision too, in 1982."]
+],
+[
+["How many strings does a normal guitar have?", ["4", "5", "6", "8"], 2, "A normal bass guitar has four."],
+["Which is the biggest ocean?", ["Pacific", "Atlantic", "Indian", "Southern"], 0, "It covers about a third of the planet."],
+["In which year did the Titanic sink?", ["1905", "1912", "1918", "1923"], 1, "It was on its very first voyage."],
+["What is the capital of Canada?", ["Vancouver", "Toronto", "Ottawa", "Montreal"], 2, "It was chosen by Queen Victoria."],
+["Who wrote Frankenstein?", ["Mary Shelley", "Jane Austen", "Bram Stoker", "Edgar Allan Poe"], 0, "She was only 18 when she started it."],
+["Which metal is liquid at room temperature?", ["Zinc", "Mercury", "Tin", "Lead"], 1, "It used to be in thermometers."],
+["Which queen was known as the Virgin Queen?", ["Anne", "Victoria", "Mary I", "Elizabeth I"], 3, "The state of Virginia is named after her."],
+["Who was king when the First World War began?", ["George VI", "George V", "Edward VII", "Edward VIII"], 1, "The German Kaiser was his cousin."]
+]
 ]],
-["Anything goes",[
+["Anything goes","#8fe3ec",[
+[
 ["What is Scotland's national animal?", ["Unicorn", "Stag", "Highland cow", "Golden eagle"], 0, "It's on the royal coat of arms, facing the English lion."],
 ["In a famous 1991 tax case, what were Jaffa Cakes ruled to be?", ["Biscuits", "Sweets", "Bread", "Cakes"], 3, "One argument was that cakes go hard when they're stale, and biscuits go soft."],
 ["What is the dot above a letter i called?", ["A tittle", "A jot", "A dibble", "A speck"], 0, "The dot on a j is a tittle as well."],
@@ -269,25 +467,106 @@ const DATA=[
 ["According to a 2011 study, what is the world's most stolen food?", ["Cheese", "Chocolate", "Steak", "Baby milk"], 0, "The study reckoned about 4% of it goes missing."],
 ["How many grapes do people in Spain eat at midnight on New Year's Eve?", ["7", "10", "12", "24"], 2, "It's one for each chime of the clock."],
 ["What do people in Denmark throw at friends' doors on New Year's Eve?", ["Old plates", "Potatoes", "Shoes", "Fish"], 0, "The bigger your pile of broken china, the more popular you are."]
+],
+[
+["Who won The X Factor in 2010, the year One Direction came third?", ["Matt Cardle", "Rebecca Ferguson", "Cher Lloyd", "Joe McElderry"], 0, "His winner's single was a cover of a Biffy Clyro song."],
+["What was the first ever YouTube video about?", ["A trip to the zoo", "A cat playing piano", "A wedding dance", "A skateboarding dog"], 0, "It went up in 2005 and it's under 20 seconds long."],
+["What does a Scottish first-footer traditionally bring at New Year?", ["A thistle", "A candle", "Coal", "A feather"], 2, "It's meant to keep the house warm all year."],
+["Counting overseas territories, which country has the most time zones?", ["Russia", "USA", "France", "China"], 2, "It has 12, thanks to places like French Polynesia."],
+["Which of these countries is first to reach the New Year?", ["New Zealand", "Kiribati", "Fiji", "Australia"], 1, "Some of its islands are 14 hours ahead of us."],
+["What is Bombay duck?", ["A duck curry", "A fish", "A pigeon", "A flatbread"], 1, "It's usually sold dried, and it stinks."],
+["How long did the 1896 war between Britain and Zanzibar last?", ["Six hours", "Two days", "Under an hour", "One week"], 2, "It's thought to have lasted about 40 minutes."]
+],
+[
+["What colour is an aeroplane's black box?", ["Orange", "Black", "Red", "Silver"], 0, "It makes it easier to find."],
+["What do the opposite sides of a dice always add up to?", ["6", "7", "8", "9"], 1, "There are 21 spots on it altogether."],
+["What does a philatelist collect?", ["Stamps", "Butterflies", "Beer mats", "Coins"], 0, "Someone who collects coins is a numismatist."],
+["Which country does Lego come from?", ["Denmark", "Germany", "Sweden", "The Netherlands"], 0, "The name comes from the Danish for 'play well'."],
+["What is the most common surname in the UK?", ["Brown", "Jones", "Taylor", "Smith"], 3, "In Wales it's Jones."],
+["Which of these keeps for years and years without going off?", ["Honey", "Peanut butter", "Mayonnaise", "Butter"], 0, "Pots of it have turned up in ancient Egyptian tombs."],
+["How many miles is a marathon?", ["24.2", "25.2", "26.2", "28.2"], 2, "It was stretched for the 1908 London Olympics so it ended by the royal box."]
+]
+]],
+["Music","#f7a8f0",[
+[
+["Which band had a hit with Bohemian Rhapsody?", ["Genesis", "Led Zeppelin", "Queen", "Pink Floyd"], 2, "It was Christmas number one twice, in 1975 and 1991."],
+["Which city did Oasis come from?", ["Leeds", "Liverpool", "Sheffield", "Manchester"], 3, "Liam and Noel got back together for a tour in 2025."],
+["What is Elton John's real first name?", ["Reginald", "Norman", "Kenneth", "Trevor"], 0, "He was born Reginald Dwight."],
+["Who was the lead singer of Slade?", ["Roy Wood", "Dave Hill", "Marc Bolan", "Noddy Holder"], 3, "He's the one bellowing at the end of their Christmas song."],
+["How many strings does a violin have?", ["3", "4", "5", "6"], 1, "The bow is strung with horsehair."],
+["Which was Adele's first album?", ["19", "21", "25", "30"], 0, "They're all named after how old she was at the time."],
+["Who had a hit with Tainted Love in 1981?", ["Soft Cell", "Eurythmics", "The Human League", "Depeche Mode"], 0, "It was a cover of a 1960s song by Gloria Jones."],
+["Who sang I Bet You Look Good on the Dancefloor?", ["Pulp", "Arctic Monkeys", "The Killers", "Kaiser Chiefs"], 1, "They're from Sheffield, and it went straight in at number one."]
+]
+]],
+["Food and drink","#ffb27a",[
+[
+["What is hummus made from?", ["Lentils", "Potatoes", "Chickpeas", "Butter beans"], 2, "The tahini in it is ground sesame seeds."],
+["Which nut is in a Bakewell tart?", ["Almond", "Hazelnut", "Pecan", "Walnut"], 0, "Bakewell is in Derbyshire."],
+["Which spirit goes in a mojito?", ["Tequila", "Rum", "Gin", "Vodka"], 1, "It comes from Cuba."],
+["Which country does halloumi come from?", ["Cyprus", "Italy", "Turkey", "Greece"], 0, "It squeaks when you chew it."],
+["What is tofu made from?", ["Goat's milk", "Rice", "Soya beans", "Wheat"], 2, "Soy sauce comes from the same beans."],
+["Which part of a chilli is the hottest?", ["The white pith", "The skin", "The seeds", "The stalk"], 0, "Most people think it's the seeds."],
+["Which pasta's name means 'little worms'?", ["Vermicelli", "Linguine", "Penne", "Orzo"], 0, "Linguine means little tongues."],
+["What gives black pudding its colour?", ["Blood", "Burnt onions", "Treacle", "Liver"], 0, "Bury in Lancashire is famous for it."]
+]
+]],
+["Sport","#9fe08a",[
+[
+["What is the highest score you can get with three darts?", ["150", "170", "180", "200"], 2, "That's three treble twenties."],
+["Which big tennis tournament is played on grass?", ["French Open", "Australian Open", "Wimbledon", "US Open"], 2, "The French Open is on clay."],
+["How many players are in a rugby union team on the pitch?", ["11", "13", "15", "18"], 2, "Rugby league has 13."],
+["How many points is the black worth in snooker?", ["5", "6", "7", "8"], 2, "The highest normal break is 147."],
+["Which football club plays at Elland Road?", ["Huddersfield Town", "Hull City", "Leeds United", "Sheffield Wednesday"], 2, "They were champions of England in 1992."],
+["What are three strikes in a row called in ten-pin bowling?", ["A goose", "A full house", "A turkey", "A hat-trick"], 2, "The story goes that alleys used to give out turkeys as prizes."],
+["Who led England's women to win the Euros in 2022 and 2025?", ["Phil Neville", "Hope Powell", "Emma Hayes", "Sarina Wiegman"], 3, "She'd already won it with the Netherlands in 2017."],
+["Which Yorkshire brothers won Olympic medals in the triathlon?", ["The Nevilles", "The Murrays", "The Brownlees", "The Redgraves"], 2, "Alistair once helped a wobbly Jonny over the finish line in Mexico."]
+]
+]],
+["Christmas and New Year","#ff9a9a",[
+[
+["What is the Grinch's dog called?", ["Buddy", "Rudy", "Max", "Rex"], 2, "He gets dressed up as a reindeer."],
+["Where is the family flying to in the first Home Alone?", ["Paris", "New York", "Rome", "London"], 0, "In the second one they're off to Florida."],
+["Which country gives Trafalgar Square its tree every year?", ["Germany", "Finland", "Sweden", "Norway"], 3, "It's a thank you for Britain's help in the Second World War."],
+["Who had the biggest hit with White Christmas?", ["Bing Crosby", "Nat King Cole", "Dean Martin", "Frank Sinatra"], 0, "It's thought to be the best-selling single ever."],
+["What did mince pies use to have in them?", ["Cheese", "Beer", "Fish", "Meat"], 3, "It was usually mutton, with fruit and spices."],
+["When is Hogmanay?", ["25 January", "31 December", "1 January", "30 November"], 1, "25 January is Burns Night."],
+["When did the BBC first broadcast Big Ben's bongs at New Year?", ["1923", "1933", "1946", "1960"], 0, "It was on the radio."],
+["Add up every gift in The Twelve Days of Christmas. How many?", ["78", "144", "264", "364"], 3, "That's one for every day of the year except one."]
+]
 ]]
 ];
-const GROUND={Animals:'#ffb938','90s kids':'#ff9ccb','Video games':'#7fe0c4','Fantasy films':'#cdb4ff','TV soaps':'#ffd24a',Yorkshire:'#a5d8ff','Plants and planets':'#b9e57a','Human anatomy':'#ffa493','General knowledge':'#ffc72c','Anything goes':'#8fe3ec','Your own questions':'#ffe27a'};
-const OWN=5,MAX=30,setOwn=l=>{DATA[10]=['Your own questions',Array.isArray(l)?l:[]]},cats=r=>r===OWN?[10]:[r*2,r*2+1],count=r=>cats(r).reduce((a,c)=>a+DATA[c][1].length,0);setOwn([]);
+const CAT=BANK.map(([n,g,sets])=>({n,g,q:sets.flat(),sets}));let mineQ=[];
+/* A question's number is its category times 100 plus its place in the category. Your own questions are category 99. */
+const MIX=16,OWN=15,MAX=30,OWNC=99,setOwn=l=>{mineQ=Array.isArray(l)?l:[]};
+const cat=c=>c===OWNC?{n:'Your own questions',g:'#ffe27a',q:mineQ}:CAT[c]||{n:'',g:'',q:[]},cid=id=>Math.floor(id/100),Q=id=>cat(cid(id)).q[id%100];
+const setIds=(c,k)=>{const from=CAT[c].sets.slice(0,k).reduce((a,x)=>a+x.length,0);return CAT[c].sets[k].map((_,i)=>c*100+from+i)};
+const ready=r=>r===OWN?mineQ.map((_,i)=>OWNC*100+i):r<OWN?[r%5*2,r%5*2+1].flatMap(c=>setIds(c,Math.floor(r/5))):[];
+const catsOf=l=>[...new Set(l.map(cid))],title=l=>and(catsOf(l).map(c=>cat(c).n));
+/* the cheeky last question of each anatomy set stays last */
+const last=id=>cid(id)===7&&id%100%7===6,shuffle=l=>{l=[...l];for(let i=l.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l};
+const jumble=l=>catsOf(l).flatMap(c=>{const x=shuffle(l.filter(id=>cid(id)===c));return[...x.filter(id=>!last(id)),...x.filter(last)]});
+const left=c=>cat(c).q.map((_,i)=>c*100+i).filter(id=>!S.used.includes(id));
+const choices=()=>[...CAT.keys(),OWNC].filter(c=>left(c).length>=(c===OWNC?1:4));
+/* 15 unused questions, shared out between the chosen categories */
+const deal=cs=>{const room=cs.map(c=>left(c).length),n=cs.map(()=>0);let t=0;while(t<15&&n.some((x,i)=>x<room[i]))for(let i=0;i<cs.length&&t<15;i++)if(n[i]<room[i]){n[i]++;t++}return jumble(cs.flatMap((c,i)=>shuffle(left(c)).slice(0,n[i])))};
 const SECS=[15,20,30],READ=5,REVEAL=7,INTRO=5,BOARD=9,LEAD=60,WIN=10800,SLOTS=1080;
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),fmt=n=>n.toLocaleString('en-GB');
-const blank=()=>({view:'home',names:[],played:[],sp:1,code:'',host:false,adj:0,me:'',ans:{},rounds:{},id:Math.random().toString(36).slice(2,12),g:'',codes:[],now:'',x:0,link:'',done:'',hold:{w:0,d:0,n:0,o:0},b:0,auto:0,notes:null,own:[],got:[],gotFor:''});
+const blank=()=>({view:'home',ver:7,names:[],hist:[],used:[],mode:0,set:0,pick:[],l:[],vt:null,vo:{c:'',v:[]},sp:1,code:'',host:false,adj:0,me:'',ans:{},rounds:{},id:Math.random().toString(36).slice(2,12),g:'',codes:[],now:'',x:0,link:'',done:'',hold:{w:0,d:0,n:0,o:0},b:0,auto:0,notes:null,own:[],got:[],gotFor:''});
 let S=blank(),L=null,cur=null,ac=null,mute=false,lastTick=0;
 const save=()=>{try{localStorage.setItem('family-quiz-1',JSON.stringify(S))}catch(e){}};
 const now=()=>Date.now()+S.adj*1000;
 
 /* The code holds the round, the speed and the start time, so phones need no connection to each other.
-   Multiplying by 47 means any single wrong digit is caught. */
-const encode=(r,sp,startSec)=>String(((startSec/10)%SLOTS+SLOTS*(r+6*sp))*47+11).padStart(6,'0');
-const decode=code=>{const n=+code-11;if(!/^\d{6}$/.test(code)||n<0||n%47)return null;const v=n/47;if(v>=SLOTS*18)return null;
+   Multiplying by 17 means any single wrong digit is caught. */
+const encode=(r,sp,startSec)=>String(((startSec/10)%SLOTS+SLOTS*(r+17*sp))*17+11).padStart(6,'0');
+const decode=code=>{const n=+code-11;if(!/^\d{6}$/.test(code)||n<0||n%17)return null;const v=n/17;if(v>=SLOTS*51)return null;
   const slot=v%SLOTS,k=Math.floor(v/SLOTS),t=now()/1000,base=Math.floor(t/WIN)*WIN+slot*10;
-  const start=[base-WIN,base,base+WIN].sort((a,b)=>Math.abs(a-t)-Math.abs(b-t))[0];return{r:k%6,sp:Math.floor(k/6),start:start*1000,code}};
-const plan=(r,sp)=>{const out=[];let t=0,i=0;const add=(o,d)=>{out.push({...o,from:t,to:t+=d})};
-  const N=count(r);for(const c of cats(r)){add({k:'cat',c},INTRO);for(const q of DATA[c][1]){add({k:'r',c,q,i},READ);add({k:'q',c,q,i},SECS[sp]);add({k:'a',c,q,i},REVEAL);if(++i%10===0&&i<N-2)add({k:'b',c,i},BOARD)}}return out};
+  const start=[base-WIN,base,base+WIN].sort((a,b)=>Math.abs(a-t)-Math.abs(b-t))[0];return{r:k%17,sp:Math.floor(k/17),start:start*1000,code}};
+const plan=(l,sp)=>{const out=[],N=l.length;let t=0,was=-1;const add=(o,d)=>{out.push({...o,from:t,to:t+=d})};
+  l.forEach((id,i)=>{const c=cid(id),q=Q(id);if(c!==was){add({k:'cat',c},INTRO);was=c}add({k:'r',c,q,i},READ);add({k:'q',c,q,i},SECS[sp]);add({k:'a',c,q,i,id},REVEAL);if((i+1)%10===0&&i+1<N-2)add({k:'b',c,i:i+1},BOARD)});return out};
+const lengthOf=(l,sp)=>plan(l,sp).at(-1)?.to||0;
+const setList=l=>{L.list=S.l=l;L.plan=plan(l,L.sp);L.gates=L.plan.filter(s=>s.k==='a'||s.k==='b')};
 /* hold: w = wait for the quizmaster after each answer, d = seconds the round has been held up so far, n = stops passed.
    The big screen sends it with every beat, so phones stop and carry on together. */
 const raw=()=>(now()-L.start)/1000-L.hold.d;
@@ -296,35 +575,34 @@ const notes=()=>S.notes===null?innerWidth<760:!!S.notes;
 const total=()=>Object.values(S.rounds).reduce((a,b)=>a+b,0);
 const mine=()=>S.ans[L.code]||(S.ans={[L.code]:{}},S.ans[L.code]);
 const pts=s=>{const m=mine()[s.i];return m&&m[0]===s.q[2]?50+Math.round(50*Math.max(0,1-m[1]/SECS[L.sp])):0};
-const tally=()=>{S.rounds[L.r]=L.plan.filter(s=>s.k==='q'&&s.to<=T()).reduce((a,s)=>a+pts(s),0);save()};
+const tally=()=>{S.rounds[L.code]=L.plan.filter(s=>s.k==='q'&&s.to<=T()).reduce((a,s)=>a+pts(s),0);save()};
 const ground=c=>document.body.style.setProperty('--g',c||'#ffc72c');
-const catNames=r=>cats(r).map(c=>DATA[c][0]).join(' and ');
 
 /* Live link. Phones and the big screen swap names and scores through two free public message services, so if one is
    down the other carries on. If neither works the quiz still runs, and scores can be typed in by hand. */
 const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
 const BASE='family-quiz/'+(location.host+location.pathname).replace(/index\.html$/,'').replace(/[^a-z0-9]+/gi,'-').toLowerCase()+'/';
-const V=6;let nets=[],heard=0,best=null,board={};
+const V=7;let nets=[],heard=0,best=null,board={};
 const HOUR=36e5,linked=()=>Date.now()-heard<9000,fresh=p=>p.seen&&Date.now()-p.seen<12000;
 const topics=()=>S.host?S.codes.map(c=>BASE+c.c+'/p'):S.link?[BASE+S.link+'/h',BASE+S.link+'/p',BASE+S.link+'/q']:[];
 const subs=()=>{const t=topics();if(t.length)for(const c of nets)if(c.connected)c.subscribe(t)};
 const send=(t,o)=>{for(const c of nets)if(c.connected)c.publish(BASE+t,JSON.stringify(o))};
 function net(){if(nets.length||!window.mqtt)return;nets=BROKERS.map(u=>{const c=mqtt.connect(u,{clientId:'fq'+Math.random().toString(36).slice(2,14),reconnectPeriod:3000,connectTimeout:9000,keepalive:30});
   c.on('connect',()=>{subs();beat();if(S.host)refresh()});c.on('error',()=>{});c.on('message',(t,p)=>{let m;try{m=JSON.parse(p.toString())}catch(e){return}if(m&&typeof m==='object'&&t.startsWith(BASE))hear(...t.slice(BASE.length).split('/'),m)});return c})}
-const pack=()=>{if(L&&L.host&&L.r===OWN)send(S.now+'/q',{q:DATA[10][1]})};
-function beat(){if(S.host){pack();for(const c of S.codes)send(c.c+'/h',{t:Date.now(),c:S.now,x:S.x,g:S.g,v:V,b:S.b,...S.hold})}else if(S.link&&S.me)say()}
-function say(){if(S.host||!S.link)return;const a=L?Object.keys(mine()).map(Number):[];send(S.link+'/p',{id:S.id,n:S.me,r:S.rounds,g:S.g,c:L?L.code:'',a:a.length?Math.max(...a):-1,...(L?{k:L.r,h:mine()}:{})})}
+const pack=()=>{if(L&&L.host&&L.list.some(id=>cid(id)===OWNC))send(S.now+'/q',{q:mineQ})};
+function beat(){if(S.host){pack();for(const c of S.codes)send(c.c+'/h',{t:Date.now(),c:S.now,x:S.x,g:S.g,v:V,b:S.b,l:S.l,vt:S.vt,...S.hold})}else if(S.link&&S.me)say()}
+function say(){if(S.host||!S.link)return;const a=L?Object.keys(mine()).map(Number):[];send(S.link+'/p',{id:S.id,n:S.me,r:S.rounds,g:S.g,c:L?L.code:'',a:a.length?Math.max(...a):-1,...(L?{k:L.code,h:mine()}:{}),...(L?.vt&&S.vo.c===L.code?{vo:S.vo.v}:{})})}
 const cut=(x,n)=>String(x??'').replace(/\s+/g,' ').trim().slice(0,n);
 const tidy=l=>(Array.isArray(l)?l:[]).filter(q=>Array.isArray(q)&&Array.isArray(q[1])&&q[1].length>1&&q[1].length<5&&q[2]>=0&&q[2]<q[1].length).slice(0,MAX).map(q=>[cut(q[0],140),q[1].map(a=>cut(a,60)),q[2]|0,cut(q[3],200)]);
-const clean=r=>{const o={};if(r&&typeof r==='object')for(let i=0;i<6;i++)if(Number.isFinite(r[i]))o[i]=Math.max(0,Math.min(3000,Math.round(r[i])));return o};
+const clean=r=>{const o={};if(r&&typeof r==='object')for(const i of Object.keys(r).slice(0,40))if(/^\d{6}$/.test(i)&&Number.isFinite(r[i]))o[i]=Math.max(0,Math.min(3000,Math.round(r[i])));return o};
 const sum=r=>Object.values(r).reduce((a,b)=>a+b,0);
 function hear(code,kind,m){
   if(kind==='p'){const n=String(m.n||'').trim().slice(0,16),id=String(m.id||'').slice(0,16);if(!n||!id)return;const same=m.g===S.g,r=same?clean(m.r):{};
     if(!S.host){if(id===S.id||!same)return;board[id]={n,s:sum(r),seen:Date.now()};if(n.toLowerCase()===S.me.toLowerCase()&&S.id>id){S.me=S.me.slice(0,14)+' 2';save();say()}return place()}
     let p=S.names.find(p=>p.id===id)||S.names.find(p=>p.n.toLowerCase()===n.toLowerCase()&&!fresh(p));if(!p){if(S.names.length>=40)return;p={n,s:0};S.names.push(p)}
     if(p.id!==id)p.base={...p.base,...p.r};
-    p.id=id;p.n=n;p.seen=Date.now();p.a=m.a;p.c=m.c;if(same){const had=p.r&&Object.keys(p.r).length;p.r={...p.base,...r};if(had||Object.keys(p.r).length)p.s=sum(p.r);
-      if(m.k>=0&&m.k<6&&m.h&&typeof m.h==='object'){const h={};for(let i=0;i<MAX;i++){const a=m.h[i];if(Array.isArray(a)&&a[0]>=0&&a[0]<4&&Number.isFinite(a[1]))h[i]=[a[0]|0,Math.max(0,Math.min(60,a[1]))]}p.h={...p.h,[m.k|0]:h}}}
+    p.id=id;p.n=n;p.seen=Date.now();p.a=m.a;p.c=m.c;p.vo=Array.isArray(m.vo)?m.vo.filter(c=>choices().includes(c)).slice(0,2):[];if(same){const had=p.r&&Object.keys(p.r).length;p.r={...p.base,...r};if(had||Object.keys(p.r).length)p.s=Math.max(0,sum(p.r)+(p.adj||0));
+      if(/^\d{6}$/.test(m.k)&&m.h&&typeof m.h==='object'){const h={};for(let i=0;i<MAX;i++){const a=m.h[i];if(Array.isArray(a)&&a[0]>=0&&a[0]<4&&Number.isFinite(a[1]))h[i]=[a[0]|0,Math.max(0,Math.min(60,a[1]))]}p.h={...p.h,[m.k]:h}}}
     save();return refresh()}
   if(kind==='q'){if(S.host||code!==S.link||S.gotFor===code&&S.got.length)return;const l=tidy(m.q);if(l.length){S.got=l;S.gotFor=code;setOwn(l);save();$('err').hidden=true}return}
   if(kind!=='h'||S.host||code!==S.link)return;
@@ -332,10 +610,13 @@ function hear(code,kind,m){
   if($('nudge'))$('nudge').hidden=true;
   if(Number.isInteger(m.v)&&m.v>V&&S.rv!==m.v&&S.view!=='own'){S.rv=m.v;save();location.replace(location.pathname+'?v='+m.v);return}
   const g=String(m.g||'');if(g&&g!==S.g){if(S.g){S.rounds={};S.ans=L?{[L.code]:mine()}:{};board={}}S.g=g;save();say()}
-  const c=String(m.c||''),num=x=>Number.isFinite(x)?x:0,hold={w:m.w?1:0,d:num(m.d),n:num(m.n),o:m.o?1:0},b=num(m.b);if(L&&L.code===c){L.hold=S.hold=hold;if(b)L.start=S.b=b}
-  if(m.x){if(L&&L.code===c&&cur!=='end'){S.done=c;delete S.rounds[L.r];view('join')}return}
+  const c=String(m.c||''),num=x=>Number.isFinite(x)?x:0,hold={w:m.w?1:0,d:num(m.d),n:num(m.n),o:m.o?1:0},b=num(m.b),own=l=>l.some(id=>cid(id)===OWNC),list=(Array.isArray(m.l)?m.l:[]).filter(id=>Number.isInteger(id)&&(cid(id)===OWNC?S.gotFor===c&&Q(id):Q(id))).slice(0,MAX),vt=Array.isArray(m.vt)?m.vt.filter(x=>Number.isInteger(x)):null;
+  /* wait for your own questions to arrive before starting on them */
+  if(own((Array.isArray(m.l)?m.l:[]).filter(Number.isInteger))&&S.gotFor!==c){hold.o=1;if(c&&S.link!==c&&c!==S.done){S.link=c;subs();save();return}}
+  if(L&&L.code===c){if(L.vt&&!vt)L.won=true;L.vt=S.vt=vt;if(list.length&&String(list)!==String(L.list))setList(list);L.hold=S.hold=hold;if(b)L.start=S.b=b}
+  if(m.x){if(L&&L.code===c&&cur!=='end'){S.done=c;delete S.rounds[L.code];view('join')}return}
   if(S.view==='own')return;
-  if(c&&c!==S.done&&(!L||L.code!==c)){const d=decode(c);if(!d)return;if(d.r===OWN&&S.gotFor!==c){if(S.link!==c){S.link=c;subs();save()}return}if(b)d.start=b;const t=(now()-d.start)/1000-hold.d;if(hold.o||t>-120&&(t<plan(d.r,d.sp).at(-1).to||hold.w&&hold.n<plan(d.r,d.sp).filter(x=>x.k==='a'||x.k==='b').length)){S.link=c;subs();begin(d,false,hold)}}
+  if(c&&c!==S.done&&(!L||L.code!==c)){const d=decode(c);if(!d||!list.length&&!vt)return;if(b)d.start=b;const t=(now()-d.start)/1000-hold.d;if(hold.o||t>-120&&(t<lengthOf(list,d.sp)||hold.w&&hold.n<plan(list,d.sp).filter(x=>x.k==='a'||x.k==='b').length)){S.link=c;subs();begin(d,false,hold,{l:list,vt})}}
 }
 const ranked=()=>S.names.filter(p=>p.s||fresh(p)).sort((a,b)=>b.s-a.s);
 const pos=(l,p)=>l.filter(q=>q.s>p.s).length+1,th=n=>n+(['th','st','nd','rd'][n%100>10&&n%100<14?0:n%10]||'th');
@@ -350,16 +631,15 @@ function refresh(){const on=S.names.filter(fresh);master();const n0=online()?'Li
 const put=(id,h)=>{const e=$(id);if(e&&e._h!==h){e._h=h;e.innerHTML=h}};
 const and=l=>l.length<2?l[0]||'':l.slice(0,-1).join(', ')+' and '+l.at(-1);
 const snap=()=>ranked().map(p=>({id:p.id,n:p.n,s:p.s}));
-const qs=r=>cats(r).flatMap(c=>DATA[c][1].map(q=>({q,c})));
-const shown=r=>L&&L.host&&L.r===r?L.plan.filter(s=>s.k==='q'&&s.to<=T()).length:S.played.includes(r)?count(r):0;
+const shown=e=>L&&L.host&&L.code===e.c?L.plan.filter(s=>s.k==='q'&&s.to<=T()).length:e.l.length;
 /* one entry per question a player has had, in the order they were played */
-const log=(p,only)=>{const cr=L?.host?L.r:-1,rs=only!=null?[only]:[...S.played.filter(r=>r!==cr),...(cr>=0?[cr]:[])];return rs.filter(r=>p.h?.[r]).flatMap(r=>qs(r).slice(0,shown(r)).map(({q,c},i)=>{const a=p.h[r][i];return{c,t:a?a[1]:null,ok:!!a&&a[0]===q[2]}}))};
+const log=(p,only)=>(only?[only]:[...S.hist.filter(e=>e.c!==(L?.host?L.code:'')),...(L?.host?[{c:L.code,l:L.list}]:[])]).filter(e=>p.h?.[e.c]).flatMap(e=>e.l.slice(0,shown(e)).map((id,i)=>{const a=p.h[e.c][i],q=Q(id);return{c:cid(id),t:a?a[1]:null,ok:!!a&&!!q&&a[0]===q[2]}}));
 const run=(l,ok)=>{let n=0;for(let i=l.length-1;i>=0&&l[i].ok===ok;i--)n++;return n};
 const longest=l=>{let b=0,n=0;for(const x of l){n=x.ok?n+1:0;b=Math.max(b,n)}return b};
 const avg=l=>{const t=l.filter(x=>x.ok&&x.t!=null);return t.length?t.reduce((a,x)=>a+x.t,0)/t.length:null};
 const one=n=>n.toFixed(1),crew=()=>S.names.filter(p=>p.id&&fresh(p));
 function chat(s){const all=crew(),n=all.length,i=s.i,out=[];if(!n)return[];
-  const got=all.map(p=>({p,a:p.h?.[L.r]?.[i],l:log(p)})).map(x=>({...x,n:esc(x.p.n),ok:!!x.a&&x.a[0]===s.q[2]})),R=got.filter(x=>x.ok).sort((a,b)=>a.a[1]-b.a[1]),W=got.filter(x=>!x.ok);
+  const got=all.map(p=>({p,a:p.h?.[L.code]?.[i],l:log(p)})).map(x=>({...x,n:esc(x.p.n),ok:!!x.a&&x.a[0]===s.q[2]})),R=got.filter(x=>x.ok).sort((a,b)=>a.a[1]-b.a[1]),W=got.filter(x=>!x.ok);
   if(!R.length)out.push(n>1?'Nobody got that one.':`${W[0].n} missed that one.`);else if(n>1&&!W.length)out.push('Everyone got it.');else if(n>2&&R.length===1)out.push(`Only ${R[0].n} got that one.`);else if(n>2&&W.length===1)out.push(`Everyone got it except ${W[0].n}.`);else if(n>1)out.push(`${R.length} of ${n} got it right.`);
   if(R.length)out.push(`${R[0].n} ${R.length>1?'was quickest':'answered'} in ${one(R[0].a[1])} seconds.`);
   for(let j=0;j<4;j++){const w=W.filter(x=>x.a&&x.a[0]===j);if(w.length>1)out.push(`${and(w.map(x=>x.n))} ${w.length===2?'both':'all'} went for ${esc(s.q[1][j])}.`)}
@@ -369,25 +649,29 @@ function chat(s){const all=crew(),n=all.length,i=s.i,out=[];if(!n)return[];
   for(const x of got){const up=run(x.l,true),dn=run(x.l,false),pre=run(x.l.slice(0,-1),true);if(up===3||up===5||up>=8)out.push(`${x.n} is on a run of ${up}.`);else if(!x.ok&&pre>=4)out.push(`That ends ${x.n}'s run of ${pre}.`);else if(dn===3||dn===5)out.push(`${x.n} has missed the last ${dn}. Bit of encouragement needed.`)}
   const late=R.find((x,k)=>(k||R.length===1)&&x.a[1]>SECS[L.sp]-2);if(late)out.push(`${late.n} left it very late.`);
   return out.slice(0,5)}
-function recap(end){const all=crew(),r=L.r,out=[];if(!all.length)return[];const k=shown(r),got=all.map(p=>{const l=log(p,r);return{n:esc(p.n),id:p.id,l,c:l.filter(x=>x.ok).length,t:avg(l)}});
+function recap(end){const all=crew(),e={c:L.code,l:L.list},out=[];if(!all.length)return[];const k=shown(e),got=all.map(p=>{const l=log(p,e);return{n:esc(p.n),id:p.id,l,c:l.filter(x=>x.ok).length,t:avg(l)}});
   const top=Math.max(...got.map(x=>x.c));if(top)out.push(`Most right this round: ${and(got.filter(x=>x.c===top).map(x=>x.n))}, with ${top} of ${k}.`);
   const f=got.filter(x=>x.t!=null&&x.c>2).sort((a,b)=>a.t-b.t)[0];if(f)out.push(`Quickest fingers: ${f.n}, taking ${one(f.t)} seconds on average.`);
-  if(all.length>1){const h=qs(r).slice(0,k).map(({q},i)=>({q,c:got.filter(x=>x.l[i]?.ok).length})).sort((a,b)=>a.c-b.c)[0];if(h&&h.c<all.length)out.push(`Hardest one so far: \u201c${esc(h.q[0])}\u201d ${h.c?`Only ${h.c} got it.`:'Nobody got it.'}`)}
-  if(end){for(const c of cats(r)){const m=got.map(x=>({n:x.n,c:x.l.filter(y=>y.c===c&&y.ok).length})),b=Math.max(...m.map(x=>x.c));if(b)out.push(`${DATA[c][0]} expert: ${and(m.filter(x=>x.c===b).map(x=>x.n))}, ${b} of ${DATA[c][1].length}.`)}
+  if(all.length>1){const h=L.list.slice(0,k).map((id,i)=>({q:Q(id),c:got.filter(x=>x.l[i]?.ok).length})).sort((a,b)=>a.c-b.c)[0];if(h&&h.c<all.length)out.push(`Hardest one so far: \u201c${esc(h.q[0])}\u201d ${h.c?`Only ${h.c} got it.`:'Nobody got it.'}`)}
+  if(end){for(const c of catsOf(L.list)){const m=got.map(x=>({n:x.n,c:x.l.filter(y=>y.c===c&&y.ok).length})),b=Math.max(...m.map(x=>x.c));if(b)out.push(`${cat(c).n} expert: ${and(m.filter(x=>x.c===b).map(x=>x.n))}, ${b} of ${L.list.filter(id=>cid(id)===c).length}.`)}
     const l=snap(),b=(L.first||[]).filter(x=>x.s);if(b.length>1){const m=l.map((p,i)=>({n:esc(p.n),d:b.findIndex(x=>x.id===p.id)-i,k:b.some(x=>x.id===p.id)})).filter(x=>x.k).sort((a,b)=>b.d-a.d)[0];if(m&&m.d>0)out.push(`${m.n} climbed ${m.d} ${m.d===1?'place':'places'} this round.`)}}
   const l=snap();if(l.length>1&&l[0].s>l.at(-1).s)out.push(`${esc(l.at(-1).n)} needs ${fmt(l[0].s-l.at(-1).s)} points to catch ${esc(l[0].n)}.`);return out}
 const li=l=>l.map(x=>`<li>${x}</li>`).join('');
 const talk=()=>'<div class="panel talk"><h3>Things to say</h3><ul id="talk"></ul></div>';
-const list=s=>s.q[1].map((a,j)=>`<li class="${j===s.q[2]?'hit':''}"><u>${'ABCD'[j]}</u><span>${esc(a)}</span><em>${crew().filter(p=>p.c===L.code&&p.h?.[L.r]?.[s.i]?.[0]===j).map(p=>esc(p.n)).join(', ')}</em></li>`).join('');
+const list=s=>s.q[1].map((a,j)=>`<li class="${j===s.q[2]?'hit':''}"><u>${'ABCD'[j]}</u><span>${esc(a)}</span><em>${crew().filter(p=>p.c===L.code&&p.h?.[L.code]?.[s.i]?.[0]===j).map(p=>esc(p.n)).join(', ')}</em></li>`).join('');
+const votes=()=>{const n={};for(const p of crew())if(p.c===L.code)for(const c of p.vo||[])n[c]=(n[c]||0)+1;return n};
+const winners=()=>{const n=votes(),v=L.vt.map(c=>({c,n:n[c]||0,z:Math.random()})).sort((a,b)=>b.n-a.n||a.z-b.z),hit=v.filter(x=>x.n);return(hit.length?hit:v).slice(0,2).map(x=>x.c)};
+function tallyVotes(){const n=votes(),v=L.vt.map(c=>({c,n:n[c]||0})).filter(x=>x.n).sort((a,b)=>b.n-a.n),m=v[0]?.n||1,bar=v[1]?.n||0;put('votes',v.length?v.slice(0,8).map(x=>`<div class="${x.n>=bar?'top':''}"><span>${esc(cat(x.c).n)}</span><i style="width:${x.n/m*100}%">${x.n}</i></div>`).join('')+(v[2]?.n===bar&&bar?'<p style="text-align:center;margin:4px 0 0">Ties get settled at random.</p>':''):'<p style="text-align:center">No votes yet</p>')}
 function master(){const b=$('next');if(!L||!L.host){b.hidden=true;return}const t=T(),s=t<0?null:L.plan.find(x=>t>=x.from&&t<x.to),on=crew(),out=s?.k==='q'?on.filter(p=>!(p.c===L.code&&p.a===s.i)):[];
-  const lab=L.hold.o?'Start the round':!s?'':s.k==='a'?(L.plan.at(-1)===s?'Finish the round':L.plan[L.plan.indexOf(s)+1].k==='b'?'Show the scores':'Next question'):s.k==='b'?'Carry on':s.k==='q'&&on.length&&!out.length?'Show the answer':'';b.hidden=!lab;if(b.textContent!==lab)b.textContent=lab;
+  if($('votes')&&L.vt)tallyVotes();
+  const lab=L.hold.o?(L.vt?(Object.keys(votes()).length?'Play the winners':'Pick two at random'):'Start the round'):!s?'':s.k==='a'?(L.plan.at(-1)===s?'Finish the round':L.plan[L.plan.indexOf(s)+1].k==='b'?'Show the scores':'Next question'):s.k==='b'?'Carry on':s.k==='q'&&on.length&&!out.length?'Show the answer':'';b.hidden=!lab;if(b.textContent!==lab)b.textContent=lab;
   if(s&&$('nl'))put('nl',list(s));
   if($('who'))$('who').textContent=on.length?`${on.length} ${on.length===1?'player':'players'} in`:'Nobody has joined yet';
   if($('still'))$('still').textContent=!on.length?'':out.length?'Waiting for '+and(out.map(p=>p.n)):'Everyone has answered';
   if($('talk'))put('talk',s?.k==='a'?li(chat(s))+(s.q[3]?`<li class="fact"><b>Did you know?</b> ${esc(s.q[3])}</li>`:''):li(recap(!s))||'<li>Stats show up once people are playing.</li>')}
-function step(){if(!L||!L.host)return;if(L.hold.o){L.hold.o=0;L.hold.d=(now()-L.start)/1000+3;save();beat();return tick()}const t=T(),s=L.plan.find(x=>t>=x.from&&t<x.to);if(!s||!'qab'.includes(s.k))return;L.hold.d+=raw()-s.to;if(s.k!=='q')L.hold.n=L.gates.indexOf(s)+1;save();beat();tick()}
+function step(){if(!L||!L.host)return;if(L.hold.o){let wait=3;if(L.vt){const w=winners();L.won=Object.keys(votes()).length>0;L.vt=S.vt=null;setList(deal(w));wait=5}L.hold.o=0;L.hold.d=(now()-L.start)/1000+wait;save();beat();return tick()}const t=T(),s=L.plan.find(x=>t>=x.from&&t<x.to);if(!s||!'qab'.includes(s.k))return;L.hold.d+=raw()-s.to;if(s.k!=='q')L.hold.n=L.gates.indexOf(s)+1;save();beat();tick()}
 function drawStats(){const l=S.names.map(p=>({p,l:log(p)})).filter(x=>x.l.length);$('stats').innerHTML=l.length?'<h3>Player stats</h3>'+l.map(({p,l})=>{const t=avg(l),by=Object.values(l.reduce((m,x)=>{(m[x.c]=m[x.c]||{c:x.c,n:0,k:0}).n+=x.ok?1:0;m[x.c].k++;return m},{})).sort((a,b)=>b.n/b.k-a.n/a.k)[0];
-  return`<div class="st"><b>${esc(p.n)}</b>${l.filter(x=>x.ok).length} of ${l.length} right${t!=null?`, ${one(t)} seconds on average`:''}. ${by.n?`Best at ${DATA[by.c][0]} (${by.n} of ${by.k}). `:''}Longest run: ${longest(l)}.</div>`}).join(''):''}
+  return`<div class="st"><b>${esc(p.n)}</b>${l.filter(x=>x.ok).length} of ${l.length} right${t!=null?`, ${one(t)} seconds on average`:''}. ${by.n?`Best at ${cat(by.c).n} (${by.n} of ${by.k}). `:''}Longest run: ${longest(l)}.</div>`}).join(''):''}
 
 function place(){const e=$('place');if(!e)return;const l=Object.values(board).filter(p=>Date.now()-p.seen<20000);const me=total(),n=l.length+1;e.textContent=n>1?`You're ${th(l.filter(p=>p.s>me).length+1)} of ${n}`:''}
 
@@ -396,41 +680,49 @@ function beep(f,d=.12,at=0){if(!ac||mute||!L?.host)return;const o=ac.createOscil
 function view(v){S.view=v;for(const id of['home','host','join','live','own'])$(id).hidden=id!==v;if(v!=='live'){ground();L=null;S.code='';cur=null}save();scrollTo(0,0);if(v==='host')drawHost();if(v==='join')drawJoin();if(v==='own')drawOwn()}
 
 function drawHost(){
-  $('rounds').innerHTML=[0,1,2,3,4,5].map(r=>`<button data-r="${r}" style="background:${GROUND[DATA[cats(r).at(-1)][0]]};box-shadow:inset 0 0 0 3px var(--ink)"><span>Round ${r+1}<br><small>${catNames(r)}</small></span><small>${!count(r)?'Add some':S.played.includes(r)?'Played':count(r)+(count(r)===1?' question':' questions')}</small></button>`).join('');
+  const m=S.mode,seg=(id,l,on)=>$(id).innerHTML=l.map((t,i)=>`<button data-v="${i}" aria-pressed="${i===on}">${t}</button>`).join(''),box='box-shadow:inset 0 0 0 3px var(--ink)';
+  seg('mode',['Ready-made','I pick','Players vote'],m);seg('sets',['Set 1','Set 2','Set 3'],S.set);
+  $('modeSay').textContent=['Three sets of 75 questions, five rounds in each.','Pick up to three categories. You get 15 questions you haven\'t had yet, in a random order.','Everyone picks two categories on their phone and the most popular get played. No question comes up twice.'][m];
+  $('sets').hidden=$('rounds').hidden=m!==0;$('cats').hidden=m!==1;$('make').hidden=m===0;
+  if(m===0)$('rounds').innerHTML=[...[0,1,2,3,4].map(i=>S.set*5+i),OWN].map(r=>{const l=ready(r),n=l.length,u=l.filter(id=>S.used.includes(id)).length;return`<button data-r="${r}" style="background:${cat(r===OWN?OWNC:r%5*2+1).g};${box}"><span>${r===OWN?'Your round':'Round '+(r%5+1)}<br><small>${r===OWN?'Your own questions':title(l)}</small></span><small>${!n?'Add some':u===n?'Played':u?'Part played':n+(n===1?' question':' questions')}</small></button>`}).join('');
+  if(m===1){S.pick=S.pick.filter(c=>choices().includes(c));$('cats').innerHTML=[...CAT.keys(),...(mineQ.length?[OWNC]:[])].map(c=>{const n=left(c).length,ok=choices().includes(c);return`<button data-c="${c}" ${ok?'':'disabled'} aria-pressed="${S.pick.includes(c)}" style="background:${cat(c).g}"><span>${cat(c).n}</span><small>${ok?n+' left':'All used'}</small></button>`}).join('')}
+  $('make').textContent=m===2?'Open the vote':S.pick.length?'Make the round':'Pick a category';$('make').disabled=m===1&&!S.pick.length||m===2&&!choices().length;
+  const all=CAT.reduce((a,c)=>a+c.q.length,0),u=S.used.filter(id=>cid(id)!==OWNC).length;$('usedSay').textContent=u?`${u} of ${all} questions used so far.`:'';$('back').hidden=!S.used.length;
   $('speed').innerHTML=SECS.map((s,i)=>`<button data-s="${i}" aria-pressed="${i===S.sp}">${s} seconds</button>`).join('');
   $('players').innerHTML=S.names.map((p,i)=>`<div class="pl"><b>${esc(p.n)}</b><input id="sc${i}" data-i="${i}" inputmode="numeric" maxlength="5" value="${p.s||''}" placeholder="0" aria-label="Total for ${esc(p.n)}"><button data-x="${i}" aria-label="Remove ${esc(p.n)}">×</button></div>`).join('');
   $('noPl').hidden=S.names.length>0;drawBars();drawStats();
   $('pace').innerHTML=['When I tap Next','By itself'].map((t,i)=>`<button data-v="${i}" aria-pressed="${i===S.auto}">${t}</button>`).join('');
   $('kind').innerHTML=['Just for me','For everyone'].map((t,i)=>`<button data-v="${i}" aria-pressed="${notes()===!i}">${t}</button>`).join('');
   $('kindSay').textContent=notes()?'Shows you the answers, who picked what and things to say. Keep it to yourself.':'Hides the answers until time is up, so it can go on the TV.';$('net').textContent=online()?'Live scores are on.':'Connecting live scores…'}
-function drawBars(){const l=[...S.names].sort((a,b)=>b.s-a.s),m=Math.max(1,...l.map(p=>p.s));$('bars').innerHTML=l.some(p=>p.s)?l.map(p=>`<div class="bar"><span>${esc(p.n)}</span><span><i style="width:${p.s/m*100}%">${fmt(p.s)}</i></span></div>`).join(''):'';$('crown').hidden=!l.some(p=>p.s);$('wipe').hidden=!l.length&&!S.played.length}
+function drawBars(){const l=[...S.names].sort((a,b)=>b.s-a.s),m=Math.max(1,...l.map(p=>p.s));$('bars').innerHTML=l.some(p=>p.s)?l.map(p=>`<div class="bar"><span>${esc(p.n)}</span><span><i style="width:${p.s/m*100}%">${fmt(p.s)}</i></span></div>`).join(''):'';$('crown').hidden=!l.some(p=>p.s);$('wipe').hidden=!l.length&&!S.hist.length}
 function drawJoin(){$('me').value=S.me;$('code').value='';$('err').hidden=true;const t=total();$('soFar').hidden=$('zero').hidden=!Object.keys(S.rounds).length;$('soFar').innerHTML=`Your total so far: <b>${fmt(t)}</b>`;$('zero').textContent='Start again from zero';$('wait').hidden=!(S.link&&linked())}
 
-function begin(d,host,hold){if(!host){S.link=d.code;S.x=0}L={...d,host,plan:plan(d.r,d.sp),hold:hold||{w:0,d:0,n:0,o:1},t0:Date.now()};S.b=L.start;L.gates=L.plan.filter(s=>s.k==='a'||s.k==='b');S.hold=L.hold;if(host)L.first=snap();S.code=d.code;S.host=host;cur=null;for(const id of['home','host','join','own'])$(id).hidden=true;$('live').hidden=false;$('live').className=host?(notes()?'notes':''):'phone';$('next').hidden=true;S.view='live';$('stop').textContent=host?'Stop round':'Leave round';$('snd').hidden=!host;$('full').hidden=!host||notes();save();scrollTo(0,0);try{navigator.wakeLock?.request('screen').catch(()=>{})}catch(e){}subs();beat();tick()}
+function begin(d,host,hold,x={}){if(!host){S.link=d.code;S.x=0}L={...d,host,list:[],vt:x.vt||null,hold:hold||{w:0,d:0,n:0,o:1},t0:Date.now()};S.b=L.start;S.vt=L.vt;setList(x.l?.length?x.l:ready(d.r));S.hold=L.hold;if(L.vt&&S.vo.c!==d.code)S.vo={c:d.code,v:[]};if(host)L.first=snap();S.code=d.code;S.host=host;cur=null;for(const id of['home','host','join','own'])$(id).hidden=true;$('live').hidden=false;$('live').className=host?(notes()?'notes':''):'phone';$('next').hidden=true;S.view='live';$('stop').textContent=host?'Stop round':'Leave round';$('snd').hidden=!host;$('full').hidden=!host||notes();save();scrollTo(0,0);try{navigator.wakeLock?.request('screen').catch(()=>{})}catch(e){}subs();beat();tick()}
 
-function tick(){if(!L)return;if(!L.host&&L.hold.o&&heard<L.t0&&Date.now()-L.t0>9000)L.hold.o=0;const t=T(),bar=$('time').firstElementChild;
-  const s=t<0?null:L.plan.find(x=>t>=x.from&&t<x.to),key=L.hold.o?'wait':t<0?'lobby':s?s.k+s.from:'end';
+function tick(){if(!L)return;if(!L.host&&L.hold.o&&!L.vt&&L.list.length&&heard<L.t0&&Date.now()-L.t0>9000)L.hold.o=0;const t=T(),bar=$('time').firstElementChild;
+  const s=t<0?null:L.plan.find(x=>t>=x.from&&t<x.to),key=L.hold.o?(L.vt&&!L.host?'vote':'wait'):t<0?'lobby':s?s.k+s.from:'end';
   if(key!==cur){cur=key;draw(key,s)}
   if(key==='lobby'){const n=Math.ceil(-t);if($('cd'))$('cd').textContent=n;if(n<=3&&n!==lastTick){lastTick=n;beep(520)}}
   if(s?.k==='r'&&$('cd'))$('cd').textContent=Math.ceil(s.to-t);
   if(s?.k==='q'){const left=s.to-t,n=Math.ceil(left);bar.style.width=left/(s.to-s.from)*100+'%';$('time').className=n<=5?'low':'';$('right').textContent=n+(n===1?' second':' seconds');if(n<=5&&n!==lastTick){lastTick=n;beep(700,.07)}}
 }
 function answers(s,shown){const m=L.host?null:mine()[s.i]?.[0];return`<div class="ans">${s.q[1].map((a,j)=>`<button data-j="${j}" ${L.host||shown?'tabindex="-1"':''} class="${shown?(j===s.q[2]?'yes':'no'):m===j?'pick':''}"><u>${'ABCD'[j]}</u><span>${esc(a)}</span></button>`).join('')}</div>`}
-function draw(key,s){const st=$('stage');$('cnt').textContent='';setTimeout(()=>{S.host?refresh():place()});lastTick=0;$('time').hidden=s?.k!=='q';$('right').textContent='';$('where').textContent='Round '+(L.r+1);
-  if(!L.host&&key!=='lobby'&&key!=='wait'){tally();say()}
-  if(s)ground(GROUND[DATA[s.c][0]]);
-  if(key==='wait'){ground();st.innerHTML=L.host?`<div class="mid"><p>Open the quiz link, tap <b>Play on this phone</b> and type</p><div class="big pin">${L.code.slice(0,3)} ${L.code.slice(3)}</div><p>Round ${L.r+1}: ${catNames(L.r)}</p><p style="margin-top:14px"><b id="who"></b></p></div><div class="chips" id="chips"></div>`
-    :`<div class="mid"><h2>You're in${S.me?', '+esc(S.me):''}!</h2><p style="margin-top:14px">Round ${L.r+1}: ${catNames(L.r)}</p><p>Waiting for the quizmaster to start.</p></div>`;return}
-  if(key==='lobby'&&L.start+L.hold.d*1000-now()<4000){ground();st.innerHTML='<div class="mid"><h2>Get ready</h2><div class="big num" id="cd"></div></div>';return}
-  if(key==='lobby'){ground();const names=catNames(L.r);
+function draw(key,s){const st=$('stage');$('cnt').textContent='';setTimeout(()=>{S.host?refresh():place()});lastTick=0;$('time').hidden=s?.k!=='q';$('right').textContent='';$('where').textContent='';
+  if(!L.host&&key!=='lobby'&&key!=='wait'&&key!=='vote'){tally();say()}
+  if(s)ground(cat(s.c).g);if(L.host&&s?.k==='a'&&!S.used.includes(s.id)){S.used.push(s.id);save()}
+  if(key==='vote'){ground();st.innerHTML=`<div class="mid"><h2>Vote for the round</h2><p style="margin-top:8px">Pick two. The most popular get played.</p></div><div class="votes">${L.vt.map(c=>`<button data-c="${c}" aria-pressed="${S.vo.v.includes(c)}" style="background:${cat(c).g}">${esc(cat(c).n||'The quizmaster\'s own questions')}</button>`).join('')}</div><p class="say" id="say"></p>`;return voteSay()}
+  if(key==='wait'){ground();st.innerHTML=L.host?`<div class="mid"><p>Open the quiz link, tap <b>Play on this phone</b> and type</p><div class="big pin">${L.code.slice(0,3)} ${L.code.slice(3)}</div><p>${L.vt?'Everyone votes on their phone':title(L.list)}</p><p style="margin-top:14px"><b id="who"></b></p></div>${L.vt?'<div id="votes"></div>':''}<div class="chips" id="chips"></div>`
+    :`<div class="mid"><h2>You're in${S.me?', '+esc(S.me):''}!</h2><p style="margin-top:14px">${title(L.list)}</p><p>Waiting for the quizmaster to start.</p></div>`;return}
+  if(key==='lobby'&&L.start+L.hold.d*1000-now()<6000){ground();st.innerHTML=`<div class="mid"><p>${L.won?'The winners are':'Get ready'}</p><h2>${title(L.list)}</h2><div class="big num" id="cd"></div></div>`;return}
+  if(key==='lobby'){ground();const names=title(L.list);
     st.innerHTML=L.host?`<div class="mid"><p>Open the quiz link, tap <b>Play on this phone</b> and type</p><div class="big pin">${L.code.slice(0,3)} ${L.code.slice(3)}</div><p>${names}</p><p>Starts in <b class="big" id="cd" style="font-size:2em"></b></p></div><div class="chips" id="chips"></div>`
      :`<div class="mid"><p>You're in${S.me?', '+esc(S.me):''}. ${names} starts in</p><div class="big num" id="cd"></div><div id="nudge" ${linked()?'hidden':''}><p>Does the big screen show a different number? Nudge yours.</p><div class="row" style="justify-content:center;margin-top:12px"><button data-n="-1">1 less</button><button data-n="1">1 more</button></div></div></div>`;return}
-  if(key==='end'){ground();if(L.host){if(!S.played.includes(L.r))S.played.push(L.r);save();beep(520);beep(660,.12,.13);beep(880,.4,.26);
-      st.innerHTML=`<div class="mid"><h2>Round ${L.r+1} done</h2></div><div class="lb" id="lb"></div>${notes()?talk():''}<div class="mid">${ranked().length?'':'<p style="margin-bottom:16px">Everyone reads out the total on their phone.</p>'}<button class="go" data-go="host" style="font-size:20px;min-height:60px">${ranked().length?'Next round':'Enter the scores'}</button></div>`}
-    else st.innerHTML=`<div class="mid"><p>${S.me?esc(S.me)+', your':'Your'} total is</p><div class="big num">${fmt(total())}</div><p class="big" id="place" style="font-size:34px;margin:6px 0 10px"></p><p>${fmt(S.rounds[L.r])} from this round. ${linked()?'Stay on this page to go straight into the next round.':'Read your total out to the quizmaster.'}</p><button class="soft" data-go="join" style="margin-top:22px">Enter a code</button></div>`;return}
-  if(s.k==='cat'){st.innerHTML=`<div class="mid"><p>Next up</p><h2 style="font-size:clamp(48px,11vw,130px)">${DATA[s.c][0]}</h2></div>`;beep(440);beep(660,.2,.14);return}
+  if(key==='end'){ground();if(L.host){if(!S.hist.some(e=>e.c===L.code))S.hist.push({c:L.code,l:L.list});save();beep(520);beep(660,.12,.13);beep(880,.4,.26);
+      st.innerHTML=`<div class="mid"><h2>End of the round</h2></div><div class="lb" id="lb"></div>${notes()?talk():''}<div class="mid">${ranked().length?'':'<p style="margin-bottom:16px">Everyone reads out the total on their phone.</p>'}<button class="go" data-go="host" style="font-size:20px;min-height:60px">${ranked().length?'Next round':'Enter the scores'}</button></div>`}
+    else st.innerHTML=`<div class="mid"><p>${S.me?esc(S.me)+', your':'Your'} total is</p><div class="big num">${fmt(total())}</div><p class="big" id="place" style="font-size:34px;margin:6px 0 10px"></p><p>${fmt(S.rounds[L.code]||0)} from this round. ${linked()?'Stay on this page to go straight into the next round.':'Read your total out to the quizmaster.'}</p><button class="soft" data-go="join" style="margin-top:22px">Enter a code</button></div>`;return}
+  if(s.k==='cat'){st.innerHTML=`<div class="mid"><p>Next up</p><h2 style="font-size:clamp(48px,11vw,130px)">${cat(s.c).n}</h2></div>`;beep(440);beep(660,.2,.14);return}
   if(s.k==='b'){beep(520);beep(660,.12,.13);beep(880,.3,.26);st.innerHTML=L.host?`<div class="mid"><h2>After ${s.i} questions</h2></div><div class="lb" id="lb"></div>${notes()?talk():''}`:`<div class="mid"><p>After ${s.i} questions you have</p><div class="big num">${fmt(total())}</div><p class="big" id="place" style="font-size:44px;margin-top:8px"></p></div>`;return}
-  $('where').textContent=`${L.host&&!notes()?DATA[s.c][0]+', question':'Question'} ${s.i+1} of ${count(L.r)}`;
+  $('where').textContent=`${L.host&&!notes()?cat(s.c).n+', question':'Question'} ${s.i+1} of ${L.list.length}`;
   if(s.k==='r'){if(L.host){L.prev=snap();beep(440,.1)}
     st.innerHTML=!L.host?`<div class="mid"><h2 style="font-size:clamp(38px,9vw,72px)">Listen to the quizmaster</h2><div class="big num" id="cd" style="margin-top:14px"></div></div>`
       :notes()?`<p class="say">Read it out. Phones show it in <b id="cd"></b></p><h2>${esc(s.q[0])}</h2><ul class="nl" id="nl"></ul>`:`<h2>${esc(s.q[0])}</h2><p class="say">Answers in <b id="cd"></b></p>`;return}
@@ -443,7 +735,7 @@ function draw(key,s){const st=$('stage');$('cnt').textContent='';setTimeout(()=>
 let from='home',editing=-1;
 const mix=(right,wrong)=>{const o=[right,...wrong];if(o.every(x=>/^[\d,.]+$/.test(x)))o.sort((a,b)=>parseFloat(a.replace(/,/g,''))-parseFloat(b.replace(/,/g,'')));else for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return[o,o.indexOf(right)]};
 const make=(q,right,wrong,fact)=>{q=cut(q,140);right=cut(right,60);wrong=wrong.map(x=>cut(x,60)).filter(Boolean).slice(0,3);if(!q)return'Type the question first.';if(!right)return'Add the right answer.';if(!wrong.length)return'Add at least one wrong answer.';if(new Set([right,...wrong].map(x=>x.toLowerCase())).size<=wrong.length)return'Two of the answers are the same.';return[q,...mix(right,wrong),cut(fact,200)]};
-const keep=()=>{setOwn(S.own);S.played=S.played.filter(r=>r!==OWN);for(const p of S.names)if(p.h)delete p.h[OWN];save();drawOwn()};
+const keep=()=>{setOwn(S.own);S.used=S.used.filter(id=>cid(id)!==OWNC);S.hist=S.hist.filter(e=>!e.l.some(id=>cid(id)===OWNC));save();drawOwn()};
 const wrongs=q=>q[1].filter((_,j)=>j!==q[2]);
 function drawOwn(){const l=S.own;$('oCount').textContent=l.length?`${l.length} ${l.length===1?'question':'questions'} so far`:'No questions yet';$('oCopy').hidden=!l.length;
   $('oList').innerHTML=l.map((q,i)=>`<div class="oq"><b>${i+1}. ${esc(q[0])}</b><span class="right">${esc(q[1][q[2]])}</span> · ${wrongs(q).map(esc).join(' · ')}<div class="row"><button type="button" data-e="${i}">Edit</button><button type="button" data-d="${i}">Delete</button></div></div>`).join('')}
@@ -457,36 +749,44 @@ $('oCopy').onclick=async()=>{const t=S.own.map(q=>{const w=wrongs(q);return[q[0]
 $('oAdd').onclick=()=>{let ok=0,no=0;const have=new Set(S.own.map(q=>q[0].toLowerCase()));for(const line of $('oPaste').value.split(/\r?\n/)){if(!line.trim())continue;const p=line.split('|').map(x=>x.trim()),q=make(p[0],p[1]||'',p.slice(2,5),p.slice(5).join(' '));if(typeof q==='string'||S.own.length>=MAX||have.has(q[0].toLowerCase()))no++;else{S.own.push(q);have.add(q[0].toLowerCase());ok++}}
   if(ok){$('oPaste').value='';keep()}$('oMsg').textContent=ok||no?`Added ${ok}.`+(no?` Skipped ${no}: already there, not complete, or over the limit of ${MAX}.`:''):'Paste some questions in the box first.'};
 $('toPlay').onclick=()=>{S.host=false;setOwn(S.got);view('join')};$('toHost').onclick=()=>{S.host=true;setOwn(S.own);S.adj=0;S.link='';S.g=S.g||Math.random().toString(36).slice(2,8);view('host');subs()};$('hostBack').onclick=$('joinBack').onclick=()=>view('home');
-$('rounds').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(!count(+b.dataset.r)){from='host';return view('own')}try{ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume()}catch(x){}
-  const r=+b.dataset.r,live=online(),used=c=>S.codes.some(x=>x.c===c);let t=Math.ceil((now()/1000+(live?0:LEAD-5))/10)*10;while(used(encode(r,S.sp,t)))t+=10;const code=encode(r,S.sp,t);
-  S.codes=[...S.codes.filter(c=>Date.now()-c.at<5*HOUR&&c.c!==code).slice(-14),{c:code,at:Date.now()}];S.now=code;S.x=0;begin({r,sp:S.sp,start:t*1000,code},true,{w:S.auto?0:1,d:0,n:0,o:live?1:0})};
+$('rounds').onclick=e=>{const b=e.target.closest('button');if(!b)return;const r=+b.dataset.r,l=ready(r);if(!l.length){from='host';return view('own')}open(r,online()?jumble(l):l)};
+function open(r,l,vt){try{ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume()}catch(x){}
+  const live=online(),taken=c=>S.codes.some(x=>x.c===c);let t=Math.ceil((now()/1000+(live?0:LEAD-5))/10)*10;while(taken(encode(r,S.sp,t)))t+=10;const code=encode(r,S.sp,t);
+  S.codes=[...S.codes.filter(c=>Date.now()-c.at<5*HOUR&&c.c!==code).slice(-14),{c:code,at:Date.now()}];S.now=code;S.x=0;begin({r,sp:S.sp,start:t*1000,code},true,{w:S.auto?0:1,d:0,n:0,o:live?1:0},{l,vt})}
+$('mode').onclick=e=>{const b=e.target.closest('button');if(b){S.mode=+b.dataset.v;save();drawHost()}};
+$('sets').onclick=e=>{const b=e.target.closest('button');if(b){S.set=+b.dataset.v;save();drawHost()}};
+$('cats').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const c=+b.dataset.c;S.pick=S.pick.includes(c)?S.pick.filter(x=>x!==c):[...S.pick,c].slice(-3);save();drawHost()};
+$('make').onclick=()=>{if(!online()){$('modeSay').textContent='This needs live scores to be on. Check your internet, or use the ready-made rounds.';return}if(S.mode===2)return open(MIX,[],choices());const l=deal(S.pick);S.pick=[];open(MIX,l)};
+const voteSay=()=>{const n=S.vo.v.length;$('say').textContent=n===0?'Pick two':n===1?'Pick one more':'Votes in. You can still change them.'};
 $('speed').onclick=e=>{const b=e.target.closest('button');if(b){S.sp=+b.dataset.s;save();drawHost()}};
 $('pace').onclick=e=>{const b=e.target.closest('button');if(b){S.auto=+b.dataset.v;save();drawHost()}};
 $('kind').onclick=e=>{const b=e.target.closest('button');if(b){S.notes=b.dataset.v==='0'?1:0;save();drawHost()}};
 $('next').onclick=step;
 $('addForm').onsubmit=e=>{e.preventDefault();const n=$('newName').value.trim();if(n){S.names.push({n,s:0});$('newName').value='';save();drawHost();$('newName').focus()}};
-$('players').oninput=e=>{const i=e.target.dataset.i;if(i!=null){S.names[i].s=Math.min(99999,+e.target.value.replace(/\D/g,'')||0);save();drawBars()}};
+$('players').oninput=e=>{const i=e.target.dataset.i;if(i!=null){const p=S.names[i];p.s=Math.min(99999,+e.target.value.replace(/\D/g,'')||0);p.adj=p.s-sum(p.r||{});save();drawBars()}};
 $('players').onclick=e=>{const i=e.target.dataset.x;if(i!=null){S.names.splice(i,1);save();drawHost()}};
 const twice=(b,label,fn)=>{b.onclick=()=>{if(b.dataset.sure){delete b.dataset.sure;b.textContent=label;fn()}else{b.dataset.sure=1;b.textContent='Tap again to confirm';setTimeout(()=>{delete b.dataset.sure;b.textContent=label},3000)}}};
-twice($('wipe'),'Reset scores',()=>{S.names=S.names.filter(p=>!p.id||fresh(p));S.names.forEach(p=>{p.s=0;p.r={};p.h={};p.base={}});S.played=[];S.g=Math.random().toString(36).slice(2,8);save();beat();drawHost()});
+twice($('wipe'),'Reset scores',()=>{S.names=S.names.filter(p=>!p.id||fresh(p));S.names.forEach(p=>{p.s=p.adj=0;p.r={};p.h={};p.base={}});S.hist=[];S.g=Math.random().toString(36).slice(2,8);save();beat();drawHost()});
+twice($('back'),'Put them all back',()=>{S.used=[];save();drawHost()});
 twice($('zero'),'Start again from zero',()=>{S.rounds={};S.ans={};save();say();drawJoin()});
 $('crown').onclick=()=>{const m=Math.max(...S.names.map(p=>p.s)),w=S.names.filter(p=>p.s===m).map(p=>esc(p.n));for(const id of['home','host','join','own'])$(id).hidden=true;$('live').hidden=false;L=null;$('next').hidden=true;$('live').className='';$('time').hidden=true;$('where').textContent=$('right').textContent=$('cnt').textContent='';S.view='crown';$('stop').textContent='Back to scores';$('snd').hidden=true;$('full').hidden=false;
   $('stage').innerHTML=`<div class="mid"><h2 style="font-size:clamp(56px,14vw,170px)">${w.length>1?w.slice(0,-1).join(', ')+' and '+w.at(-1)+' tie!':w[0]+' wins!'}</h2><p style="margin-top:14px">${fmt(m)} points</p></div>`+Array.from({length:36},(_,i)=>`<span class="conf" style="left:${i*2.8}%;background:var(--${'abcd'[i%4]});animation-delay:-${(i*.73%3.4).toFixed(2)}s"></span>`).join('')};
 $('joinGo').onclick=()=>{S.me=$('me').value.trim();S.host=false;S.done='';const d=decode($('code').value.replace(/\D/g,'')),bad=m=>{$('err').textContent=m;$('err').hidden=false};if(!S.me)return bad('Add your name first, so your score shows on the big screen.');
-  if(!d)return bad('That code isn\'t right. Check the six numbers and try again.');const need=d.r===OWN&&S.gotFor!==d.code,t=(now()-d.start)/1000,end=need?0:plan(d.r,d.sp).at(-1).to;
+  if(!d)return bad('That code isn\'t right. Check the six numbers and try again.');const need=d.r>=OWN,t=(now()-d.start)/1000,end=need?0:lengthOf(ready(d.r),d.sp);
   if(need||t>end||t<-90){S.link=d.code;best=null;subs();bad('Connecting to the big screen…');setTimeout(()=>{if(L||S.view!=='join'||S.link!==d.code)return;const late=(now()-d.start)/1000-end;
-    bad(d.r===OWN&&S.gotFor!==d.code?'Couldn\'t get the questions from the quizmaster. Check you\'re both online and try again.':late>0&&late<1800?'That round has finished. Ask for the new code.':'This phone\'s clock doesn\'t match the big screen. Set both to automatic date and time, then try again.')},6000);return}
+    bad(need?'Couldn\'t reach the quizmaster for this round. Check the code and that you\'re both online, then try again.':late>0&&late<1800?'That round has finished. Ask for the new code.':'This phone\'s clock doesn\'t match the big screen. Set both to automatic date and time, then try again.')},6000);return}
   $('code').blur();best=null;begin(d,false)};
 $('code').onkeydown=e=>{if(e.key==='Enter')$('joinGo').click()};
-$('stop').onclick=()=>{if(L&&!L.host){if(cur!=='end')S.link='';return view('join')}if(L&&cur!=='end'){S.x=1;for(const p of S.names)if(p.r){delete p.r[L.r];if(p.base)delete p.base[L.r];if(p.h)delete p.h[L.r];p.s=sum(p.r)}beat()}$('next').hidden=true;view('host')};
+$('stop').onclick=()=>{if(L&&!L.host){if(cur!=='end')S.link='';return view('join')}if(L&&cur!=='end'){S.x=1;for(const p of S.names)if(p.r){delete p.r[L.code];if(p.base)delete p.base[L.code];if(p.h)delete p.h[L.code];p.s=Math.max(0,sum(p.r)+(p.adj||0))}beat()}$('next').hidden=true;view('host')};
 $('snd').onclick=()=>{mute=!mute;$('snd').textContent=mute?'Sound off':'Sound on';$('snd').setAttribute('aria-pressed',!mute)};
 $('full').onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();p?.catch?.(()=>{$('full').hidden=true})};
 $('stage').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.go)return view(b.dataset.go);if(b.dataset.n){S.adj-=+b.dataset.n;save();return tick()}
+  if(L&&L.vt&&b.dataset.c!=null){const c=+b.dataset.c,v=S.vo.v;S.vo.v=v.includes(c)?v.filter(x=>x!==c):[...v,c].slice(-2);save();say();for(const x of b.parentNode.children)x.setAttribute('aria-pressed',S.vo.v.includes(+x.dataset.c));return voteSay()}
   if(!L||L.host||b.dataset.j==null)return;const t=T(),s=L.plan.find(x=>t>=x.from&&t<x.to);if(s?.k!=='q'||cur!=='q'+s.from)return;
   mine()[s.i]=[+b.dataset.j,t-s.from];save();say();for(const x of b.parentNode.children)x.className=x===b?'pick':'';$('say').textContent='Locked in. You can still change it.'};
 
-const start=d=>{let o=d&&d.view?d:null;if(!o)try{o=JSON.parse(localStorage.getItem('family-quiz-1'))}catch(e){}if(o)S={...blank(),...o};S.own=tidy(S.own);S.got=tidy(S.got);setOwn(S.host?S.own:S.got);from=S.host?'host':'home';
-  const c=S.view==='live'&&S.code?decode(S.code):null;if(c&&S.b)c.start=S.b;if(c&&(now()-c.start)/1000<(S.hold.w||S.hold.o?21600:S.hold.d+plan(c.r,c.sp).at(-1).to+600))begin(c,S.host,S.hold);else view(['live','crown'].includes(S.view)?(S.host?'host':'join'):S.view);setInterval(tick,100);setInterval(()=>{beat();if(S.host)refresh();else if(S.view==='join')$('wait').hidden=!(S.link&&linked())},2000);const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/mqtt@5.10.4/dist/mqtt.min.js';sc.onload=net;document.head.append(sc)};
+const start=d=>{let o=d&&d.view?d:null;if(!o)try{o=JSON.parse(localStorage.getItem('family-quiz-1'))}catch(e){}if(o&&o.ver!==7){for(const k of['rounds','ans','played','code','now','link','hold','codes'])delete o[k];o.names=(o.names||[]).map(p=>({n:p.n,s:0}));if(['live','crown'].includes(o.view))o.view=o.host?'host':'join'}if(o)S={...blank(),...o,ver:7};S.own=tidy(S.own);S.got=tidy(S.got);setOwn(S.host?S.own:S.got);from=S.host?'host':'home';
+  const c=S.view==='live'&&S.code?decode(S.code):null;if(c&&S.b)c.start=S.b;if(c&&(now()-c.start)/1000<(S.hold.w||S.hold.o?21600:S.hold.d+lengthOf(S.l,c.sp)+600))begin(c,S.host,S.hold,{l:S.l,vt:S.vt});else view(['live','crown'].includes(S.view)?(S.host?'host':'join'):S.view);setInterval(tick,100);setInterval(()=>{beat();if(S.host)refresh();else if(S.view==='join')$('wait').hidden=!(S.link&&linked())},2000);const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/mqtt@5.10.4/dist/mqtt.min.js';sc.onload=net;document.head.append(sc)};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
 }
