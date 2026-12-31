@@ -36,7 +36,7 @@ input{border:2px solid var(--ink);border-radius:12px;background:#fff;min-height:
 <section id="home">
   <div>
     <h1>Family quiz night</h1>
-    <p>More than 400 questions. One screen runs the quiz and everyone answers on their own phone.</p>
+    <p>More than 500 questions. One screen runs the quiz and everyone answers on their own phone.</p>
     <div class="row"><button class="go" id="toPlay">Play on this phone</button><button id="toHost">Run the quiz here</button><button class="soft" id="toDrill">Quick practice</button><button class="soft" id="toOwn">Write your own questions</button></div>
   </div>
   <svg viewBox="-14 0 548 480" role="img" aria-label="A big red quiz buzzer with A, B, C and D paddles behind it">
@@ -82,7 +82,8 @@ input{border:2px solid var(--ink);border-radius:12px;background:#fff;min-height:
       <button class="go" id="make" hidden style="margin-top:12px;min-height:60px;font-size:20px;width:100%"></button>
       <div class="row" style="margin-top:10px"><span id="usedSay"></span><button class="soft" id="back" hidden>Put them all back</button></div>
       <button class="soft" id="edit" style="margin-top:10px">Add or edit your own questions</button>
-      <div class="row" style="margin-top:16px"><b>Time to answer</b><div class="seg" id="speed"></div></div>
+      <div class="row" style="margin-top:16px"><b>Easy ones mixed in</b><div class="seg" id="easy"></div></div>
+      <div class="row" style="margin-top:12px"><b>Time to answer</b><div class="seg" id="speed"></div></div>
       <div class="row" style="margin-top:12px"><b>Next question</b><div class="seg" id="pace"></div></div>
       <div class="row" style="margin-top:12px"><b>This screen is</b><div class="seg" id="kind"></div></div>
       <p id="kindSay" style="margin:8px 0 0"></p>
@@ -180,7 +181,7 @@ input{border:2px solid var(--ink);border-radius:12px;background:#fff;min-height:
 
 <script>
 {
-// [category, colour, [set 1, set 2, set 3]], each question [question, [answers], index of the right answer, something to say after]
+// [category, colour, [set 1, set 2, set 3], [easy ones]], each question [question, [answers], index of the right answer, something to say after]
 const BANK=[
 ["Animals","#ffb938",[
 [
@@ -213,6 +214,13 @@ const BANK=[
 ["What is the biggest animal that has ever lived?", ["Tyrannosaurus rex", "Woolly mammoth", "Megalodon", "Blue whale"], 3, "Its tongue can weigh as much as an elephant."],
 ["Where do wild lemurs come from?", ["Madagascar", "Indonesia", "Australia", "Brazil"], 0, "It's the only place in the world they come from naturally."]
 ]
+],[
+["What does a caterpillar turn into?", ["A butterfly", "A beetle", "A worm", "A spider"], 0, "Or a moth, if it's unlucky."],
+["Which animal has a trunk?", ["An elephant", "A giraffe", "A camel", "A hippo"], 0, "There are thousands of muscles in it."],
+["What do pandas eat?", ["Bananas", "Fish", "Bamboo", "Honey"], 2, "They can be at it for 14 hours a day."],
+["Which of these birds can't fly?", ["Pigeon", "Seagull", "Penguin", "Owl"], 2, "They make up for it in the water."],
+["What is a group of sheep called?", ["A swarm", "A school", "A pack", "A flock"], 3, ""],
+["What noise does a donkey make?", ["Baa", "Ribbit", "Moo", "Hee-haw"], 3, "Now do your best donkey."]
 ]],
 ["90s kids","#ff9ccb",[
 [
@@ -242,6 +250,13 @@ const BANK=[
 ["Which city was Will from in The Fresh Prince of Bel-Air?", ["Philadelphia", "Detroit", "New York", "Chicago"], 0, "Carlton's dance is still going strong too."],
 ["What was the first cloned sheep called?", ["Daisy", "Molly", "Dolly", "Polly"], 2, "She was named after Dolly Parton."]
 ]
+],[
+["What colour was Barney the dinosaur?", ["Orange", "Purple", "Yellow", "Blue"], 1, "He had a green belly too."],
+["What did you have to do to a video before you took it back?", ["Wash it", "Charge it", "Fold it", "Rewind it"], 3, "Be kind, rewind."],
+["Which boy wizard's first book came out in 1997?", ["Gandalf", "Harry Potter", "Ron Weasley", "Merlin"], 1, ""],
+["What is Homer Simpson's wife called?", ["Maggie", "Marge", "Patty", "Lisa"], 1, "Patty is one of her sisters."],
+["What did you put in a Walkman?", ["A sandwich", "A memory stick", "A cassette", "A record"], 2, "And a pencil to wind it back in."],
+["How many Spice Girls were there?", ["3", "4", "5", "6"], 2, "Bonus point for naming them all."]
 ]],
 ["Video games","#7fe0c4",[
 [
@@ -271,6 +286,13 @@ const BANK=[
 ["Which country did Space Invaders come from?", ["The USA", "Japan", "South Korea", "The UK"], 1, "It came out in 1978."],
 ["Who is the hero of the Halo games?", ["Master Chief", "Commander Shepard", "Solid Snake", "Marcus Fenix"], 0, "His real name is John."]
 ]
+],[
+["What colour is Sonic the Hedgehog?", ["Blue", "Yellow", "Red", "Green"], 0, "Knuckles is the red one."],
+["What is Mario's brother called?", ["Yoshi", "Wario", "Luigi", "Toad"], 2, ""],
+["What does Pac-Man eat?", ["Rockets", "Dots", "Cars", "Trees"], 1, "And the odd ghost."],
+["What is the world in Minecraft made of?", ["Blocks", "Triangles", "Jelly", "Bubbles"], 0, ""],
+["What does the PS in PS5 stand for?", ["PlayStation", "Pixel Screen", "Play Speed", "Power Station"], 0, ""],
+["Which company makes the Xbox?", ["Sony", "Apple", "Microsoft", "Nintendo"], 2, ""]
 ]],
 ["Fantasy films","#cdb4ff",[
 [
@@ -303,6 +325,13 @@ const BANK=[
 ["Who played Maleficent in the 2014 film?", ["Charlize Theron", "Angelina Jolie", "Helena Bonham Carter", "Julia Roberts"], 1, "Her own daughter played Aurora as a little girl."],
 ["What is the magic board game in the 1995 Robin Williams film?", ["Labyrinth", "Ouija", "Zathura", "Jumanji"], 3, "The same actor played the dad and the hunter."]
 ]
+],[
+["What has Harry Potter got on his forehead?", ["A tattoo", "A scar", "A mole", "A plaster"], 1, "It's shaped like a bolt of lightning."],
+["What does Cinderella leave behind at the ball?", ["A glass slipper", "Her phone", "A necklace", "Her crown"], 0, ""],
+["What colour is Shrek?", ["Orange", "Purple", "Blue", "Green"], 3, ""],
+["What does Peter Pan never do?", ["Fight", "Fly", "Smile", "Grow up"], 3, "We all know someone like that."],
+["What do you rub to get a genie?", ["A teapot", "A lamp", "A carpet", "A mirror"], 1, "And then you get three wishes."],
+["What kind of animal is Aslan in Narnia?", ["A tiger", "A wolf", "A bear", "A lion"], 3, ""]
 ]],
 ["TV soaps","#ffd24a",[
 [
@@ -335,6 +364,13 @@ const BANK=[
 ["Which city is Hollyoaks set in?", ["Leeds", "Liverpool", "Chester", "Manchester"], 2, "It started in 1995."],
 ["Which family had the farm when Emmerdale began?", ["The Sugdens", "The Windsors", "The Dingles", "The Tates"], 0, "The Dingles didn't turn up until 1994."]
 ]
+],[
+["Which city is EastEnders set in?", ["Liverpool", "London", "Bristol", "Birmingham"], 1, "The clue's in the name."],
+["What do you hear at the end of every EastEnders?", ["A siren", "A church bell", "Bagpipes", "Drums"], 3, "Everyone calls them the doof doofs."],
+["Which county is Emmerdale set in?", ["Cornwall", "Kent", "Yorkshire", "Essex"], 2, ""],
+["Which country are Neighbours and Home and Away from?", ["Australia", "New Zealand", "America", "South Africa"], 0, ""],
+["What kind of place is the Woolpack in Emmerdale?", ["A pub", "A farm", "A school", "A hospital"], 0, ""],
+["Where do most rows in soaps happen?", ["In the pub", "On a boat", "At the dentist", "In the library"], 0, "Or at a wedding."]
 ]],
 ["Yorkshire","#a5d8ff",[
 [
@@ -364,6 +400,13 @@ const BANK=[
 ["What was vet James Herriot's real name?", ["Peter Wright", "Alf Wight", "Donald Sinclair", "Siegfried Farnon"], 1, "His practice was in Thirsk."],
 ["Which sculptor from Wakefield has a gallery there named after her?", ["Barbara Hepworth", "Tracey Emin", "Elisabeth Frink", "Maggi Hambling"], 0, "Henry Moore came from just down the road in Castleford."]
 ]
+],[
+["Which county does Yorkshire Tea come from?", ["Kent", "Yorkshire", "Essex", "Lancashire"], 1, "It's blended in Harrogate, but the leaves are grown in places like Kenya and India."],
+["What does 'nowt' mean?", ["Everything", "Night", "Nothing", "Now"], 2, "And owt means anything."],
+["What does 'ey up' mean?", ["Hello", "Goodbye", "Good night", "Thank you"], 0, ""],
+["Which Yorkshire city has the Minster and the Shambles?", ["Bradford", "York", "Leeds", "Hull"], 1, ""],
+["What does 'summat' mean?", ["Summer", "Something", "Someone", "A hill"], 1, ""],
+["How do you feel if you're 'nithered'?", ["Hungry", "Lost", "Happy", "Cold"], 3, "It comes in handy most of the year."]
 ]],
 ["Plants and planets","#b9e57a",[
 [
@@ -396,6 +439,13 @@ const BANK=[
 ["Which flower once sold for the price of a house in Holland?", ["Orchid", "Tulip", "Lily", "Rose"], 1, "It was in the 1630s, and it's known as tulip mania."],
 ["Which plant is tequila made from?", ["Agave", "Aloe vera", "Sugar cane", "Prickly pear"], 0, "It looks like a cactus, but it's a relative of asparagus."]
 ]
+],[
+["What is the closest star to Earth?", ["The Sun", "Mars", "The North Star", "The Moon"], 0, ""],
+["What goes round the Earth about once a month?", ["Mars", "The Moon", "The Sun", "Saturn"], 1, "That's where the word month comes from."],
+["Which planet is famous for its big rings?", ["Venus", "Saturn", "Mars", "Earth"], 1, "They're mostly made of ice."],
+["What does an acorn grow into?", ["An oak tree", "A squirrel", "An apple tree", "A sunflower"], 0, ""],
+["What colour are most daffodils?", ["Black", "Blue", "Yellow", "Purple"], 2, ""],
+["What do bees collect from flowers?", ["Leaves", "Nectar", "Thorns", "Petals"], 1, ""]
 ]],
 ["Human anatomy","#ffa493",[
 [
@@ -425,6 +475,13 @@ const BANK=[
 ["What is the white half-moon on your fingernail called?", ["Areola", "Cuticle", "Fovea", "Lunula"], 3, "It's Latin for little moon."],
 ["What is the proper medical name for your bum crack?", ["Lumbar trench", "Gluteal canyon", "Sacral valley", "Intergluteal cleft"], 3, "Doctors also call it the natal cleft."]
 ]
+],[
+["How many toes do most people have?", ["8", "10", "12", "20"], 1, "Feel free to check."],
+["What do you smell with?", ["Your ear", "Your knee", "Your nose", "Your elbow"], 2, ""],
+["What pumps blood round your body?", ["Your heart", "Your brain", "Your lungs", "Your liver"], 0, "It beats about 100,000 times a day."],
+["Where would you find an Adam's apple?", ["In your tummy", "In your knee", "In your throat", "In your foot"], 2, ""],
+["What are your molars?", ["Toes", "Freckles", "Muscles", "Teeth"], 3, "They're the big ones at the back."],
+["What joins your foot to your leg?", ["Your wrist", "Your ankle", "Your hip", "Your elbow"], 1, ""]
 ]],
 ["General knowledge","#ffc72c",[
 [
@@ -457,6 +514,13 @@ const BANK=[
 ["Which queen was known as the Virgin Queen?", ["Anne", "Victoria", "Mary I", "Elizabeth I"], 3, "The state of Virginia is named after her."],
 ["Who was king when the First World War began?", ["George VI", "George V", "Edward VII", "Edward VIII"], 1, "The German Kaiser was his cousin."]
 ]
+],[
+["How many months have 28 days in them?", ["1", "2", "4", "12"], 3, "They've all got at least 28!"],
+["What is the opposite of north?", ["Up", "South", "West", "East"], 1, ""],
+["How many wheels does a tricycle have?", ["1", "2", "3", "4"], 2, ""],
+["What do you get when water freezes?", ["Steam", "Milk", "Jelly", "Ice"], 3, ""],
+["What colour is a London bus?", ["Red", "Blue", "Green", "Yellow"], 0, ""],
+["How many pence are in a pound?", ["10", "50", "100", "1000"], 2, ""]
 ]],
 ["Anything goes","#8fe3ec",[
 [
@@ -486,6 +550,13 @@ const BANK=[
 ["Which of these keeps for years and years without going off?", ["Honey", "Peanut butter", "Mayonnaise", "Butter"], 0, "Pots of it have turned up in ancient Egyptian tombs."],
 ["How many miles is a marathon?", ["24.2", "25.2", "26.2", "28.2"], 2, "It was stretched for the 1908 London Olympics so it ended by the royal box."]
 ]
+],[
+["Which is heavier, a ton of feathers or a ton of bricks?", ["The feathers", "They're the same", "The bricks", "Depends on the bird"], 1, "A ton's a ton."],
+["What does a red traffic light mean?", ["Go", "Speed up", "Stop", "Turn left"], 2, ""],
+["Which of these do you wear on your feet?", ["Slippers", "Earmuffs", "Mittens", "A scarf"], 0, ""],
+["What do you blow out on a birthday cake?", ["Candles", "Raisins", "Sparklers", "Balloons"], 0, ""],
+["How many sides does a square have?", ["3", "4", "5", "6"], 1, ""],
+["Who would you call to fix a leaky tap?", ["A plumber", "A vet", "A baker", "A dentist"], 0, "Good luck getting one at New Year."]
 ]],
 ["Music","#f7a8f0",[
 [
@@ -516,6 +587,13 @@ const BANK=[
 ["Who sang the theme to Goldfinger?", ["Shirley Bassey", "Nancy Sinatra", "Carly Simon", "Tina Turner"], 0, "She's done three Bond themes, more than anyone else."],
 ["What was Take That's comeback number one in 2006?", ["Rule the World", "Greatest Day", "Shine", "Patience"], 3, "Robbie came back to the band in 2010."]
 ]
+],[
+["How many Beatles were there?", ["3", "4", "5", "6"], 1, "John, Paul, George and Ringo."],
+["Which of these do you hit with sticks?", ["A violin", "A trumpet", "A drum", "A flute"], 2, ""],
+["Who sang Dancing Queen?", ["ABBA", "Take That", "Queen", "The Beatles"], 0, ""],
+["Who was the lead singer of Queen?", ["Elton John", "Freddie Mercury", "Mick Jagger", "David Bowie"], 1, ""],
+["Which of these do you blow into?", ["A guitar", "A trumpet", "A harp", "A drum"], 1, ""],
+["What surname do pop sisters Kylie and Dannii share?", ["Appleton", "Nolan", "Minogue", "Spears"], 2, ""]
 ]],
 ["Food and drink","#ffb27a",[
 [
@@ -546,6 +624,13 @@ const BANK=[
 ["Which spirit is in a Bloody Mary?", ["Gin", "Vodka", "Whisky", "Rum"], 1, "Leave it out and it's a Virgin Mary."],
 ["Which sweet went up Everest with Hillary and Tenzing?", ["Barley sugar", "Clotted cream fudge", "Pontefract cakes", "Kendal Mint Cake"], 3, "It comes from the Lake District."]
 ]
+],[
+["What are chips made from?", ["Carrots", "Potatoes", "Apples", "Onions"], 1, ""],
+["What is toast before you toast it?", ["Cheese", "Bread", "Rice", "Cake"], 1, ""],
+["What is most cheese made from?", ["Eggs", "Milk", "Beans", "Flour"], 1, ""],
+["Which of these is a yellow fruit that you peel?", ["A plum", "A strawberry", "A cherry", "A banana"], 3, ""],
+["What do people eat on Shrove Tuesday?", ["Turkey", "Easter eggs", "Pancakes", "Hot cross buns"], 2, ""],
+["Which drink is made from grapes?", ["Wine", "Cider", "Beer", "Milk"], 0, "Cheers!"]
 ]],
 ["Sport","#9fe08a",[
 [
@@ -576,6 +661,13 @@ const BANK=[
 ["Which Formula One team is famous for its red cars?", ["Williams", "Mercedes", "Ferrari", "McLaren"], 2, "The horse on the badge is rearing up on its back legs."],
 ["Which darts player won 16 world titles?", ["Phil Taylor", "Jocky Wilson", "Raymond van Barneveld", "Eric Bristow"], 0, "His nickname is The Power."]
 ]
+],[
+["How many players from one football team start a match?", ["9", "10", "11", "15"], 2, ""],
+["What colour card gets a footballer sent off?", ["Blue", "Green", "Pink", "Red"], 3, ""],
+["Which sport uses a shuttlecock?", ["Badminton", "Snooker", "Cricket", "Tennis"], 0, "No sniggering."],
+["What do you hit the ball with in snooker?", ["A racket", "A bat", "A cue", "A club"], 2, ""],
+["What colour medal do you get for coming first?", ["Bronze", "Gold", "Silver", "Pink"], 1, ""],
+["Which city are United and City both from?", ["Leeds", "Manchester", "London", "Liverpool"], 1, ""]
 ]],
 ["Christmas and New Year","#ff9a9a",[
 [
@@ -606,6 +698,13 @@ const BANK=[
 ["How many reindeer pull the sleigh, counting Rudolph?", ["7", "8", "9", "12"], 2, "Rudolph was made up in 1939 for a free book from an American shop."],
 ["Which monarch gave the first royal Christmas broadcast?", ["Elizabeth II", "George V", "George VI", "Edward VIII"], 1, "It was on the radio in 1932."]
 ]
+],[
+["What does Father Christmas say?", ["He he he", "Ha ha ha", "Oi oi oi", "Ho ho ho"], 3, ""],
+["What colour is Rudolph's nose?", ["Blue", "Green", "Gold", "Red"], 3, ""],
+["What date is Christmas Day?", ["25 December", "24 December", "31 December", "26 December"], 0, ""],
+["What do children leave out for the reindeer?", ["A pint", "A carrot", "A burger", "A sausage roll"], 1, "The mince pie's for him, not them."],
+["What time does the new year start?", ["Teatime", "Noon", "Midnight", "Six o'clock"], 2, ""],
+["Which of these goes on top of a Christmas tree?", ["A star", "A boot", "A turkey", "A pudding"], 0, ""]
 ]],
 ["EastEnders","#9db7ff",[
 [
@@ -626,6 +725,13 @@ const BANK=[
 ["Which pop star played Steve Owen?", ["Simon Le Bon", "Gary Kemp", "Tony Hadley", "Martin Kemp"], 3, "He was in Spandau Ballet with his brother Gary."],
 ["What is Phil Mitchell's garage called?", ["The Yard", "The Arches", "The Pit Stop", "Mitchell Motors"], 1, "He turned up in the Square in 1990."]
 ]
+],[
+["Which part of London is EastEnders set in?", ["Chelsea", "Wimbledon", "The West End", "The East End"], 3, "If anyone got that wrong, they owe you a drink."],
+["What is Phil Mitchell's brother called?", ["Grant", "Ricky", "Ian", "Alfie"], 0, ""],
+["Which family is Stacey from?", ["The Slaters", "The Beales", "The Mitchells", "The Fowlers"], 0, ""],
+["What was Dot's surname when she first came in?", ["Slater", "Moon", "Mitchell", "Cotton"], 3, "She was Nasty Nick's mum."],
+["Which channel is EastEnders on?", ["Channel 5", "ITV1", "Channel 4", "BBC One"], 3, ""],
+["What does Phil Mitchell mend?", ["Cars", "Teeth", "Watches", "Shoes"], 0, ""]
 ]],
 ["Films","#e8c1ff",[
 [
@@ -646,6 +752,13 @@ const BANK=[
 ["Which pill does Neo take in The Matrix?", ["The red one", "The blue one", "The white one", "The green one"], 0, "The blue one would have let him forget all about it."],
 ["Who sang I Will Always Love You in The Bodyguard?", ["Celine Dion", "Mariah Carey", "Whitney Houston", "Tina Turner"], 2, "Dolly Parton wrote it."]
 ]
+],[
+["What kind of animal is Bambi?", ["A deer", "A rabbit", "A skunk", "A fox"], 0, "The rabbit is Thumper."],
+["Which ship hits an iceberg in the 1997 film?", ["Titanic", "The Bismarck", "The Mary Rose", "The Black Pearl"], 0, ""],
+["What kind of animal is Jaws?", ["A crocodile", "A shark", "A whale", "A dog"], 1, ""],
+["Which number is James Bond?", ["001", "005", "007", "009"], 2, ""],
+["What is the snowman called in Frozen?", ["Olaf", "Kristoff", "Sven", "Hans"], 0, "He likes warm hugs."],
+["What kind of animal is Paddington?", ["A bear", "A dog", "A rabbit", "A mouse"], 0, "He loves marmalade sandwiches."]
 ]],
 ["British telly","#ffd08a",[
 [
@@ -666,6 +779,13 @@ const BANK=[
 ["Which show had Gene Hunt driving an Audi Quattro?", ["The Sweeney", "Heartbeat", "Ashes to Ashes", "Life on Mars"], 2, "In Life on Mars it was a Ford Cortina."],
 ["What is the Vicar of Dibley's first name?", ["Geraldine", "Alice", "Dawn", "Letitia"], 0, "Dawn French played her."]
 ]
+],[
+["How many seconds do you get on Countdown?", ["10", "20", "30", "60"], 2, ""],
+["Who is always on telly with Ant?", ["Phil", "Stephen", "Holly", "Dec"], 3, ""],
+["What kind of animal is Peppa?", ["A duck", "A cow", "A pig", "A sheep"], 2, ""],
+["Who says 'You're fired' on The Apprentice?", ["Lord Sugar", "Simon Cowell", "Gordon Ramsay", "The King"], 0, ""],
+["What is Doctor Who's police box called?", ["The TARDIS", "The Dalek", "The Batmobile", "The Enterprise"], 0, ""],
+["What is Wallace's dog called?", ["Scooby", "Shaun", "Gromit", "Snoopy"], 2, "Shaun is the sheep."]
 ]],
 ["Around the world","#8fe0b0",[
 [
@@ -686,6 +806,13 @@ const BANK=[
 ["What is the tallest building in the world?", ["The Shard", "Empire State Building", "Shanghai Tower", "Burj Khalifa"], 3, "It's in Dubai, and it's 828 metres tall."],
 ["Which country has the most people?", ["China", "Indonesia", "India", "The USA"], 2, "It overtook China in 2023."]
 ]
+],[
+["Which country is the Eiffel Tower in?", ["Italy", "Spain", "Germany", "France"], 3, ""],
+["What is the capital of England?", ["York", "Manchester", "Bristol", "London"], 3, "Yorkshire folk may disagree."],
+["Which country do kangaroos come from?", ["Australia", "Canada", "India", "Brazil"], 0, ""],
+["Which country are the pyramids of Giza in?", ["Greece", "Mexico", "Egypt", "Spain"], 2, ""],
+["What is the capital of Scotland?", ["Dundee", "Glasgow", "Aberdeen", "Edinburgh"], 3, ""],
+["Where does the sun come up?", ["In the north", "In the west", "In the east", "In the south"], 2, ""]
 ]],
 ["History","#e2cba0",[
 [
@@ -706,26 +833,35 @@ const BANK=[
 ["Which food was last to come off the ration in 1954?", ["Tea", "Meat", "Sugar", "Sweets"], 1, "Sweets came off the year before."],
 ["What does the D in D-Day stand for?", ["Defence", "Day", "Deliverance", "Dunkirk"], 1, "It's just the Army's way of naming the day something starts."]
 ]
+],[
+["What did the Vikings travel in?", ["Trains", "Hot air balloons", "Longships", "Submarines"], 2, ""],
+["What did knights wear into battle?", ["Tracksuits", "Wellies", "Armour", "Pyjamas"], 2, ""],
+["What was Henry VIII's job?", ["Pirate", "Plumber", "King", "Pope"], 2, ""],
+["What did Guy Fawkes try to blow up?", ["Buckingham Palace", "Parliament", "Windsor Castle", "The Tower of London"], 1, ""],
+["Which war lasted from 1939 to 1945?", ["The Cold War", "The Boer War", "First World War", "Second World War"], 3, ""],
+["What were the pyramids built as?", ["Prisons", "Shops", "Schools", "Tombs"], 3, ""]
 ]]
 ];
-const CAT=BANK.map(([n,g,sets])=>({n,g,q:sets.flat(),sets}));let mineQ=[];
-/* A question's number is its category times 100 plus its place in the category. Your own questions are category 99. */
+const CAT=BANK.map(([n,g,sets,e])=>({n,g,q:sets.flat(),sets,e}));let mineQ=[];
+/* A question's number is its category times 100 plus its place in the category. Easy ones start at 50. Your own questions are category 99. */
 const MIX=16,OWN=15,MAX=30,OWNC=99,setOwn=l=>{mineQ=Array.isArray(l)?l:[]};
 const DRILL=[["What is 7 times 8?",["48","54","56","63"],2],["How many days are in a leap year?",["364","365","366","367"],2],["Who lives at 10 Downing Street?",["The King","The Prime Minister","The Mayor of London","Father Christmas"],1],["Which pudding goes with a roast dinner?",["Sticky toffee","Bread and butter","Christmas","Yorkshire"],3],["How many legs does a spider have?",["6","8","10","12"],1],["Which month comes after August?",["September","July","October","November"],0],["What is the capital of France?",["Lyon","Nice","Rome","Paris"],3],["How many minutes are in two hours?",["90","100","120","140"],2],["How many sides does a hexagon have?",["5","6","7","8"],1],["What is a baby sheep called?",["Kid","Lamb","Calf","Foal"],1],["Which country is Edinburgh in?",["Wales","England","Scotland","Ireland"],2],["What colour do blue and yellow make?",["Green","Purple","Orange","Brown"],0]];
-const PRAC=98,cat=c=>c===PRAC?{n:'Quick practice',g:'#a5d8ff',q:DRILL}:c===OWNC?{n:'Your own questions',g:'#ffe27a',q:mineQ}:CAT[c]||{n:'',g:'',q:[]},cid=id=>Math.floor(id/100),Q=id=>cat(cid(id)).q[id%100];
+const PRAC=98,cat=c=>c===PRAC?{n:'Quick practice',g:'#a5d8ff',q:DRILL}:c===OWNC?{n:'Your own questions',g:'#ffe27a',q:mineQ}:CAT[c]||{n:'',g:'',q:[]},cid=id=>Math.floor(id/100),isEasy=id=>cid(id)<90&&id%100>=50,Q=id=>isEasy(id)?cat(cid(id)).e?.[id%100-50]:cat(cid(id)).q[id%100];
 const setIds=(c,k)=>{const from=CAT[c].sets.slice(0,k).reduce((a,x)=>a+x.length,0);return CAT[c].sets[k].map((_,i)=>c*100+from+i)};
 const ready=r=>r===OWN?mineQ.map((_,i)=>OWNC*100+i):r<OWN?[r%5*2,r%5*2+1].flatMap(c=>setIds(c,Math.floor(r/5))):[];
 const catsOf=l=>[...new Set(l.map(cid))],title=l=>and(catsOf(l).map(c=>cat(c).n));
 /* the cheeky last question of each anatomy set stays last */
-const last=id=>cid(id)===7&&id%100%7===6,shuffle=l=>{l=[...l];for(let i=l.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l};
+const last=id=>cid(id)===7&&!isEasy(id)&&id%100%7===6,shuffle=l=>{l=[...l];for(let i=l.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l};
 const jumble=l=>catsOf(l).flatMap(c=>{const x=shuffle(l.filter(id=>cid(id)===c));return[...x.filter(id=>!last(id)),...x.filter(last)]});
 const left=c=>cat(c).q.map((_,i)=>c*100+i).filter(id=>!S.used.includes(id));
 const choices=()=>[...CAT.keys(),OWNC].filter(c=>left(c).length>=(c===OWNC?1:4));
+/* a few unused easy ones for these categories, taken in turn */
+const treats=(cs,n)=>{const pool=cs.filter(c=>CAT[c]).map(c=>shuffle(CAT[c].e.map((_,i)=>c*100+50+i).filter(id=>!S.used.includes(id)))),out=[];while(out.length<n&&pool.some(p=>p.length))for(const p of pool)if(p.length&&out.length<n)out.push(p.pop());return out};
 /* 15 unused questions, shared out between the chosen categories */
-const deal=cs=>{const room=cs.map(c=>left(c).length),n=cs.map(()=>0);let t=0;while(t<15&&n.some((x,i)=>x<room[i]))for(let i=0;i<cs.length&&t<15;i++)if(n[i]<room[i]){n[i]++;t++}return jumble(cs.flatMap((c,i)=>shuffle(left(c)).slice(0,n[i])))};
+const deal=cs=>{const room=cs.map(c=>left(c).length),n=cs.map(()=>0);let t=0;while(t<15&&n.some((x,i)=>x<room[i]))for(let i=0;i<cs.length&&t<15;i++)if(n[i]<room[i]){n[i]++;t++}return jumble([...cs.flatMap((c,i)=>shuffle(left(c)).slice(0,n[i])),...treats(cs,S.easy)])};
 const SECS=[15,20,30],READ=5,REVEAL=7,INTRO=5,BOARD=9,LEAD=60,WIN=10800,SLOTS=1080;
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),fmt=n=>n.toLocaleString('en-GB');
-const blank=()=>({view:'home',ver:7,names:[],hist:[],used:[],mode:0,set:0,pick:[],l:[],vt:null,vo:{c:'',v:[]},sp:1,code:'',host:false,adj:0,me:'',ans:{},rounds:{},id:Math.random().toString(36).slice(2,12),g:'',codes:[],now:'',x:0,link:'',done:'',hold:{w:0,d:0,n:0,o:0},b:0,auto:0,notes:null,own:[],got:[],gotFor:''});
+const blank=()=>({view:'home',ver:7,names:[],hist:[],used:[],mode:0,set:0,easy:3,pick:[],l:[],vt:null,vo:{c:'',v:[]},sp:1,code:'',host:false,adj:0,me:'',ans:{},rounds:{},id:Math.random().toString(36).slice(2,12),g:'',codes:[],now:'',x:0,link:'',done:'',hold:{w:0,d:0,n:0,o:0},b:0,auto:0,notes:null,own:[],got:[],gotFor:''});
 let S=blank(),L=null,cur=null,ac=null,mute=false,lastTick=0;
 const save=()=>{try{localStorage.setItem('family-quiz-1',JSON.stringify(S))}catch(e){}};
 const now=()=>Date.now()+S.adj*1000;
@@ -757,7 +893,7 @@ const ground=c=>document.body.style.setProperty('--g',c||'#ffc72c');
    down the other carries on. If neither works the quiz still runs, and scores can be typed in by hand. */
 const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
 const BASE='family-quiz/'+(location.host+location.pathname).replace(/index\.html$/,'').replace(/[^a-z0-9]+/gi,'-').toLowerCase()+'/';
-const V=9;let nets=[],heard=0,best=null,board={};
+const V=10;let nets=[],heard=0,best=null,board={};
 const HOUR=36e5,linked=()=>Date.now()-heard<9000,fresh=p=>p.seen&&Date.now()-p.seen<12000;
 const topics=()=>S.host?S.codes.map(c=>BASE+c.c+'/p'):S.link?[BASE+S.link+'/h',BASE+S.link+'/p',BASE+S.link+'/q']:[];
 const subs=()=>{const t=topics();if(t.length)for(const c of nets)if(c.connected)c.subscribe(t)};
@@ -818,6 +954,7 @@ function chat(s){const all=crew(),n=all.length,i=s.i,out=[];if(!n)return[];
   if(!R.length)out.push(n>1?'Nobody got that one.':`${W[0].n} missed that one.`);else if(n>1&&!W.length)out.push('Everyone got it.');else if(n>2&&R.length===1)out.push(`Only ${R[0].n} got that one.`);else if(n>2&&W.length===1)out.push(`Everyone got it except ${W[0].n}.`);else if(n>1)out.push(`${R.length} of ${n} got it right.`);
   if(R.length)out.push(`${R[0].n} ${R.length>1?'was quickest':'answered'} in ${one(R[0].a[1])} seconds.`);
   for(let j=0;j<4;j++){const w=W.filter(x=>x.a&&x.a[0]===j);if(w.length>1)out.push(`${and(w.map(x=>x.n))} ${w.length===2?'both':'all'} went for ${esc(s.q[1][j])}.`)}
+  if(isEasy(s.id)&&W.length&&W.length<=3)out.push(`That was meant to be an easy one, ${and(W.map(x=>x.n))}!`);
   const now2=snap(),was=L.prev||[];
   if(now2.length>1&&now2[0].s>now2[1].s&&was.length>1&&was[0].s>was[1].s&&was[0].id!==now2[0].id)out.push(`${esc(now2[0].n)} takes the lead from ${esc(was[0].n)}.`);
   else if(i>1&&i%3===2&&now2.length>1&&now2[0].s-now2[1].s<=80){const g=now2[0].s-now2[1].s;out.push(g?`Only ${g} points between ${esc(now2[0].n)} and ${esc(now2[1].n)} at the top.`:`${esc(now2[0].n)} and ${esc(now2[1].n)} are level at the top.`)}
@@ -843,7 +980,7 @@ function master(){const b=$('next');if(!L||!L.host){b.hidden=true;return}const t
   if(s&&$('nl'))put('nl',list(s));
   if($('who'))$('who').textContent=on.length?`${on.length} ${on.length===1?'player':'players'} in`:'Nobody has joined yet';
   if($('still'))$('still').textContent=!on.length?'':out.length?'Waiting for '+and(out.map(p=>p.n)):'Everyone has answered';
-  if($('talk'))put('talk',s?.k==='a'?li(chat(s))+(s.q[3]?`<li class="fact"><b>Did you know?</b> ${esc(s.q[3])}</li>`:''):li(recap(!s))||'<li>Stats show up once people are playing.</li>')}
+  if($('talk'))put('talk',s?.k==='a'?li(chat(s))+(s.q[3]?`<li class="fact">${isEasy(s.id)||cid(s.id)===OWNC?"":"<b>Did you know?</b> "}${esc(s.q[3])}</li>`:''):li(recap(!s))||'<li>Stats show up once people are playing.</li>')}
 function step(){if(!L||!L.host)return;if(L.hold.o){let wait=3;if(L.vt){const w=winners();L.won=Object.keys(votes()).length>0;L.vt=S.vt=null;setList(deal(w));wait=5}L.hold.o=0;L.hold.d=(now()-L.start)/1000+wait;save();beat();return tick()}const t=T(),s=L.plan.find(x=>t>=x.from&&t<x.to);if(!s||!'qab'.includes(s.k))return;L.hold.d+=raw()-s.to;if(s.k!=='q')L.hold.n=L.gates.indexOf(s)+1;save();beat();tick()}
 function drawStats(){const l=S.names.map(p=>({p,l:log(p)})).filter(x=>x.l.length);$('stats').innerHTML=l.length?'<h3>Player stats</h3>'+l.map(({p,l})=>{const t=avg(l),by=Object.values(l.reduce((m,x)=>{(m[x.c]=m[x.c]||{c:x.c,n:0,k:0}).n+=x.ok?1:0;m[x.c].k++;return m},{})).sort((a,b)=>b.n/b.k-a.n/a.k)[0];
   return`<div class="st"><b>${esc(p.n)}</b>${l.filter(x=>x.ok).length} of ${l.length} right${t!=null?`, ${one(t)} seconds on average`:''}. ${by.n?`Best at ${cat(by.c).n} (${by.n} of ${by.k}). `:''}Longest run: ${longest(l)}.</div>`}).join(''):''}
@@ -857,12 +994,13 @@ function view(v){S.view=v;for(const id of['home','host','join','live','own'])$(i
 function drawHost(){
   const m=S.mode,seg=(id,l,on)=>$(id).innerHTML=l.map((t,i)=>`<button data-v="${i}" aria-pressed="${i===on}">${t}</button>`).join(''),box='box-shadow:inset 0 0 0 3px var(--ink)';
   seg('mode',['Ready-made','I pick','Players vote'],m);seg('sets',['Set 1','Set 2','Set 3'],S.set);
-  $('modeSay').textContent=['Three sets of 75 questions, five rounds in each.','Pick up to three categories. You get 15 questions you haven\'t had yet, in a random order.','Everyone picks two categories on their phone and the most popular get played. No question comes up twice.'][m];
+  $('modeSay').textContent=['Three sets of 75 questions, five rounds in each.','Pick up to three categories. You get 15 questions you haven\'t had yet, plus the easy ones.','Everyone picks two categories on their phone and the most popular get played. No question comes up twice.'][m];
   $('sets').hidden=$('rounds').hidden=m!==0;$('cats').hidden=m!==1;$('make').hidden=m===0;
-  if(m===0)$('rounds').innerHTML=[...[0,1,2,3,4].map(i=>S.set*5+i),OWN].map(r=>{const l=ready(r),n=l.length,u=l.filter(id=>S.used.includes(id)).length;return`<button data-r="${r}" style="background:${cat(r===OWN?OWNC:r%5*2+1).g};${box}"><span>${r===OWN?'Your round':'Round '+(r%5+1)}<br><small>${r===OWN?'Your own questions':title(l)}</small></span><small>${!n?'Add some':u===n?'Played':u?'Part played':n+(n===1?' question':' questions')}</small></button>`}).join('');
+  if(m===0)$('rounds').innerHTML=[...[0,1,2,3,4].map(i=>S.set*5+i),OWN].map(r=>{const l=ready(r),n=l.length,u=l.filter(id=>S.used.includes(id)).length;return`<button data-r="${r}" style="background:${cat(r===OWN?OWNC:r%5*2+1).g};${box}"><span>${r===OWN?'Your round':'Round '+(r%5+1)}<br><small>${r===OWN?'Your own questions':title(l)}</small></span><small>${!n?'Add some':u===n?'Played':u?'Part played':n+(r===OWN?0:S.easy)+(n===1?' question':' questions')}</small></button>`}).join('');
   if(m===1){S.pick=S.pick.filter(c=>choices().includes(c));$('cats').innerHTML=[...CAT.keys(),...(mineQ.length?[OWNC]:[])].map(c=>{const n=left(c).length,ok=choices().includes(c);return`<button data-c="${c}" ${ok?'':'disabled'} aria-pressed="${S.pick.includes(c)}" style="background:${cat(c).g}"><span>${cat(c).n}</span><small>${ok?n+' left':'All used'}</small></button>`}).join('')}
   $('make').textContent=m===2?'Open the vote':S.pick.length?'Make the round':'Pick a category';$('make').disabled=m===1&&!S.pick.length||m===2&&!choices().length;
-  const all=CAT.reduce((a,c)=>a+c.q.length,0),u=S.used.filter(id=>cid(id)!==OWNC).length;$('usedSay').textContent=u?`${u} of ${all} questions used so far.`:'';$('back').hidden=!S.used.length;
+  seg('easy',['None','A few','Lots'],[0,3,6].indexOf(S.easy));
+  const all=CAT.reduce((a,c)=>a+c.q.length+c.e.length,0),u=S.used.filter(id=>cid(id)!==OWNC).length;$('usedSay').textContent=u?`${u} of ${all} questions used so far.`:'';$('back').hidden=!S.used.length;
   $('speed').innerHTML=SECS.map((s,i)=>`<button data-s="${i}" aria-pressed="${i===S.sp}">${s} seconds</button>`).join('');
   $('players').innerHTML=S.names.map((p,i)=>`<div class="pl"><b>${esc(p.n)}</b><input id="sc${i}" data-i="${i}" inputmode="numeric" maxlength="5" value="${p.s||''}" placeholder="0" aria-label="Total for ${esc(p.n)}"><button data-x="${i}" aria-label="Remove ${esc(p.n)}">×</button></div>`).join('');
   $('noPl').hidden=S.names.length>0;drawBars();drawStats();
@@ -925,7 +1063,8 @@ $('oCopy').onclick=async()=>{const t=S.own.map(q=>{const w=wrongs(q);return[q[0]
 $('oAdd').onclick=()=>{let ok=0,no=0;const have=new Set(S.own.map(q=>q[0].toLowerCase()));for(const line of $('oPaste').value.split(/\r?\n/)){if(!line.trim())continue;const p=line.split('|').map(x=>x.trim()),q=make(p[0],p[1]||'',p.slice(2,5),p.slice(5).join(' '));if(typeof q==='string'||S.own.length>=MAX||have.has(q[0].toLowerCase()))no++;else{S.own.push(q);have.add(q[0].toLowerCase());ok++}}
   if(ok){$('oPaste').value='';keep()}$('oMsg').textContent=ok||no?`Added ${ok}.`+(no?` Skipped ${no}: already there, not complete, or over the limit of ${MAX}.`:''):'Paste some questions in the box first.'};
 $('toPlay').onclick=()=>{S.host=false;setOwn(S.got);view('join')};$('toHost').onclick=()=>{S.host=true;setOwn(S.own);S.adj=0;S.link='';S.g=S.g||Math.random().toString(36).slice(2,8);view('host');subs()};$('hostBack').onclick=$('joinBack').onclick=()=>view('home');
-$('rounds').onclick=e=>{const b=e.target.closest('button');if(!b)return;const r=+b.dataset.r,l=ready(r);if(!l.length){from='host';return view('own')}open(r,online()?jumble(l):l)};
+$('rounds').onclick=e=>{const b=e.target.closest('button');if(!b)return;const r=+b.dataset.r,l=ready(r);if(!l.length){from='host';return view('own')}open(r,online()?jumble([...l,...treats(catsOf(l),S.easy)]):l)};
+$('easy').onclick=e=>{const b=e.target.closest('button');if(b){S.easy=[0,3,6][b.dataset.v];save();drawHost()}};
 function open(r,l,vt){try{ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume()}catch(x){}
   const live=online(),taken=c=>S.codes.some(x=>x.c===c);let t=Math.ceil((now()/1000+(live?0:LEAD-5))/10)*10;while(taken(encode(r,S.sp,t)))t+=10;const code=encode(r,S.sp,t);
   S.codes=[...S.codes.filter(c=>Date.now()-c.at<5*HOUR&&c.c!==code).slice(-14),{c:code,at:Date.now()}];S.now=code;S.x=0;begin({r,sp:S.sp,start:t*1000,code},true,{w:S.auto?0:1,d:0,n:0,o:live?1:0},{l,vt})}
