@@ -36,7 +36,7 @@ input{border:2px solid var(--ink);border-radius:12px;background:#fff;min-height:
 <section id="home">
   <div>
     <h1>Family quiz night</h1>
-    <p>More than 250 questions. One screen runs the quiz and everyone answers on their own phone.</p>
+    <p>More than 400 questions. One screen runs the quiz and everyone answers on their own phone.</p>
     <div class="row"><button class="go" id="toPlay">Play on this phone</button><button id="toHost">Run the quiz here</button><button class="soft" id="toOwn">Write your own questions</button></div>
   </div>
   <svg viewBox="-14 0 548 480" role="img" aria-label="A big red quiz buzzer with A, B, C and D paddles behind it">
@@ -497,42 +497,214 @@ const BANK=[
 ["Which was Adele's first album?", ["19", "21", "25", "30"], 0, "They're all named after how old she was at the time."],
 ["Who had a hit with Tainted Love in 1981?", ["Soft Cell", "Eurythmics", "The Human League", "Depeche Mode"], 0, "It was a cover of a 1960s song by Gloria Jones."],
 ["Who sang I Bet You Look Good on the Dancefloor?", ["Pulp", "Arctic Monkeys", "The Killers", "Kaiser Chiefs"], 1, "They're from Sheffield, and it went straight in at number one."]
+],
+[
+["Who was known as the King of Rock and Roll?", ["Chuck Berry", "Little Richard", "Elvis Presley", "Buddy Holly"], 2, "His house, Graceland, is in Memphis."],
+["Which Beatle wrote Here Comes the Sun?", ["George Harrison", "John Lennon", "Ringo Starr", "Paul McCartney"], 0, "He wrote it in Eric Clapton's garden."],
+["Which country did ABBA come from?", ["Finland", "Sweden", "Denmark", "Norway"], 1, "The name is made from their first initials."],
+["Who left the Spice Girls in 1998?", ["Geri", "Mel C", "Victoria", "Emma"], 0, "She went solo with Look at Me."],
+["What was Freddie Mercury's real first name?", ["Faisal", "Frederick", "Farrokh", "Francis"], 2, "He was born in Zanzibar."],
+["Who had a number one with It's Not Unusual in 1965?", ["Tom Jones", "Cliff Richard", "Engelbert Humperdinck", "Shakin' Stevens"], 0, "He's from Pontypridd in Wales."],
+["Who had a number one with Wuthering Heights in 1978?", ["Kate Bush", "Debbie Harry", "Annie Lennox", "Bonnie Tyler"], 0, "She was only 19."],
+["Which instrument normally has 88 keys?", ["Piano", "Church organ", "Harpsichord", "Accordion"], 0, "52 are white and 36 are black."],
+["Which girl group had a number one with The Promise?", ["Sugababes", "All Saints", "Girls Aloud", "The Saturdays"], 2, "They were put together on Popstars: The Rivals."],
+["Who won the first series of Pop Idol?", ["Darius Danesh", "Michelle McManus", "Will Young", "Gareth Gates"], 2, "Gareth Gates came second."],
+["Which band was Sting the singer in?", ["The Clash", "The Jam", "The Police", "Madness"], 2, "His real name is Gordon Sumner."],
+["Which rapper's real name is Marshall Mathers?", ["50 Cent", "Snoop Dogg", "Dr Dre", "Eminem"], 3, "The name comes from his initials, M and M."],
+["Which Ed Sheeran song spent 14 weeks at number one in 2017?", ["Perfect", "Castle on the Hill", "Shape of You", "Thinking Out Loud"], 2, "He was born in Halifax, West Yorkshire."],
+["Which county is the Glastonbury Festival in?", ["Dorset", "Wiltshire", "Somerset", "Devon"], 2, "The first one cost £1, and you got free milk."],
+["Who sang the theme to Goldfinger?", ["Shirley Bassey", "Nancy Sinatra", "Carly Simon", "Tina Turner"], 0, "She's done three Bond themes, more than anyone else."],
+["What was Take That's comeback number one in 2006?", ["Rule the World", "Greatest Day", "Shine", "Patience"], 3, "Robbie came back to the band in 2010."]
 ]
 ]],
 ["Food and drink","#ffb27a",[
 [
-["What is hummus made from?", ["Lentils", "Potatoes", "Chickpeas", "Butter beans"], 2, "The tahini in it is ground sesame seeds."],
-["Which nut is in a Bakewell tart?", ["Almond", "Hazelnut", "Pecan", "Walnut"], 0, "Bakewell is in Derbyshire."],
-["Which spirit goes in a mojito?", ["Tequila", "Rum", "Gin", "Vodka"], 1, "It comes from Cuba."],
+["What is hummus made from?", ["Chickpeas", "Potatoes", "Butter beans", "Lentils"], 0, "The tahini in it is ground sesame seeds."],
+["Which nut is in a Bakewell tart?", ["Walnut", "Pecan", "Hazelnut", "Almond"], 3, "Bakewell is in Derbyshire."],
+["Which spirit goes in a mojito?", ["Gin", "Rum", "Vodka", "Tequila"], 1, "It comes from Cuba."],
 ["Which country does halloumi come from?", ["Cyprus", "Italy", "Turkey", "Greece"], 0, "It squeaks when you chew it."],
-["What is tofu made from?", ["Goat's milk", "Rice", "Soya beans", "Wheat"], 2, "Soy sauce comes from the same beans."],
-["Which part of a chilli is the hottest?", ["The white pith", "The skin", "The seeds", "The stalk"], 0, "Most people think it's the seeds."],
-["Which pasta's name means 'little worms'?", ["Vermicelli", "Linguine", "Penne", "Orzo"], 0, "Linguine means little tongues."],
-["What gives black pudding its colour?", ["Blood", "Burnt onions", "Treacle", "Liver"], 0, "Bury in Lancashire is famous for it."]
+["What is tofu made from?", ["Rice", "Wheat", "Goat's milk", "Soya beans"], 3, "Soy sauce comes from the same beans."],
+["Which part of a chilli is the hottest?", ["The skin", "The stalk", "The seeds", "The white pith"], 3, "Most people think it's the seeds."],
+["Which pasta's name means 'little worms'?", ["Penne", "Orzo", "Vermicelli", "Linguine"], 2, "Linguine means little tongues."],
+["What gives black pudding its colour?", ["Blood", "Treacle", "Liver", "Burnt onions"], 0, "Bury in Lancashire is famous for it."]
+],
+[
+["What is the main ingredient in guacamole?", ["Peas", "Avocado", "Green pepper", "Cucumber"], 1, "Botanically, an avocado is a berry."],
+["What do Americans call a courgette?", ["Zucchini", "Okra", "Eggplant", "Rutabaga"], 0, "An eggplant is an aubergine."],
+["Which cheese goes on a pizza Margherita?", ["Parmesan", "Cheddar", "Ricotta", "Mozzarella"], 3, "It's red, white and green, like the Italian flag."],
+["What is Welsh rarebit mainly made with?", ["Lamb", "Cheese", "Leeks", "Rabbit"], 1, "There's no rabbit in it at all."],
+["What is sauerkraut made from?", ["Cabbage", "Onion", "Cucumber", "Turnip"], 0, "The name is German for sour cabbage."],
+["Which fruit is dried to make a prune?", ["Grape", "Fig", "Plum", "Date"], 2, "A dried grape is a raisin."],
+["Which fish is in Worcestershire sauce?", ["Sprats", "Sardines", "Herrings", "Anchovies"], 3, "So it isn't vegetarian."],
+["Which green sauce is made with basil and pine nuts?", ["Pesto", "Salsa verde", "Mint sauce", "Chimichurri"], 0, "It comes from Genoa in Italy."],
+["Which meat should be in a proper shepherd's pie?", ["Chicken", "Pork", "Lamb", "Beef"], 2, "With beef it's a cottage pie."],
+["Which drink is made from fermented honey?", ["Mead", "Sake", "Perry", "Cider"], 0, "Perry is made from pears."],
+["Which country does Edam cheese come from?", ["Switzerland", "Belgium", "The Netherlands", "Denmark"], 2, "It's the only cheese that's made backwards."],
+["Which bread is baked in a tandoor?", ["Ciabatta", "Pitta", "Naan", "Focaccia"], 2, "It gets slapped onto the side of the oven."],
+["How many pints are in a gallon?", ["4", "6", "8", "10"], 2, "That's about four and a half litres."],
+["What does 'al dente' mean?", ["In the pan", "By hand", "To the tooth", "With salt"], 2, "It means it should still have a bit of bite."],
+["Which spirit is in a Bloody Mary?", ["Gin", "Vodka", "Whisky", "Rum"], 1, "Leave it out and it's a Virgin Mary."],
+["Which sweet went up Everest with Hillary and Tenzing?", ["Barley sugar", "Clotted cream fudge", "Pontefract cakes", "Kendal Mint Cake"], 3, "It comes from the Lake District."]
 ]
 ]],
 ["Sport","#9fe08a",[
 [
 ["What is the highest score you can get with three darts?", ["150", "170", "180", "200"], 2, "That's three treble twenties."],
-["Which big tennis tournament is played on grass?", ["French Open", "Australian Open", "Wimbledon", "US Open"], 2, "The French Open is on clay."],
+["Which big tennis tournament is played on grass?", ["US Open", "Wimbledon", "French Open", "Australian Open"], 1, "The French Open is on clay."],
 ["How many players are in a rugby union team on the pitch?", ["11", "13", "15", "18"], 2, "Rugby league has 13."],
 ["How many points is the black worth in snooker?", ["5", "6", "7", "8"], 2, "The highest normal break is 147."],
-["Which football club plays at Elland Road?", ["Huddersfield Town", "Hull City", "Leeds United", "Sheffield Wednesday"], 2, "They were champions of England in 1992."],
-["What are three strikes in a row called in ten-pin bowling?", ["A goose", "A full house", "A turkey", "A hat-trick"], 2, "The story goes that alleys used to give out turkeys as prizes."],
-["Who led England's women to win the Euros in 2022 and 2025?", ["Phil Neville", "Hope Powell", "Emma Hayes", "Sarina Wiegman"], 3, "She'd already won it with the Netherlands in 2017."],
-["Which Yorkshire brothers won Olympic medals in the triathlon?", ["The Nevilles", "The Murrays", "The Brownlees", "The Redgraves"], 2, "Alistair once helped a wobbly Jonny over the finish line in Mexico."]
+["Which football club plays at Elland Road?", ["Huddersfield Town", "Sheffield Wednesday", "Leeds United", "Hull City"], 2, "They were champions of England in 1992."],
+["What are three strikes in a row called in ten-pin bowling?", ["A goose", "A hat-trick", "A full house", "A turkey"], 3, "The story goes that alleys used to give out turkeys as prizes."],
+["Who led England's women to win the Euros in 2022 and 2025?", ["Phil Neville", "Sarina Wiegman", "Emma Hayes", "Hope Powell"], 1, "She'd already won it with the Netherlands in 2017."],
+["Which Yorkshire brothers won Olympic medals in the triathlon?", ["The Brownlees", "The Nevilles", "The Murrays", "The Redgraves"], 0, "Alistair once helped a wobbly Jonny over the finish line in Mexico."]
+],
+[
+["Which sport is played at Lord's?", ["Rugby", "Polo", "Tennis", "Cricket"], 3, "It's known as the home of cricket."],
+["How long is an Olympic swimming pool?", ["25 metres", "50 metres", "100 metres", "75 metres"], 1, "It holds about two and a half million litres."],
+["Where were the 2008 Olympics held?", ["Athens", "Beijing", "Sydney", "Rio de Janeiro"], 1, "Athens was 2004 and London was 2012."],
+["How many rings are on the Olympic flag?", ["4", "5", "6", "7"], 1, "They stand for the five parts of the world that take part."],
+["What is a score of nothing called in tennis?", ["Love", "Blank", "Nil", "Duck"], 0, "A duck is out for nothing in cricket."],
+["What do golfers call one shot under par?", ["A bogey", "An albatross", "A birdie", "An eagle"], 2, "Two under is an eagle."],
+["Which boxer was known as The Greatest?", ["Muhammad Ali", "Mike Tyson", "Joe Frazier", "Lennox Lewis"], 0, "He was born Cassius Clay."],
+["Which football club is known as the Gunners?", ["West Ham", "Chelsea", "Everton", "Arsenal"], 3, "They were started by workers at an arms factory in Woolwich."],
+["Which horse won the Grand National three times in the 1970s?", ["Red Rum", "Desert Orchid", "Aldaniti", "Shergar"], 0, "It's murder spelt backwards."],
+["Who won the 5,000 and 10,000 metres at London 2012?", ["Steve Cram", "Sebastian Coe", "Mo Farah", "Usain Bolt"], 2, "He did it again in Rio."],
+["How many holes are on a full golf course?", ["9", "12", "18", "21"], 2, "The 19th hole is the bar."],
+["Who won Olympic gold skating to Bolero in 1984?", ["Cousins and Curry", "Hinge and Bracket", "Ant and Dec", "Torvill and Dean"], 3, "They were both from Nottingham."],
+["What do England and Australia play for in cricket?", ["The Ryder Cup", "The Calcutta Cup", "The Lonsdale Belt", "The Ashes"], 3, "The Calcutta Cup is England against Scotland in rugby."],
+["How many feet off the ground is a basketball hoop?", ["8", "9", "10", "12"], 2, "The first ones were peach baskets."],
+["Which Formula One team is famous for its red cars?", ["Williams", "Mercedes", "Ferrari", "McLaren"], 2, "The horse on the badge is rearing up on its back legs."],
+["Which darts player won 16 world titles?", ["Phil Taylor", "Jocky Wilson", "Raymond van Barneveld", "Eric Bristow"], 0, "His nickname is The Power."]
 ]
 ]],
 ["Christmas and New Year","#ff9a9a",[
 [
-["What is the Grinch's dog called?", ["Buddy", "Rudy", "Max", "Rex"], 2, "He gets dressed up as a reindeer."],
-["Where is the family flying to in the first Home Alone?", ["Paris", "New York", "Rome", "London"], 0, "In the second one they're off to Florida."],
-["Which country gives Trafalgar Square its tree every year?", ["Germany", "Finland", "Sweden", "Norway"], 3, "It's a thank you for Britain's help in the Second World War."],
-["Who had the biggest hit with White Christmas?", ["Bing Crosby", "Nat King Cole", "Dean Martin", "Frank Sinatra"], 0, "It's thought to be the best-selling single ever."],
-["What did mince pies use to have in them?", ["Cheese", "Beer", "Fish", "Meat"], 3, "It was usually mutton, with fruit and spices."],
-["When is Hogmanay?", ["25 January", "31 December", "1 January", "30 November"], 1, "25 January is Burns Night."],
+["What is the Grinch's dog called?", ["Buddy", "Max", "Rex", "Rudy"], 1, "He gets dressed up as a reindeer."],
+["Where is the family flying to in the first Home Alone?", ["New York", "Paris", "Rome", "London"], 1, "In the second one they're off to Florida."],
+["Which country gives Trafalgar Square its tree every year?", ["Germany", "Norway", "Sweden", "Finland"], 1, "It's a thank you for Britain's help in the Second World War."],
+["Who had the biggest hit with White Christmas?", ["Bing Crosby", "Dean Martin", "Frank Sinatra", "Nat King Cole"], 0, "It's thought to be the best-selling single ever."],
+["What did mince pies use to have in them?", ["Beer", "Fish", "Cheese", "Meat"], 3, "It was usually mutton, with fruit and spices."],
+["When is Hogmanay?", ["25 January", "30 November", "31 December", "1 January"], 2, "25 January is Burns Night."],
 ["When did the BBC first broadcast Big Ben's bongs at New Year?", ["1923", "1933", "1946", "1960"], 0, "It was on the radio."],
 ["Add up every gift in The Twelve Days of Christmas. How many?", ["78", "144", "264", "364"], 3, "That's one for every day of the year except one."]
+],
+[
+["Who was Scrooge's dead business partner?", ["Mr Fezziwig", "Jacob Marley", "Bob Cratchit", "Tiny Tim"], 1, "Bob Cratchit is his poor clerk."],
+["Which of these was NOT a gift from the wise men?", ["Frankincense", "Myrrh", "Silver", "Gold"], 2, "The Bible never actually says there were three of them."],
+["In the song, what came on the fifth day of Christmas?", ["Swans", "Gold rings", "Calling birds", "French hens"], 1, "The swans are the seventh day."],
+["Who plays Buddy in Elf?", ["Vince Vaughn", "Jim Carrey", "Tim Allen", "Will Ferrell"], 3, "Tim Allen was The Santa Clause."],
+["Which Christmas film has a villain called Hans Gruber?", ["Gremlins", "Love Actually", "Die Hard", "Scrooged"], 2, "Alan Rickman played him."],
+["What did people traditionally hide a sixpence in?", ["Christmas pudding", "The trifle", "A mince pie", "The turkey"], 0, "Finding it was meant to bring you luck."],
+["Who wrote A Christmas Carol?", ["Lewis Carroll", "Thomas Hardy", "Rudyard Kipling", "Charles Dickens"], 3, "He wrote it in about six weeks."],
+["What was inside the very first Christmas crackers?", ["A sweet", "A whistle", "A coin", "A paper hat"], 0, "The bang came later."],
+["Which country did Christmas trees come to us from?", ["Germany", "Russia", "Norway", "The Netherlands"], 0, "Queen Victoria and Prince Albert made them popular here."],
+["Which plant are you meant to kiss under?", ["Holly", "Mistletoe", "Ivy", "Poinsettia"], 1, "It lives off other trees."],
+["Where do they drop a giant ball at New Year?", ["Paris", "Las Vegas", "New York", "Sydney"], 2, "They've done it in Times Square since 1907."],
+["Who sang Last Christmas?", ["Wham!", "Slade", "Mud", "Wizzard"], 0, "It took more than 36 years to get to number one."],
+["Who sang Walking in the Air in The Snowman film?", ["Cliff Richard", "Aled Jones", "Johnny Mathis", "Peter Auty"], 3, "Everyone says Aled Jones, but he had the hit single three years later."],
+["What was Christmas number one in 1984?", ["Stay Another Day", "Last Christmas", "Mistletoe and Wine", "Do They Know It's Christmas?"], 3, "Last Christmas was stuck at number two."],
+["How many reindeer pull the sleigh, counting Rudolph?", ["7", "8", "9", "12"], 2, "Rudolph was made up in 1939 for a free book from an American shop."],
+["Which monarch gave the first royal Christmas broadcast?", ["Elizabeth II", "George V", "George VI", "Edward VIII"], 1, "It was on the radio in 1932."]
+]
+]],
+["EastEnders","#9db7ff",[
+[
+["What is the square in EastEnders called?", ["Walford Square", "Albert Square", "George Square", "Victoria Square"], 1, "The set is at Elstree, not the East End."],
+["Who played Dirty Den?", ["Ross Kemp", "Leslie Grantham", "Mike Reid", "Martin Kemp"], 1, "He came back from the dead in 2003."],
+["What did Den say to Sharon when he came back in 2003?", ["I'm home", "Surprise!", "Hello, Princess", "Miss me?"], 2, "Everyone thought he'd been dead for 14 years."],
+["What was Frank Butcher wearing on Pat's doorstep in 2000?", ["A Santa suit", "A sombrero", "A spinning bow tie", "A kilt"], 2, "And nothing else."],
+["Who plays Kat Slater?", ["Jessie Wallace", "Lacey Turner", "Patsy Palmer", "Kacey Ainsworth"], 0, "Lacey Turner plays Stacey."],
+["Who did Kat Slater marry on Christmas Day 2003?", ["Andy Hunter", "Phil Mitchell", "Anthony Trueman", "Alfie Moon"], 3, "Shane Richie plays him."],
+["What was Ian Beale's chip shop called?", ["Oh My Cod", "The Codfather", "Beale's Plaice", "Fry Days"], 2, "He's been in the show since the very first episode."],
+["Who is Ian Beale's mum?", ["Pauline", "Pat", "Kathy", "Angie"], 2, "She was meant to be dead for nearly ten years."],
+["Who was the dad of Michelle Fowler's baby, Vicki?", ["Lofty", "Pete Beale", "Ali Osman", "Dirty Den"], 3, "Michelle was only 16."],
+["Whose name did Bianca always shout?", ["Ricky", "Robbie", "Martin", "Tony"], 0, "Patsy Palmer played her."],
+["What is the tube station in EastEnders called?", ["Walford Central", "Walford East", "Albert Road", "Bow Lane"], 1, "On the tube map it takes the place of Bromley-by-Bow."],
+["Which street is the market on in EastEnders?", ["Market Row", "High Street", "Bridge Street", "Canal Lane"], 2, "Turpin Road is round the corner."],
+["Who killed Den in 2005?", ["Chrissie", "Zoe", "Sharon", "Stacey"], 0, "She hit him with a doorstop shaped like a dog."],
+["Where did they bury Den's body?", ["The Arches", "The Queen Vic cellar", "The square garden", "The allotments"], 1, "He was under the cellar floor."],
+["Which pop star played Steve Owen?", ["Simon Le Bon", "Gary Kemp", "Tony Hadley", "Martin Kemp"], 3, "He was in Spandau Ballet with his brother Gary."],
+["What is Phil Mitchell's garage called?", ["The Yard", "The Arches", "The Pit Stop", "Mitchell Motors"], 1, "He turned up in the Square in 1990."]
+]
+]],
+["Films","#e8c1ff",[
+[
+["Who played Jack in Titanic?", ["Matt Damon", "Leonardo DiCaprio", "Brad Pitt", "Johnny Depp"], 1, "The film won 11 Oscars."],
+["What kind of fish is Nemo?", ["An angelfish", "A pufferfish", "A clownfish", "A goldfish"], 2, "They live in sea anemones."],
+["What is the cowboy called in Toy Story?", ["Woody", "Buzz", "Hamm", "Rex"], 0, "Tom Hanks does his voice."],
+["Which city is The Full Monty set in?", ["Leeds", "Newcastle", "Sheffield", "Manchester"], 2, "It came out in 1997."],
+["Who directed both Jaws and E.T.?", ["George Lucas", "James Cameron", "Steven Spielberg", "Ridley Scott"], 2, "The crew called the shark Bruce."],
+["Which film first had Arnie saying 'I'll be back'?", ["Twins", "Total Recall", "The Terminator", "Predator"], 2, "He'd wanted to say 'I will be back'."],
+["Who played the Joker in The Dark Knight?", ["Jared Leto", "Jack Nicholson", "Heath Ledger", "Joaquin Phoenix"], 2, "He won the Oscar after he'd died."],
+["What car is the time machine in Back to the Future?", ["A Corvette", "A DeLorean", "A Cadillac", "A Ferrari"], 1, "The real ones were built near Belfast."],
+["Who plays Bridget Jones?", ["Kate Winslet", "Cameron Diaz", "Renee Zellweger", "Emma Thompson"], 2, "She's from Texas."],
+["Which film is the song Let It Go from?", ["Brave", "Frozen", "Moana", "Tangled"], 1, "Elsa sings it."],
+["Who played James Bond in the first film, Dr. No?", ["Roger Moore", "George Lazenby", "Timothy Dalton", "Sean Connery"], 3, "It came out in 1962."],
+["Which film is about a boy from a mining town who does ballet?", ["Oliver!", "Billy Elliot", "Brassed Off", "Kes"], 1, "It's set during the miners' strike."],
+["Which Yorkshire film is about a boy and his bird?", ["Billy Liar", "Calendar Girls", "Kes", "Brassed Off"], 2, "It was filmed around Barnsley."],
+["What is the lion cub called in The Lion King?", ["Rafiki", "Scar", "Mufasa", "Simba"], 3, "It's Swahili for lion."],
+["Which pill does Neo take in The Matrix?", ["The red one", "The blue one", "The white one", "The green one"], 0, "The blue one would have let him forget all about it."],
+["Who sang I Will Always Love You in The Bodyguard?", ["Celine Dion", "Mariah Carey", "Whitney Houston", "Tina Turner"], 2, "Dolly Parton wrote it."]
+]
+]],
+["British telly","#ffd08a",[
+[
+["What is Del Boy and Rodney's surname?", ["Garnett", "Steptoe", "Boyce", "Trotter"], 3, "The yellow van was a Reliant Regal, not a Robin."],
+["Which comedy is about a paper company in Slough?", ["Extras", "Peep Show", "The Office", "The IT Crowd"], 2, "The company was called Wernham Hogg."],
+["Which Welsh town is Stacey from in Gavin and Stacey?", ["Barry", "Llanelli", "Swansea", "Tenby"], 0, "The last ever one was on Christmas Day 2024."],
+["Who was the host of Bullseye in the 80s?", ["Jim Bowen", "Les Dawson", "Ted Rogers", "Bob Monkhouse"], 0, "The mascot was a bull called Bully."],
+["Which sitcom was filmed in Holmfirth?", ["Last of the Summer Wine", "Open All Hours", "Porridge", "Rising Damp"], 0, "It ran for 37 years."],
+["What is Postman Pat's cat called?", ["Jess", "Tiddles", "Bess", "Tom"], 0, "They live in Greendale."],
+["What did Arkwright run in Open All Hours?", ["A cafe", "A pub", "A garage", "A corner shop"], 3, "Ronnie Barker played him, and David Jason was Granville."],
+["What do the winners of Strictly get?", ["A crystal crown", "A silver rose", "A golden shoe", "A glitterball trophy"], 3, "The first series was in 2004."],
+["What was the waiter called in Fawlty Towers?", ["Pedro", "Manuel", "Carlos", "Miguel"], 1, "He was from Barcelona."],
+["Which Doctor Who baddies shout 'Exterminate'?", ["The Daleks", "The Weeping Angels", "The Cybermen", "The Sontarans"], 0, "They first turned up in 1963."],
+["Who played Baldrick in Blackadder?", ["Rik Mayall", "Stephen Fry", "Hugh Laurie", "Tony Robinson"], 3, "He went on to do Time Team."],
+["Who first won the million on Who Wants to Be a Millionaire?", ["Pat Gibson", "David Edwards", "Judith Keppel", "Charles Ingram"], 2, "It was in November 2000."],
+["Which cooking show is filmed in a big white tent?", ["MasterChef", "Bake Off", "Ready Steady Cook", "Saturday Kitchen"], 1, "It moved from the BBC to Channel 4 in 2017."],
+["Which county is Downton Abbey meant to be in?", ["Derbyshire", "Hampshire", "Yorkshire", "Norfolk"], 2, "It's really filmed in Hampshire."],
+["Which show had Gene Hunt driving an Audi Quattro?", ["The Sweeney", "Heartbeat", "Ashes to Ashes", "Life on Mars"], 2, "In Life on Mars it was a Ford Cortina."],
+["What is the Vicar of Dibley's first name?", ["Geraldine", "Alice", "Dawn", "Letitia"], 0, "Dawn French played her."]
+]
+]],
+["Around the world","#8fe0b0",[
+[
+["What is the capital of Spain?", ["Barcelona", "Seville", "Madrid", "Valencia"], 2, "It's more or less bang in the middle of the country."],
+["Which country is shaped like a boot?", ["Greece", "Italy", "Portugal", "Croatia"], 1, "It looks like it's kicking Sicily."],
+["What is the longest river in Africa?", ["The Zambezi", "The Niger", "The Nile", "The Congo"], 2, "It's more than 4,000 miles long."],
+["What is the smallest country in the world?", ["San Marino", "Malta", "Vatican City", "Monaco"], 2, "It's completely surrounded by Rome."],
+["Which city has the Christ the Redeemer statue?", ["Buenos Aires", "Lima", "Mexico City", "Rio de Janeiro"], 3, "It's 30 metres tall, not counting the base."],
+["Which country has a maple leaf on its flag?", ["Austria", "Norway", "Canada", "New Zealand"], 2, "They've only had that flag since 1965."],
+["What money do they use in Japan?", ["Won", "Yuan", "Yen", "Baht"], 2, "The yuan is China's."],
+["Which American state is Las Vegas in?", ["Nevada", "Utah", "Arizona", "California"], 0, "Most of the famous Strip is actually outside the city."],
+["What is the highest mountain in Africa?", ["Table Mountain", "Mount Kenya", "Kilimanjaro", "Mount Sinai"], 2, "It's in Tanzania."],
+["Which country gave America the Statue of Liberty?", ["Britain", "France", "Spain", "Italy"], 1, "It came over in 350 pieces."],
+["Which country is Marrakesh in?", ["Egypt", "Morocco", "Turkey", "Tunisia"], 1, "It isn't the capital, though. That's Rabat."],
+["What was Istanbul called before?", ["Babylon", "Carthage", "Troy", "Constantinople"], 3, "It's in both Europe and Asia."],
+["What language do most people speak in Brazil?", ["Portuguese", "Spanish", "Italian", "French"], 0, "It's the only country in South America that does."],
+["Which sea is so salty that you float?", ["The Dead Sea", "The Caspian Sea", "The Black Sea", "The Red Sea"], 0, "Its shore is the lowest place on dry land."],
+["What is the tallest building in the world?", ["The Shard", "Empire State Building", "Shanghai Tower", "Burj Khalifa"], 3, "It's in Dubai, and it's 828 metres tall."],
+["Which country has the most people?", ["China", "Indonesia", "India", "The USA"], 2, "It overtook China in 2023."]
+]
+]],
+["History","#e2cba0",[
+[
+["How many wives did Henry VIII have?", ["5", "6", "7", "8"], 1, "He had two of them beheaded."],
+["In which year was the Battle of Hastings?", ["966", "1066", "1166", "1266"], 1, "It was fought at a place that's now called Battle."],
+["In which year did the Second World War end?", ["1943", "1944", "1945", "1946"], 2, "VE Day was 8 May."],
+["Who was the first person to walk on the Moon?", ["Buzz Aldrin", "Yuri Gagarin", "Michael Collins", "Neil Armstrong"], 3, "Michael Collins stayed up in orbit and never set foot on it."],
+["Which city was buried when Vesuvius erupted?", ["Carthage", "Athens", "Pompeii", "Syracuse"], 2, "It was in the year 79."],
+["Who was Britain's first woman Prime Minister?", ["Barbara Castle", "Shirley Williams", "Margaret Thatcher", "Theresa May"], 2, "She won in 1979."],
+["Where did the Great Fire of London start?", ["A bakery", "A pub", "A church", "A candle shop"], 0, "It was on Pudding Lane in 1666."],
+["Which wall did the Romans build across the north of England?", ["Hadrian's Wall", "Trajan's Wall", "The Antonine Wall", "Offa's Dyke"], 0, "It's 73 miles long."],
+["Who was known as the Lady with the Lamp?", ["Mary Seacole", "Edith Cavell", "Grace Darling", "Florence Nightingale"], 3, "She was named after the city she was born in."],
+["What was Queen Victoria's husband called?", ["George", "Edward", "William", "Albert"], 3, "They were first cousins."],
+["Where was Richard III's skeleton found in 2012?", ["In a field", "In a moat", "In a cathedral", "Under a car park"], 3, "It was in Leicester."],
+["Which county was Captain Cook from?", ["Norfolk", "Cornwall", "Devon", "Yorkshire"], 3, "He learned to sail in Whitby."],
+["What did Emmeline Pankhurst campaign for?", ["Free schools", "Ending slavery", "Safer factories", "Votes for women"], 3, "Some women got the vote in 1918, and all of them in 1928."],
+["Whose tomb did Howard Carter find in 1922?", ["Tutankhamun", "Ramesses II", "Cleopatra", "Khufu"], 0, "He was only a teenager when he died."],
+["Which food was last to come off the ration in 1954?", ["Tea", "Meat", "Sugar", "Sweets"], 1, "Sweets came off the year before."],
+["What does the D in D-Day stand for?", ["Defence", "Day", "Deliverance", "Dunkirk"], 1, "It's just the Army's way of naming the day something starts."]
 ]
 ]]
 ];
@@ -582,7 +754,7 @@ const ground=c=>document.body.style.setProperty('--g',c||'#ffc72c');
    down the other carries on. If neither works the quiz still runs, and scores can be typed in by hand. */
 const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
 const BASE='family-quiz/'+(location.host+location.pathname).replace(/index\.html$/,'').replace(/[^a-z0-9]+/gi,'-').toLowerCase()+'/';
-const V=7;let nets=[],heard=0,best=null,board={};
+const V=8;let nets=[],heard=0,best=null,board={};
 const HOUR=36e5,linked=()=>Date.now()-heard<9000,fresh=p=>p.seen&&Date.now()-p.seen<12000;
 const topics=()=>S.host?S.codes.map(c=>BASE+c.c+'/p'):S.link?[BASE+S.link+'/h',BASE+S.link+'/p',BASE+S.link+'/q']:[];
 const subs=()=>{const t=topics();if(t.length)for(const c of nets)if(c.connected)c.subscribe(t)};
